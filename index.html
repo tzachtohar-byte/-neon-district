@@ -92,8 +92,13 @@ async function chooseAvatar(index){
  $('avatarNote').textContent=profiles[index].real?'טוען מודל אנושי ואנימציות…':'דמות מסוגננת וקלה למובייל';
  if(!profiles[index].real)return;
  try{const gltf=await loadReal();if(ticket!==requestAvatar)return;const {clone}=await import('three/addons/utils/SkeletonUtils.js');if(ticket!==requestAvatar)return;
- const model=clone(gltf.scene);const bounds=new T.Box3().setFromObject(model),size=bounds.getSize(new T.Vector3());if(!Number.isFinite(size.y)||size.y<=0)throw Error('invalid model bounds');const k=1.8/size.y;model.scale.multiplyScalar(k);model.position.y=-bounds.min.y*k;model.position.x=-(bounds.min.x+bounds.max.x)*.5*k;model.position.z=-(bounds.min.z+bounds.max.z)*.5*k;
- model.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true}});hero.model=model;hero.g.add(model);hero.body.visible=false;hero.mixer=new T.AnimationMixer(model);for(const clip of gltf.animations)hero.actions[clip.name]=hero.mixer.clipAction(clip);$('avatarNote').textContent='מודל אנושי טעון • אנימציות מקוריות';}
+ const model=clone(gltf.scene),pivot=new T.Group(),fit=new T.Group();pivot.add(fit);fit.add(model);
+ // Normalize outside the animated hierarchy: animation tracks cannot overwrite fit scale.
+ const mixer=new T.AnimationMixer(model),actions={};for(const clip of gltf.animations)actions[clip.name]=mixer.clipAction(clip);
+ const idle=actions.idle;if(idle){idle.play();mixer.update(0)}
+ pivot.updateMatrixWorld(true);const bounds=new T.Box3().setFromObject(model,true),size=bounds.getSize(new T.Vector3());if(!Number.isFinite(size.y)||size.y<=0)throw Error('invalid model bounds');
+ const k=1.72/size.y;fit.scale.setScalar(k);fit.position.set(-(bounds.min.x+bounds.max.x)*.5*k,-bounds.min.y*k,-(bounds.min.z+bounds.max.z)*.5*k);
+ model.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true}});hero.model=model;hero.modelFit=fit;hero.g.add(pivot);hero.body.visible=false;hero.mixer=mixer;hero.actions=actions;hero.action=idle||null;$('avatarNote').textContent='מודל אנושי טעון • אנימציות מקוריות';}
  catch(e){if(ticket===requestAvatar)$('avatarNote').textContent='המודל החיצוני לא נטען — הדמות הקלה זמינה';console.warn('Avatar fallback',e)}
 }
 const avatarList=$('avatarList');for(let i=0;i<profiles.length;i++){const p=profiles[i],b=document.createElement('button');b.className='avatar-option';b.type='button';b.innerHTML='<span class="avatar-swatch" style="background:#'+p.top.toString(16).padStart(6,'0')+'"></span><b>'+p.name+'</b><small>'+p.desc+'</small>';b.setAttribute('aria-pressed',String(i===selected));b.onclick=()=>chooseAvatar(i);avatarList.append(b)}
