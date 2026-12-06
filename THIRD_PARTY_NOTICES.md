@@ -50,3 +50,7 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+
+## Automatic vehicle models
+
+The six optional automatically loaded vehicle GLBs (city bus, delivery van, family sedan, city taxi, sport motorcycle, and pickup truck) are provided by [tevy](https://tevy.dev/models), published under CC0 1.0. Source: https://tevy.dev/docs . Version-pinned LOD1 files are loaded from `https://tevy.dev/models/<slug>/v1/lod1.glb`. The game adapts their scale and moving parts; the original files are not bundled in this repository.
