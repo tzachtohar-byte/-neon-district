@@ -54,3 +54,7 @@ SOFTWARE.
 ## Automatic vehicle models
 
 The six optional automatically loaded vehicle GLBs (city bus, delivery van, family sedan, city taxi, sport motorcycle, and pickup truck) are provided by [tevy](https://tevy.dev/models), published under CC0 1.0. Source: https://tevy.dev/docs . Version-pinned LOD1 files are loaded from `https://tevy.dev/models/<slug>/v1/lod1.glb`. The game adapts their scale and moving parts; the original files are not bundled in this repository.
+
+## Alpha 0.21 expanded automatic fleet
+
+Additional CC0 assets from tevy: supercar (v2), SUV, muscle car, aircraft fuel truck, light helicopter, light aircraft, speedboat, personal watercraft and narrowbody airliner (v1). All use the pinned LOD1 GLB URLs. Local ZIP imports were retired. See https://tevy.dev/models and https://tevy.dev/docs .
