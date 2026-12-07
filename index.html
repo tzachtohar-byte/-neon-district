@@ -2,7 +2,7 @@
 <html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="theme-color" content="#101723"><link rel="manifest" href="/manifest.webmanifest"><title>NEON DISTRICT</title>
 <style>
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#101723;color:white;font-family:Arial,sans-serif;touch-action:none;user-select:none}#world{position:fixed;inset:0;width:100%;height:100%;display:block}#hud{position:fixed;top:12px;right:12px;display:grid;gap:6px;pointer-events:none;text-shadow:0 2px 3px #000}.panel{background:#0d1729d9;border:1px solid #ffffff28;border-radius:10px;padding:9px 13px;backdrop-filter:blur(6px)}.brand{font-weight:900;letter-spacing:2px;color:#65e6ff;font-size:14px;direction:ltr}.cash{font-size:22px;font-weight:bold;color:#94f7bd}.sub{font-size:12px;color:#cedbea}#map{position:fixed;left:12px;top:12px;width:124px;height:124px;background:#111b28dd;border:2px solid #e6f3ff99;border-radius:50%;box-shadow:0 4px 20px #0007}#mission{position:fixed;top:150px;left:12px;width:170px;font-size:13px;line-height:1.5;pointer-events:none}#joy{position:fixed;left:max(22px,env(safe-area-inset-left));bottom:26px;width:120px;height:120px;border-radius:100%;border:2px solid #ffffff55;background:#07111d55;display:grid;place-items:center}#stick{width:52px;height:52px;border-radius:100%;background:#e6f3ff55;border:2px solid #fff7;pointer-events:none}#actions{position:fixed;right:22px;bottom:26px;display:grid;grid-template-columns:66px 66px;gap:10px;direction:ltr}button{font:inherit;color:white;background:#142339b8;border:1px solid #a5d7ff66;border-radius:50%;width:66px;height:66px;touch-action:none;font-weight:bold;cursor:pointer}button:active{background:#1783a9}#enter{grid-column:1/3;width:142px;height:48px;border-radius:30px;background:#087b98ce}#status{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#0a1224bb;padding:8px 12px;border-radius:30px;font-size:12px;white-space:nowrap;pointer-events:none}#start{position:fixed;inset:0;display:grid;place-items:center;background:linear-gradient(145deg,#071321ed,#163a4dd9);z-index:10;padding:24px}.intro{max-width:500px;width:100%;text-align:center}.intro h1{font-size:clamp(35px,9vw,80px);line-height:.9;letter-spacing:3px;color:#c2f5ff;margin:12px 0;text-shadow:0 0 30px #3be3ff66;direction:ltr}.intro p{color:#c7d8e2;line-height:1.6}.intro button{border-radius:12px;width:100%;height:53px;background:#b9f5fc;color:#102131;border:0;margin-top:8px}.intro small{display:block;margin:14px;color:#aeb9c8}#settings{position:fixed;top:12px;left:146px;width:40px;height:40px;border-radius:12px}#err{color:#ffb8af}#hint{position:fixed;bottom:100px;left:50%;transform:translateX(-50%);font-size:13px;background:#111b2be0;padding:7px 10px;border-radius:6px;pointer-events:none} @media(max-height:480px){#map{width:95px;height:95px}#mission{top:112px;width:140px;font-size:11px}#settings{left:115px}#joy{width:104px;height:104px;bottom:15px}#actions{bottom:15px;grid-template-columns:55px 55px}#actions button{width:55px;height:55px}#actions #enter{width:120px;height:38px}#hint{bottom:64px}}
-#joy{direction:ltr;touch-action:none;background:radial-gradient(circle,#122c4255 28%,#0b1b2caa 29%,#0b1b2c88 68%,#c3edff44 69%,#12243999 72%);box-shadow:inset 0 0 16px #0004;z-index:3}#stick{width:46px;height:46px;background:#bbdeeb99;border:2px solid #ebfaffb0;box-shadow:0 3px 10px #0005;transition:transform .09s ease-out}#joy.held #stick{transition:none;background:#a1e7ffcc}#joy:before{content:'✛';position:absolute;inset:0;display:grid;place-items:center;color:#e0f6ff45;font-size:68px;pointer-events:none}#stick{position:relative}@media(max-height:480px){#joy{width:122px;height:122px;bottom:15px}#stick{width:46px;height:46px}}#avatarList{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;direction:ltr;margin:10px 0} .intro .avatar-option{margin:0;border:1px solid #56758b;background:#14263b;color:#e9f9ff;border-radius:9px;width:100%;height:auto;min-height:76px;padding:7px 3px;display:flex;flex-direction:column;gap:3px;align-items:center;font-size:12px}.intro .avatar-option[aria-pressed=true]{border-color:#70f1e8;background:#275264;box-shadow:0 0 0 1px #70f1e8}.avatar-swatch{width:25px;height:25px;border-radius:50%;border:1px solid #fff8}.intro .avatar-option small{margin:0;font-size:9px;line-height:1.2;color:#c4dae2;direction:rtl}.intro #avatarNote{color:#b1e9e8;font-size:11px;min-height:16px}#start{overflow:auto;touch-action:pan-y}.intro{margin:auto}@media(max-height:480px){#start{padding:10px}.intro h1{font-size:34px;margin:5px}.intro p{margin:4px;font-size:12px}.intro small{margin:6px}.intro .avatar-option{min-height:54px;padding:4px}.avatar-swatch{width:18px;height:18px}.intro #play{height:39px;margin-top:4px}} </style></head><body><canvas id="world"></canvas><canvas id="map" width="160" height="160"></canvas><div id="hud"><div class="panel"><div class="brand">NEON DISTRICT</div><div class="cash" id="money">$0</div><div class="sub" id="mode">הליכה</div></div></div><div id="mission" class="panel"><span id="missionText">משימה: הגיעו לסמן הטורקיז</span><br><b id="distance">—</b></div><button id="settings" aria-label="החלפת יום ולילה">☀</button><div id="joy"><div id="stick"></div></div><div id="actions"><button id="enter">כניסה לרכב</button><button id="run">ריצה</button><button id="jump">קפיצה</button></div><div id="hint">גררו למצלמה • במטוס: למעלה לנסיקה, למטה לנחיתה, מצערת להאצה</div><div id="status">ALPHA 0.41</div><div id="start"><div class="intro"><div style="letter-spacing:4px;color:#69eaff">OPEN WORLD • ALPHA 0.41</div><h1>NEON<br>DISTRICT</h1><p>עולם מורחב: ערים, חוף, אזור מטענים, שכונות, הרים ושדה תעופה. בחרו יעד במפה.</p><div id="avatarList" aria-label="בחירת דמות"></div><div id="avatarNote" aria-live="polite"></div><button id="play" disabled>טוען מנוע משחק...</button><small>מומלץ לשחק לרוחב · ג'ויסטיק או WASD · גרירת מסך למצלמה</small><div id="err"></div></div></div>
+#joy{direction:ltr;touch-action:none;background:radial-gradient(circle,#122c4255 28%,#0b1b2caa 29%,#0b1b2c88 68%,#c3edff44 69%,#12243999 72%);box-shadow:inset 0 0 16px #0004;z-index:3}#stick{width:46px;height:46px;background:#bbdeeb99;border:2px solid #ebfaffb0;box-shadow:0 3px 10px #0005;transition:transform .09s ease-out}#joy.held #stick{transition:none;background:#a1e7ffcc}#joy:before{content:'✛';position:absolute;inset:0;display:grid;place-items:center;color:#e0f6ff45;font-size:68px;pointer-events:none}#stick{position:relative}@media(max-height:480px){#joy{width:122px;height:122px;bottom:15px}#stick{width:46px;height:46px}}#avatarList{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;direction:ltr;margin:10px 0} .intro .avatar-option{margin:0;border:1px solid #56758b;background:#14263b;color:#e9f9ff;border-radius:9px;width:100%;height:auto;min-height:76px;padding:7px 3px;display:flex;flex-direction:column;gap:3px;align-items:center;font-size:12px}.intro .avatar-option[aria-pressed=true]{border-color:#70f1e8;background:#275264;box-shadow:0 0 0 1px #70f1e8}.avatar-swatch{width:25px;height:25px;border-radius:50%;border:1px solid #fff8}.intro .avatar-option small{margin:0;font-size:9px;line-height:1.2;color:#c4dae2;direction:rtl}.intro #avatarNote{color:#b1e9e8;font-size:11px;min-height:16px}#start{overflow:auto;touch-action:pan-y}.intro{margin:auto}@media(max-height:480px){#start{padding:10px}.intro h1{font-size:34px;margin:5px}.intro p{margin:4px;font-size:12px}.intro small{margin:6px}.intro .avatar-option{min-height:54px;padding:4px}.avatar-swatch{width:18px;height:18px}.intro #play{height:39px;margin-top:4px}} </style></head><body><canvas id="world"></canvas><canvas id="map" width="160" height="160"></canvas><div id="hud"><div class="panel"><div class="brand">NEON DISTRICT</div><div class="cash" id="money">$0</div><div class="sub" id="mode">הליכה</div></div></div><div id="mission" class="panel"><span id="missionText">משימה: הגיעו לסמן הטורקיז</span><br><b id="distance">—</b></div><button id="settings" aria-label="החלפת יום ולילה">☀</button><div id="joy"><div id="stick"></div></div><div id="actions"><button id="enter">כניסה לרכב</button><button id="run">ריצה</button><button id="jump">קפיצה</button></div><div id="hint">גררו למצלמה • במטוס: למעלה לנסיקה, למטה לנחיתה, מצערת להאצה</div><div id="status">ALPHA 0.42</div><div id="start"><div class="intro"><div style="letter-spacing:4px;color:#69eaff">OPEN WORLD • ALPHA 0.42</div><h1>NEON<br>DISTRICT</h1><p>עולם מורחב: ערים, חוף, אזור מטענים, שכונות, הרים ושדה תעופה. בחרו יעד במפה.</p><div id="avatarList" aria-label="בחירת דמות"></div><div id="avatarNote" aria-live="polite"></div><button id="play" disabled>טוען מנוע משחק...</button><small>מומלץ לשחק לרוחב · ג'ויסטיק או WASD · גרירת מסך למצלמה</small><div id="err"></div></div></div>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.1/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.1/examples/jsm/"}}</script><script type="module">
 const $=id=>document.getElementById(id);
 try{
@@ -153,7 +153,7 @@ function labelMaterial(str,bg='#17534e'){const cv=document.createElement('canvas
 function signpost(x,z,name,angle=0){C(0x626c72,x,1.9,z,.09,3.8,.09);part(signGeo,labelMaterial(name),x,3.3,z,4.6,1.15,1,angle);obstacles.push({x,z,r:.15})}
 function lamp(x,z){captureCityVisual('lamp33',x,z,1,5.2,.45,0,0);C(0x394d53,x,2.6,z,.095,5.2,.095);B(0x48575e,x,.8+4.2,z,.85,.13,.22);B(lampMat,x,4.87,z,.54,.09,.25);streetLamps.push({x,z,y:4.87});obstacles.push({x,z,r:.16});finishCityVisual()}
 function trafficSignal(x,z){captureCityVisual('signal33',x,z,.50,3.60,.50,0,0);signalPoles31.push({x,z});C(0x4d5558,x,1.6,z,.075,3.2,.075);B(0x20292e,x,3.15,z,.29,.8,.29);for(let i=0;i<3;i++){const y=3.4-i*.24;for(const side of [-1,1]){part(sphereGeo,signalMats[0][i],x,y,z+side*.16,.09,.09,.045);part(sphereGeo,signalMats[1][i],x+side*.16,y,z,.045,.09,.09)}}obstacles.push({x,z,r:.16});finishCityVisual()}
-function solidBuilding(x,z,w,d,h,col,kind=''){B(architectureMaterial(x,z,kind,Math.floor(x*.17+z*.13)),x,h/2+.22,z,w,h,d);B(frame,x,h+.28,z,w+.3,.24,d+.3);obstacles.push({x,z,w:w/2+.1,d:d/2+.1,top:h+.5,stand:true,roof41:true});buildings.push({x,z,w,d,h,streetKind:kind||((h<7)?'house':'mixed'),frontSide:1});}
+function solidBuilding(x,z,w,d,h,col,kind=''){B(architectureMaterial(x,z,kind,Math.floor(x*.17+z*.13)),x,h/2+.22,z,w,h,d);B(frame,x,h+.28,z,w+.3,.24,d+.3);obstacles.push({x,z,w:w/2+.1,d:d/2+.1,top:h+.5});buildings.push({x,z,w,d,h,streetKind:kind||((h<7)?'house':'mixed'),frontSide:1});}
 function suburb(cx,warm){
  for(const q of [-48,0,48]){pavedRoad(cx+q,0,11,140);pavedRoad(cx,q,140,11)}
  for(let i=-1;i<1;i++)for(let j=-1;j<1;j++){const x=cx+i*48+24,z=j*48+24;B(curb,x,.09,z,35,.22,35);ground(0xffffff,paveTex,x,.205,z,35,35,7,7);
@@ -876,7 +876,7 @@ function buildArchitecture29(){
  const paved=surfaces.filter(b=>b.y>=.17).map(b=>rect(b.x,b.z,b.w*2,b.d*2));
  const walkways=cityInfrastructure.walkways||[];
  function clearLot(q,margin=.25){return q.x-q.w/2>coastX+60&&Math.abs(q.x)+q.w/2<840&&Math.abs(q.z)+q.d/2<840&&baseHeight(q.x,q.z)<.12&&!mapRoads.some(b=>hit(q,b,margin))&&!buildings.some(b=>hit(q,b,margin))&&!walkways.some(b=>hit(q,b,margin))&&!paved.some(b=>hit(q,b,margin))&&!infillParks.some(b=>hit(q,b,margin))&&!obstacles.some(b=>{const a=b.a||0,w=b.r??(Math.abs(Math.cos(a))*b.w+Math.abs(Math.sin(a))*b.d),d=b.r??(Math.abs(Math.sin(a))*b.w+Math.abs(Math.cos(a))*b.d);return hit(q,rect(b.x,b.z,w*2,d*2),margin)})}
- function barrier(x,z,w,d,h,col){B(col,x,h/2+.10,z,w,h,d);obstacles.push({x,z,w:w/2,d:d/2,bottom:0,top:h+.1,stand:true,wall41:true})}
+ function barrier(x,z,w,d,h,col){B(col,x,h/2+.10,z,w,h,d);obstacles.push({x,z,w:w/2,d:d/2,bottom:0,top:h+.1})}
  const numberMats=new Map();function numberMat(n){if(!numberMats.has(n))numberMats.set(n,labelMaterial(String(n),'#43565a'));return numberMats.get(n)}
  for(const [i,b] of buildings.entries()){
   if(!b.h||b.w<7||b.d<7||b.h<3)continue;const district=architectureDistrict(b.x,b.z,b.streetKind),side=b.frontSide||1,front=b.z+side*b.d/2,h=b.h,variant=i%3;
@@ -1767,7 +1767,7 @@ const sitBtn=document.createElement('button');sitBtn.id='sitBtn';sitBtn.textCont
 function updateSitHud(){sitBtn.style.display=seatState||benchNear()&&!nearLadder?'block':'none';sitBtn.textContent=seatState?'קימה':'ישיבה'}
 function enter(){if(!active||climbState||vehicleTransition)return;if(seatState){toggleBench();return}if(activeBoat){leaveBoat();return}if(!driving&&!flying&&enterBoat())return;if(swimming)return;if(flying){if(activeHeli)leaveHeli();else leavePlane();return}if(!driving&&(enterHeli()||enterPlane()))return;if(driving){startVehicleTransition(driving,true);return}const c=nearest();if(c&&c.g.position.distanceTo(hero.g.position)<Math.max(4,(c.halfD||2.2)+1.2))startVehicleTransition(c)}
 const landingBtn=document.createElement('button');landingBtn.id='landingBtn';landingBtn.textContent='נחיתה אוטומטית';landingBtn.style.cssText='display:none;position:fixed;right:12px;top:145px;width:116px;height:40px;border-radius:10px;background:#276e86;z-index:7;font-size:12px';document.body.append(landingBtn);landingBtn.onclick=()=>{if(flying&&flightState().airborne){if(activeHeli)toggleHeliLanding();else startLandingAssist()}};const flightNotice=document.createElement('div');flightNotice.id='flightNotice';flightNotice.style.cssText='display:none;position:fixed;top:53px;left:50%;transform:translateX(-50%);background:#0d2035dd;padding:7px 12px;border-radius:8px;font-size:12px;max-width:65vw;text-align:center;pointer-events:none;z-index:6';document.body.append(flightNotice);function updateFlightHud(){const h=flightState();landingBtn.style.display=flying&&h.airborne?'block':'none';landingBtn.textContent=h.assist?'ביטול נחיתה':'נחיתה אוטומטית';flightNotice.style.display=flying?'block':'none';flightNotice.textContent=h.notice||(activeHeli?'ג׳ויסטיק לתנועה · עלייה/ירידה לגובה':h.airborne?'ג׳ויסטיק למטה להנמכה · אפשר נחיתה אוטומטית':'מצערת וג׳ויסטיק למעלה להמראה')}
-let planeBrake=false;function dojump(){if(vehicleTransition)return;if(seatState){toggleBench();return}if(climbState||swimming||activeBoat)return;if(driving)driving.brakeUntil=time+.55;if(flying){if(!activeHeli)plane.speed=Math.max(0,plane.speed-2);return}if(!driving&&jump===0){const free=findFreeClimb41(hero.g.position);if(free&&beginFreeClimb41(free))return;const q=parkourNear32(hero.g.position);if(q&&q.index<q.route.points.length-1&&beginParkour32(q))return;vy=6.2;jump=1}else if(driving)driving.speed*=.6}
+let planeBrake=false;function dojump(){if(vehicleTransition)return;if(seatState){toggleBench();return}if(climbState||swimming||activeBoat)return;if(driving)driving.brakeUntil=time+.55;if(flying){if(!activeHeli)plane.speed=Math.max(0,plane.speed-2);return}if(!driving&&jump===0){vy=6.2;jump=1}else if(driving)driving.speed*=.6}
 $('enter').onclick=enter;$('jump').onpointerdown=e=>{if(flying){planeBrake=true;e.currentTarget.setPointerCapture(e.pointerId)}dojump()};$('jump').onpointerup=$('jump').onpointercancel=$('jump').onlostpointercapture=()=>planeBrake=false;$('run').onpointerdown=e=>{boost=true;e.currentTarget.setPointerCapture(e.pointerId)};$('run').onpointerup=$('run').onpointercancel=$('run').onlostpointercapture=()=>boost=false;
 addEventListener('keydown',e=>{if(mapPaused||e.target?.matches?.('input,textarea,[contenteditable=true]'))return;keys[e.code]=true;if(e.code==='KeyE'&&!e.repeat)enter();if(e.code==='Space'&&!e.repeat)dojump();if(['Space','ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(e.code))e.preventDefault()});addEventListener('keyup',e=>keys[e.code]=false);addEventListener('blur',()=>{for(const k in keys)keys[k]=false;clearJoy();boost=false;planeBrake=false});
 const nightLights=Array.from({length:3},()=>{const l=new T.PointLight(0xffd59c,0,15,2);scene.add(l);return l});let nextLightUpdate=0;const roomLight34=new T.PointLight(0xffebcd,0,13,2);scene.add(roomLight34);
@@ -1903,7 +1903,7 @@ function updateVehicleDetail(p){
  const q=quality,range=[42,85,145][q],visibleRange=520,attachQueue=[];
  for(let i=0;i<cars.length;i++){const c=cars[i],d=Math.hypot(c.g.position.x-p.x,c.g.position.z-p.z),own=c===driving||vehicleTransition?.car===c;
   c.g.visible=!c.ai?.localDormant&&(own||d<visibleRange+(c.g.visible?16:0));
-  if(!c.detail&&c.g.visible&&!own&&!(climbState?.free41&&climbState.car===c)&&!(d<2.8&&!driving&&p.y>c.g.position.y+.4)){const kind=stockKind(c,i),a=stockTemplates.get(kind);if(a&&d<Math.max(100,range))attachQueue.push({c,kind,a,d})}
+  if(!c.detail&&c.g.visible&&!own&&!(d<2.8&&!driving&&p.y>c.g.position.y+.4)){const kind=stockKind(c,i),a=stockTemplates.get(kind);if(a&&d<Math.max(100,range))attachQueue.push({c,kind,a,d})}
   if(!c.detail)continue;
   const radius=Math.max(range,c.detailSource==='stock'?(c.type==='bus'?180:100):range);
   const show=own||c.g.visible&&d<radius+(c.detail.visible?24:0);
@@ -1998,7 +1998,7 @@ const vehicleHud=document.createElement('div');vehicleHud.style.cssText='display
 const fuelBtn=document.createElement('button');fuelBtn.style.cssText='display:none;position:fixed;right:18px;bottom:184px;width:105px;height:40px;border-radius:9px;background:#276b60;z-index:6;font-size:12px';document.body.append(fuelBtn);
 function fuelZone(c){const p=c.g.position;return p.x>170&&p.x<198&&p.z>18&&p.z<33&&Math.abs(c.speed)<.8}
 function refuel(c){if(!c||!fuelZone(c))return 0;const amount=Math.min(100-c.fuel,Math.floor(money)*2);if(amount<.1)return 0;const cost=Math.ceil(amount/2);money-=cost;c.fuel=Math.min(100,c.fuel+amount);return amount}
-fuelBtn.onclick=()=>{if(!driving)return;const amount=refuel(driving);$('status').textContent=amount?'תדלוק הושלם':driving.fuel>=99.9?'המיכל מלא':'אין מספיק כסף';setTimeout(()=>$('status').textContent='ALPHA 0.41',2000)};
+fuelBtn.onclick=()=>{if(!driving)return;const amount=refuel(driving);$('status').textContent=amount?'תדלוק הושלם':driving.fuel>=99.9?'המיכל מלא':'אין מספיק כסף';setTimeout(()=>$('status').textContent='ALPHA 0.42',2000)};
 function updateFuelHud(){garageBtn.style.display=garageArea37(driving)&&!vehicleTransition?'block':'none';garageBtn.textContent=Math.abs(driving?.speed||0)>=1.5?'עצירה במוסך':'מוסך · תיקון';vehicleHud.style.display=driving?'block':'none';fuelBtn.style.display=driving&&fuelZone(driving)?'block':'none';if(!driving)return;const f=driving.fuel;$('conditionLabel').textContent='מצב רכב '+Math.round(driving.condition)+'%';$('conditionBar').style.width=driving.condition+'%';$('conditionBar').style.background=driving.condition<30?'#fa6b61':'#83bde5';$('fuelLabel').textContent='דלק '+Math.ceil(f)+'%';$('fuelBar').style.width=f+'%';$('fuelBar').style.background=f<15?'#fa6b61':'#69e4ad';fuelBtn.textContent=f>=99.9?'מיכל מלא':'תדלוק $'+Math.ceil((100-f)/2)}
 regions.push({x:184,z:18,name:'NEON FUEL'});
 const shopBtn=document.createElement('button');shopBtn.textContent='קנייה';shopBtn.style.cssText='position:fixed;right:18px;bottom:184px;width:80px;height:38px;border-radius:12px;background:#27716e;z-index:6;display:none';document.body.append(shopBtn);
@@ -2078,7 +2078,7 @@ function updateJob(p,dt){
  $('busProgressText').textContent=ready?'מעלה נוסעים…':check.inside?'עצרי את האוטובוס בתוך התחנה':Math.abs(check.along)>8.5?'התקדמי לתוך השטח המסומן':'היכנסי לשטח המסומן ליד המדרכה';
  $('busProgressFill').style.width=(ready?Math.min(100,Math.round((j.hold+dt)/holdTime*100)):0)+'%';
  }else jobGem.material.color.setHex(0xffc451);
- if(ready){j.hold+=dt;if(j.hold>=holdTime){j.index++;j.hold=0;if(j.index>=j.stops.length){completeJob();return}updateWorkProps();if(busActive){busProgress.style.display='none';$('status').textContent='נוסעים עלו — התחנה הבאה';setTimeout(()=>{$('status').textContent='ALPHA 0.41'},2200)}}}else j.hold=0;
+ if(ready){j.hold+=dt;if(j.hold>=holdTime){j.index++;j.hold=0;if(j.index>=j.stops.length){completeJob();return}updateWorkProps();if(busActive){busProgress.style.display='none';$('status').textContent='נוסעים עלו — התחנה הבאה';setTimeout(()=>{$('status').textContent='ALPHA 0.42'},2200)}}}else j.hold=0;
  $('missionText').textContent=jobInstruction()+(ready?' · '+Math.min(100,Math.floor(j.hold/holdTime*100))+'%':'')+' | '+(jobTarget()?.name||q.name);
 }
 function renderJobs(){const list=$('jobList'),current=$('activeJobCard');list.replaceChildren();current.replaceChildren();$('careerStats').textContent='הכנסות מעבודות: $'+career.earned+' · עבודות שהושלמו: '+(career.taxi+career.delivery+career.bus+career.airport);
@@ -2142,7 +2142,7 @@ function summonOwnedVehicle(a){
  const q=summonSpot(c,p);if(!q)return 'לא נמצא מקום פנוי בכביש בטווח 140 מטר. נסי להתקרב לכביש';
  c.g.position.set(q.x,q.y,q.z);c.g.rotation.set(0,q.a,0);c.g.visible=true;c.speed=0;c.lastSpeed=0;c.suspensionSpeed=0;c.suspensionPitch=0;c.springV36=0;c.roadBank36=0;c.visualYaw=q.a;c.brakeUntil=0;
  for(const door of c.doors||[])door.pivot.rotation.y=0;for(const door of c.importedRig?.doors||[])door.pivot.rotation.y=0;
- saveGame();trackAsset(a);$('status').textContent='הרכב הוזמן — '+Math.round(q.dist)+' מטר ממך';setTimeout(()=>{$('status').textContent='ALPHA 0.41'},3500);return ''
+ saveGame();trackAsset(a);$('status').textContent='הרכב הוזמן — '+Math.round(q.dist)+' מטר ממך';setTimeout(()=>{$('status').textContent='ALPHA 0.42'},3500);return ''
 }
 function buyAsset(kind,id){
  let item,list,price;if(kind==='home'){item=homes.find(h=>h.id===id);list=estate.homes;price=item?.price}
@@ -2199,10 +2199,10 @@ estateBtn.onclick=()=>openEstate();$('estateClose').onclick=()=>{estatePaused=fa
 function insideHome(p){return homes.find(h=>Math.abs(p.x-h.x)<h.w/2-.2&&Math.abs(p.z-h.z)<h.d/2-.2&&p.y<2.5)}
 function nearHome(p){return homes.find(h=>Math.hypot(p.x-h.door.x,p.z-h.door.z)<3.5)||insideHome(p)}
 function restAtHome(h){if(!h||!estate.homes.includes(h.id)||driving||flying||insideHome(hero.g.position)!==h)return false;coffeeUntil=time+120;estate.home=h.id;saveGame();return true}
-homeAction.onclick=()=>{if(!currentHome)return;if(estate.homes.includes(currentHome.id)&&insideHome(hero.g.position)===currentHome){if(restAtHome(currentHome)){$('status').textContent='מנוחה בבית · ריצה מהירה למשך 2 דקות';setTimeout(()=>{$('status').textContent='ALPHA 0.41'},3000)}}else openEstate('homes')};
+homeAction.onclick=()=>{if(!currentHome)return;if(estate.homes.includes(currentHome.id)&&insideHome(hero.g.position)===currentHome){if(restAtHome(currentHome)){$('status').textContent='מנוחה בבית · ריצה מהירה למשך 2 דקות';setTimeout(()=>{$('status').textContent='ALPHA 0.42'},3000)}}else openEstate('homes')};
 function updateEstate(p,dt){advanceBusiness(dt);currentHome=!driving&&!flying?nearHome(p):null;for(const h of homes)h.roof.visible=insideHome(p)!==h||!!driving||flying;homeAction.style.display=currentHome?'block':'none';if(currentHome)homeAction.textContent=estate.homes.includes(currentHome.id)&&insideHome(p)===currentHome?'מנוחה בבית':'פרטי הבית';if(trackedAsset){const q=assetTarget(trackedAsset);waypoint={x:q.x,z:q.z};estateMarker.visible=true;estateMarker.position.set(q.x,terrainAt(q.x,q.z)+2.5+Math.sin(time*3)*.2,q.z);estateGem.rotation.y=time;if(driving&&trackedAsset.kind==='vehicle'&&trackedAsset.item.c===driving){trackedAsset=null;waypoint=null}}else estateMarker.visible=false}
 let climbState=null,nearLadder=null,publicInside=null;
-let nearParkour32=null;const parkourRoutes32=[];
+// Ladder-only traversal.
 const ladderBtn=document.createElement('button');ladderBtn.id='ladderBtn';ladderBtn.style.cssText='display:none;position:fixed;right:18px;bottom:184px;width:114px;height:40px;border-radius:9px;background:#287d77;z-index:8;font-size:12px';document.body.append(ladderBtn);
 function ladderNear(p){return ladders.find(l=>Math.abs(p.y-l.roofY)<.45&&Math.hypot(p.x-l.top.x,p.z-l.top.z)<1.8||p.y<.8&&Math.hypot(p.x-l.bottom.x,p.z-l.bottom.z)<1.65)}
 function beginClimb(l){if(!l||seatState||vehicleTransition||driving||flying||activeBoat||swimming||climbState||jump)return false;const p=hero.g.position,down=p.y>l.roofY-.4;if(ladderNear(p)!==l)return false;climbState={l,down,t:0};resetDriveInput();jump=0;vy=0;hero.g.rotation.y=0;return true}
@@ -2234,199 +2234,11 @@ function poseClimb(l,weight=1){if(hero.motionDetail35)clearHumanMotion35(hero);i
  }
 }
 // Each route uses physical ledges and the actual solid-building roof collider.
-function parkourStaticClear32(p,extra=[],skip=null){const a={x:p.x,y:p.y,z:p.z,r:.32,height:1.72};return ![...nearbyObstacles(p.x,p.z,2),...extra].some(b=>b!==skip&&verticalOverlap(a,b)&&overlaps(a,b))}
-function parkourPath32(from,to,route){
- const side=route.side,z=route.outerZ,up=to.y>=from.y;
- const outA=new T.Vector3(from.x,from.y,z),outB=new T.Vector3(to.x,to.y,z);
- if(up)return [from.clone(),outA,new T.Vector3(from.x,to.y,z),outB,to.clone()];
- return [from.clone(),outA,new T.Vector3(to.x,from.y,z),outB,to.clone()]
-}
-function pathClear32(path,extra=[]){for(let k=1;k<path.length;k++){const a=path[k-1],b=path[k],n=Math.max(1,Math.ceil(a.distanceTo(b)/.18));for(let i=0;i<=n;i++){const p=a.clone().lerp(b,i/n);if(!parkourStaticClear32(p,extra))return false}}return true}
-function buildParkour32(){
- const candidates=buildings.filter(b=>b.h>=3.5&&b.h<=9.1&&b.w>=8&&b.d>=8).sort((a,b)=>Math.hypot(a.x,a.z)-Math.hypot(b.x,b.z));
- for(const b of candidates){
-  if(parkourRoutes32.length>=14)break;
-  if(parkourRoutes32.some(r=>Math.hypot(r.b.x-b.x,r.b.z-b.z)<38))continue;
-  const wall=obstacles.find(o=>o.x===b.x&&o.z===b.z&&o.w!==undefined&&Math.abs(o.w-b.w/2)<.2&&Math.abs(o.d-b.d/2)<.2&&Number.isFinite(o.top)&&o.top>b.h&&o.top<b.h+.8);
-  if(!wall)continue;
-  for(const side of [b.frontSide===1?-1:1,b.frontSide===1?1:-1]){
-   const face=b.z+side*wall.d,outerZ=face+side*1.47,x=b.x+b.w*.20,groundY=terrainAt(x,outerZ),ground=new T.Vector3(x,groundY,outerZ);
-   if(onStreet(x,outerZ)||!parkourStaticClear32(ground)||!parkourStaticClear32(new T.Vector3(x+1.6,groundY,outerZ)))continue;
-   const total=wall.top-groundY,n=Math.ceil(total/1.02),rise=total/n,points=[ground],blocks=[];
-   for(let i=1;i<n;i++){const xx=x+(i%2?0:1.55),top=groundY+i*rise,zz=face+side*.53;
-    blocks.push({x:xx,z:zz,w:.64,d:.52,bottom:top-.16,top,stand:true,parkour32:true});points.push(new T.Vector3(xx,top+.012,face+side*.76))}
-   const roof=new T.Vector3(x,wall.top+.015,face-side*.75);points.push(roof);
-   const route={b,side,outerZ,points,wall,blocks,id:parkourRoutes32.length+1};
-   if(!points.every(p=>parkourStaticClear32(p,blocks)))continue;
-   let valid=true;for(let i=1;i<points.length;i++)if(!pathClear32(parkourPath32(points[i-1],points[i],route),blocks)){valid=false;break}
-   if(!valid)continue;
-   wall.stand=true;for(const o of blocks){obstacles.push(o);box(0x9a9990,o.x,o.top-.08,o.z,o.w*2,.16,o.d*2);box(0x666b69,o.x,o.top-.19,o.z-side*.31,o.w*1.45,.09,.28)}
-   parkourRoutes32.push(route);break
-  }
- }
- cityInfrastructure.report.parkourRoutes=parkourRoutes32.length;cityInfrastructure.report.parkourLedges=parkourRoutes32.reduce((a,r)=>a+r.blocks.length,0)
-}
-buildParkour32();
-// Alpha 0.41: free environmental traversal, derived from real support/collision shapes.
-const freeDistance41=(a,b)=>Math.hypot(a.x-b.x,a.z-b.z);
-let nearFree41=null,nearDown41=null,nextFreeScan41=-1,freeSafe41=null;
-function climbFaces41(p,o){
- const angle=o.a||0,co=Math.cos(angle),si=Math.sin(angle),dx=p.x-o.x,dz=p.z-o.z,u=dx*co-dz*si,v=dx*si+dz*co;
- const world=(x,z)=>({x:o.x+x*co+z*si,z:o.z-x*si+z*co}),out=[];
- if(o.r!==undefined){const d=Math.hypot(dx,dz);if(d<.01)return out;const nx=dx/d,nz=dz/d;out.push({edge:{x:o.x+nx*o.r,z:o.z+nz*o.r},nx,nz,depth:o.r*2,land:{x:o.x,z:o.z}});return out}
- for(const axis of [0,1])for(const sign of [-1,1]){
-  const half=axis===0?o.w:o.d,other=axis===0?o.d:o.w;
-  if(!(half>0&&other>0))continue;
-  const along=Math.max(-Math.max(0,other-.27),Math.min(Math.max(0,other-.27),axis===0?v:u));
-  const edge=axis===0?world(sign*half,along):world(along,sign*half);
-  const normal=axis===0?{nx:sign*co,nz:-sign*si}:{nx:sign*si,nz:sign*co};
-  const outward=(p.x-edge.x)*normal.nx+(p.z-edge.z)*normal.nz;
-  if(outward<.15)continue;
-  const inset=Math.min(.55,half),land={x:edge.x-normal.nx*inset,z:edge.z-normal.nz*inset};
-  out.push({edge,...normal,depth:half*2,land})
- }return out
-}
-function freeClear41(p){return !blockedShape({x:p.x,z:p.z,y:p.y,r:.32,height:1.72},hero.g)}
-function freePathClear41(path){for(let i=1;i<path.length;i++){const a=path[i-1],b=path[i],n=Math.max(1,Math.ceil(a.distanceTo(b)/.15));for(let j=0;j<=n;j++){const v=a.clone().lerp(b,j/n);if(!freeClear41(v))return false}}return true}
-function freeCandidates41(p){
- const out=[];
- for(const o of nearbyObstacles(p.x,p.z,3.2)){
-  if(!o.stand||!Number.isFinite(o.top))continue;
-  if(o.r!==undefined?o.r<.23:Math.min(o.w,o.d)<.055)continue;
-  out.push({shape:o,top:o.top,car:null})
- }
- for(const c of cars){if(c.ai||c===driving||Math.abs(c.speed)>.3||Math.hypot(c.g.position.x-p.x,c.g.position.z-p.z)>5)continue;const o=collider(c.g);if(c.type==='bike'||o.w<.4)continue;out.push({shape:o,top:o.y+o.height,car:c})}
- return out
-}
-function findFreeClimb41(p){
- if(driving||flying||activeBoat||swimming||seatState||vehicleTransition||climbState||jump)return null;
- const heading={x:Math.sin(hero.g.rotation.y),z:Math.cos(hero.g.rotation.y)},choices=[];
- for(const item of freeCandidates41(p)){
-  const rise=item.top-p.y;if(rise<.28||rise>1.85)continue;
-  for(const face of climbFaces41(p,item.shape)){
-   const dist=freeDistance41(p,face.edge),toward=-(heading.x*face.nx+heading.z*face.nz);
-   if(dist>1.30||toward<-.20)continue;
-   const {edge,nx,nz,land,depth}=face,high=item.top+.032;
-   const approach=new T.Vector3(edge.x+nx*.40,p.y,edge.z+nz*.40),up=new T.Vector3(approach.x,high,approach.z),to=new T.Vector3(land.x,high,land.z);
-   // Narrow walls are vaulted onto the opposite side rather than balanced on an invisible platform.
-   const vault=depth<.52;let finish=to;
-   if(vault){const x=edge.x-nx*(depth+.43),z=edge.z-nz*(depth+.43);finish=new T.Vector3(x,high,z)}
-   const path=[p.clone(),approach,up,finish];
-   if(!freeClear41(finish)||!freePathClear41(path))continue;
-   choices.push({...item,...face,from:p.clone(),to:finish,path,rise,vault,down:false,score:dist+(1-toward)*.34+rise*.06})
-  }
- }
- choices.sort((a,b)=>a.score-b.score);return choices[0]||null
-}
-function findFreeDown41(p){
- if(driving||flying||activeBoat||swimming||seatState||vehicleTransition||climbState||jump)return null;
- const heading={x:Math.sin(hero.g.rotation.y),z:Math.cos(hero.g.rotation.y)},options=[];
- for(const item of freeCandidates41(p)){
-  const o=item.shape;if(Math.abs(p.y-item.top)>.12||!overlaps({x:p.x,z:p.z,r:.12},o))continue;
-  const a=o.a||0,co=Math.cos(a),si=Math.sin(a),u=(p.x-o.x)*co-(p.z-o.z)*si,v=(p.x-o.x)*si+(p.z-o.z)*co;
-  const faces=[];
-  if(o.r!==undefined){const d=Math.hypot(heading.x,heading.z)||1;faces.push({edge:{x:o.x+heading.x/d*o.r,z:o.z+heading.z/d*o.r},nx:heading.x/d,nz:heading.z/d})}
-  else for(const [axis,sign] of [[0,-1],[0,1],[1,-1],[1,1]]){const x=axis===0?o.w*sign:clamp(u,-o.w,o.w),z=axis===1?o.d*sign:clamp(v,-o.d,o.d);faces.push({edge:{x:o.x+x*co+z*si,z:o.z-x*si+z*co},nx:axis===0?sign*co:sign*si,nz:axis===0?-sign*si:sign*co})}
-  for(const face of faces){const {edge,nx,nz}=face;if(freeDistance41(p,edge)>.85||heading.x*nx+heading.z*nz<.15)continue;
-   const x=edge.x+nx*.46,z=edge.z+nz*.46,high=new T.Vector3(x,p.y+.025,z),floor=supportAt(x,z,p.y-.22,hero.g),drop=p.y-floor;if(drop<.28||drop>2.6)continue;
-   const to=new T.Vector3(x,floor+.022,z),path=[p.clone(),high,to];if(!freePathClear41(path))continue;
-   options.push({...item,...face,from:p.clone(),to,path,rise:drop,down:true,vault:false,score:freeDistance41(p,edge)})
-  }
- }options.sort((a,b)=>a.score-b.score);return options[0]||null
-}
-function beginFreeClimb41(q){
- if(!q||climbState||jump||driving||flying||seatState||vehicleTransition||swimming||activeBoat)return false;
- if(freeDistance41(q.from,hero.g.position)>.25||!freePathClear41(q.path))return false;
- climbState={...q,free41:true,t:0,duration:q.down?Math.max(.70,q.rise*.46):Math.max(.70,.62+q.rise*.53),startYaw:hero.g.rotation.y};
- resetDriveInput();jump=0;vy=0;nearFree41=nearDown41=null;return true
-}
-function poseFree41(c,f){
- if(hero.motionDetail35)clearHumanMotion35(hero);
- const rig=climbRig(hero),p=hero.g.position;if(rig.arms.length!==2)return;
- if(hero.mixer&&hero.model){
-  if(!rig.base){hero.mixer.stopAllAction();hero.action=hero.actions.idle||null;hero.action?.reset().play();hero.mixer.update(0);rig.base=[];hero.model.traverse(o=>{if(o.isBone)rig.base.push([o,o.quaternion.clone()])})}
-  for(const [bone,rot] of rig.base)bone.quaternion.copy(rot)
- }else{hero.pelvis.position.y=.86;hero.torso.rotation.set(.12,0,0);for(let i=0;i<2;i++){hero.arms[i].rotation.set(0,0,0);hero.elbows[i].rotation.set(0,0,0);hero.legs[i].rotation.set(0,0,0);hero.knees[i].rotation.set(0,0,0)}}
- hero.g.updateMatrixWorld(true);
- const t=c.down?1-f:f,weight=easeClimb(Math.min(1,t*7,(1-t)*5)),handWeight=weight*(1-easeClimb((t-.66)/.25));
- const tx=-c.nz,tz=c.nx,edge=c.edge,top=c.top;
- for(let i=0;i<2;i++){
-  const arm=rig.arms[i],leg=rig.legs[i],root=jointPoint(arm[0]),side=(root.x-p.x)*tx+(root.z-p.z)*tz<0?-1:1;
-  const handSpan=Math.min(.24,c.depth<.52?.20:.24),h=new T.Vector3(edge.x+tx*side*handSpan,top+.045,edge.z+tz*side*handSpan);
-  const kneeLift=easeClimb((t-(i===0?.23:.36))/.39),footY=Math.min(top+.045,p.y+.08+kneeLift*.54);
-  const foot=new T.Vector3(edge.x+tx*side*.14+c.nx*(.13-kneeLift*.40),footY,edge.z+tz*side*.14+c.nz*(.13-kneeLift*.40));
-  const arms=arm.slice(0,2).map(o=>[o,o.quaternion.clone()]),legs=leg.slice(0,2).map(o=>[o,o.quaternion.clone()]);
-  limbIK(...arm,h,new T.Vector3(p.x+tx*side*.53+c.nx*.14,p.y+1.16,p.z+tz*side*.53+c.nz*.14));
-  limbIK(...leg,foot,new T.Vector3(p.x+tx*side*.18-c.nx*.35,p.y+.49,p.z+tz*side*.18-c.nz*.35));
-  for(const [o,r] of arms)o.quaternion.slerp(r,1-handWeight);for(const [o,r] of legs)o.quaternion.slerp(r,1-weight)
- }
-}
-function updateFreeClimb41(dt,c){
- const p=hero.g.position,f=Math.min(1,c.t+=dt/c.duration),path=c.path;
- let next;
- if(c.down){next=f<.33?path[0].clone().lerp(path[1],easeClimb(f/.33)):path[1].clone().lerp(path[2],easeClimb((f-.33)/.67))}
- else if(f<.17)next=path[0].clone().lerp(path[1],easeClimb(f/.17));
- else if(f<.64)next=path[1].clone().lerp(path[2],easeClimb((f-.17)/.47));
- else next=path[2].clone().lerp(path[3],easeClimb((f-.64)/.36));
- if(!freeClear41(next)){climbState=null;jump=1;vy=0;finishClimbPose();return true}
- p.copy(next);hero.g.rotation.y=c.startYaw+angleDelta(Math.atan2(-c.nx,-c.nz),c.startYaw)*easeClimb(f*6);poseFree41(c,f);
- if(f>=1){p.copy(c.to);climbState=null;jump=c.vault?1:0;vy=0;finishClimbPose();nextFreeScan41=-1}return true
-}
-function scanFree41(p){if(time<nextFreeScan41)return;nextFreeScan41=time+.13;nearFree41=findFreeClimb41(p);nearDown41=nearFree41?null:findFreeDown41(p)}
-// Add realistic service dumpsters near suitable existing walls; no road/door obstruction.
-const dumpsters41=[];
-function buildDumpsters41(){
- for(const b of buildings){if(dumpsters41.length>=22)break;if(!b.h||b.h<3||b.w<6||dumpsters41.some(o=>freeDistance41(o,b)<50))continue;
-  for(const side of [-1,1]){const x=b.x+b.w*.27,z=b.z+side*(b.d/2+1.65);if(!exactClear(x,z,2.1,1.25,.16)||Math.abs(terrainAt(x,z)-terrainAt(x+1,z))>.15)continue;
-   const base=terrainAt(x,z),top=base+1.34;
-   box(0x406b50,x,base+.67,z,2.05,1.16,1.20);box(0x303c35,x,top-.055,z,2.15,.11,1.30);
-   for(let i=-4;i<=4;i++)box(0x46584b,x+i*.22,top+.018,z,.045,.036,1.22);
-   for(const dx of [-.78,.78])for(const dz of [-.44,.44])box(0x303538,x+dx,base+.095,z+dz,.19,.19,.20);
-   const o={x,z,w:1.075,d:.65,bottom:base,top:top+.038,stand:true,dumpster41:true};obstacles.push(o);dumpsters41.push(o);break
-  }
- }
- cityInfrastructure.report.dumpsters=dumpsters41.length
-}
-buildDumpsters41();
-window.neonParkour=()=>({dynamic:true,ready:!!nearFree41,down:!!nearDown41,climbing:!!climbState?.free41,dumpsters:dumpsters41.length,standable:obstacles.filter(o=>o.stand).length});
-function parkourNear32(p){
- if(driving||flying||activeBoat||swimming||seatState||vehicleTransition||climbState)return null;
- let best=null,score=Infinity;
- for(const route of parkourRoutes32)for(let i=0;i<route.points.length;i++){const q=route.points[i],dy=Math.abs(p.y-q.y),d=Math.hypot(p.x-q.x,p.z-q.z);
-  if(d>(i===0?1.3:.56)||dy>.32||d+dy>score)continue;best={route,index:i};score=d+dy
- }return best
-}
-function beginParkour32(q,down=false){
- if(!q||climbState||driving||flying||seatState||vehicleTransition||swimming||activeBoat)return false;
- const route=q.route,index=q.index,toIndex=down?index-1:index+1;if(toIndex<0||toIndex>=route.points.length)return false;
- const from=hero.g.position.clone(),to=route.points[toIndex],path=parkourPath32(from,to,route);
- if(!pathClear32(path)||blockedShape({x:to.x,y:to.y,z:to.z,r:.32,height:1.72},hero.g))return false;
- const lengths=path.slice(1).map((v,i)=>v.distanceTo(path[i])),total=lengths.reduce((a,b)=>a+b,0);
- climbState={parkour:true,route,index,toIndex,down,path,lengths,total,t:0,from,to:to.clone()};resetDriveInput();jump=0;vy=0;return true
-}
-function poseParkour32(c,f){
- if(hero.motionDetail35)clearHumanMotion35(hero);const rig=climbRig(hero),p=hero.g.position;if(rig.arms.length!==2)return;
- if(hero.mixer){if(!rig.base){hero.mixer.stopAllAction();hero.action=hero.actions.idle||null;hero.action?.reset().play();hero.mixer.update(0);rig.base=[];hero.model.traverse(o=>{if(o.isBone)rig.base.push([o,o.quaternion.clone()])})}for(const [o,q] of rig.base)o.quaternion.copy(q)}
- else{hero.pelvis.position.y=.86;hero.torso.rotation.set(.12,0,0);for(let i=0;i<2;i++){hero.arms[i].rotation.set(0,0,0);hero.elbows[i].rotation.set(0,0,0);hero.legs[i].rotation.set(0,0,0);hero.knees[i].rotation.set(0,0,0)}}
- hero.g.updateMatrixWorld(true);
- const edge=c.down?c.route.points[c.index]:c.to,wallZ=c.route.b.z+c.route.side*c.route.wall.d,isRoof=Math.abs(edge.y-c.route.wall.top)<.08,gripZ=wallZ+c.route.side*(isRoof?.04:1.02),weight=Math.min(1,f*7,(1-f)*7)*clamp((edge.y+1.4-p.y)/.6,0,1);
- for(let i=0;i<2;i++){const arm=rig.arms[i],leg=rig.legs[i],side=jointPoint(arm[0]).x<p.x?-1:1,prior=[...arm.slice(0,2),...leg.slice(0,2)].map(o=>[o,o.quaternion.clone()]);
- const h=new T.Vector3(edge.x+side*.23,edge.y+.035,gripZ),foot=new T.Vector3(p.x+side*.15,p.y+.19+(i===0?.16:0),wallZ+c.route.side*.77);
- limbIK(...arm,h,new T.Vector3(p.x+side*.62,p.y+1.2,p.z+c.route.side*.15));limbIK(...leg,foot,new T.Vector3(p.x+side*.29,p.y+.55,p.z-c.route.side*.25));
- for(const [o,q] of prior)o.quaternion.slerp(q,1-weight)
- }
-}
-function updateParkour32(dt,c){
- const p=hero.g.position,raw=Math.min(1,c.t+=dt/Math.max(1.05,c.total/.95)),f=easeClimb(raw);let left=f*c.total,idx=0;
- while(idx<c.lengths.length-1&&left>c.lengths[idx])left-=c.lengths[idx++];
- const next=c.path[idx].clone().lerp(c.path[idx+1],c.lengths[idx]<.0001?1:clamp(left/c.lengths[idx],0,1));
- if(blockedShape({x:next.x,y:next.y,z:next.z,r:.32,height:1.72},hero.g)){climbState=null;jump=1;vy=0;finishClimbPose();return true}
- p.copy(next);hero.g.rotation.y=c.route.side===1?Math.PI:0;poseParkour32(c,raw);
- if(raw>=1){p.copy(c.to);climbState=null;jump=0;vy=0;clearJoy();finishClimbPose()}return true
-}
+// Free climbing and generated parkour ledges removed. Existing ladders retained.
+cityInfrastructure.report.parkourRoutes=0;cityInfrastructure.report.parkourLedges=0;
 function finishClimbPose(){if(hero.climbRig)hero.climbRig.base=null;if(hero.mixer){hero.mixer.stopAllAction();hero.action=null}hero.body.rotation.set(0,0,0)}
 function updateClimb(dt){
- const c=climbState;if(!c)return false;if(c.free41)return updateFreeClimb41(dt,c);if(c.parkour)return updateParkour32(dt,c);const l=c.l,duration=Math.max(3.3,l.roofY/1.02+1.4),p=hero.g.position,f=Math.min(1,c.t+=dt/duration),t=c.down?1-f:f,base=terrainAt(l.bottom.x,l.bottom.z),leanZ=l.z-.36;
+ const c=climbState;if(!c)return false;const l=c.l,duration=Math.max(3.3,l.roofY/1.02+1.4),p=hero.g.position,f=Math.min(1,c.t+=dt/duration),t=c.down?1-f:f,base=terrainAt(l.bottom.x,l.bottom.z),leanZ=l.z-.36;
  let weight=1;
  if(t<.12){const v=easeClimb(t/.12);p.set(l.x,base,l.bottom.z+(leanZ-l.bottom.z)*v);weight=v}
  else if(t>.84){const v=easeClimb((t-.84)/.16);p.set(l.x,l.roofY+.05,leanZ+(l.top.z-leanZ)*v);weight=1-v}
@@ -2434,11 +2246,10 @@ function updateClimb(dt){
  hero.g.rotation.y=0;poseClimb(l,weight);
  if(f>=1){if(c.down)p.set(l.bottom.x,base,l.bottom.z);else p.set(l.top.x,l.roofY,l.top.z);climbState=null;jump=0;vy=0;clearJoy();finishClimbPose()}return true
 }
-ladderBtn.onclick=()=>{const free=findFreeClimb41(hero.g.position);if(free&&beginFreeClimb41(free))return;if(nearParkour32){beginParkour32(nearParkour32,nearParkour32.index===nearParkour32.route.points.length-1);return}if(nearLadder)beginClimb(nearLadder)};
-const parkourDown32=document.createElement('button');parkourDown32.textContent='ירידה';parkourDown32.style.cssText='display:none;position:fixed;right:137px;bottom:184px;width:74px;height:40px;border-radius:9px;background:#287d77;z-index:8;font-size:12px';parkourDown32.id='parkourDown32';document.body.append(parkourDown32);parkourDown32.onclick=()=>{const q=findFreeDown41(hero.g.position);if(q&&beginFreeClimb41(q))return;beginParkour32(nearParkour32,true)};
+ladderBtn.onclick=()=>{const l=ladderNear(hero.g.position);if(l)beginClimb(l)};
 function insidePublic(p){return publicBuildings.find(b=>Math.abs(p.x-b.x)<b.w/2-.15&&Math.abs(p.z-b.z)<b.d/2-.15&&p.y<b.roofY-.45)}
-function updatePublic(p){publicInside=!driving&&!flying?insidePublic(p):null;for(const b of publicBuildings)b.roof.visible=publicInside!==b;nearLadder=!driving&&!flying&&!climbState?ladderNear(p):null;nearParkour32=parkourNear32(p);scanFree41(p);if(climbState||jump||driving||flying||swimming||activeBoat){nearFree41=nearDown41=null}ladderBtn.style.display=nearFree41||nearLadder||nearParkour32?'block':'none';parkourDown32.style.display=nearDown41||nearParkour32&&nearParkour32.index>0&&nearParkour32.index<nearParkour32.route.points.length-1?'block':'none';if(nearFree41){ladderBtn.textContent=nearFree41.vault?'מעבר מכשול':'טיפוס';$('jump').textContent=nearFree41.vault?'מעבר':'טיפוס'}else if(nearParkour32)ladderBtn.textContent=nearParkour32.index===nearParkour32.route.points.length-1?'ירידה מהגג':'טיפוס על זיז';else if(nearLadder)ladderBtn.textContent=p.y>nearLadder.roofY-.4?'ירידה בסולם':'טיפוס בסולם';if(climbState)$('mode').textContent=climbState.free41?(climbState.down?'ירידה':climbState.vault?'מעבר מכשול':'טיפוס חופשי'):climbState.parkour?(climbState.down?'ירידה מזיז':'טיפוס סביבתי'):(climbState.down?'ירידה בסולם':'טיפוס בסולם')}
-const transitUI=document.createElement('style');transitUI.textContent='@media(max-height:480px){#mission{width:140px!important;top:112px!important;font-size:11px}#jobsBtn{top:190px!important;left:12px!important}#estateBtn{top:190px!important;left:110px!important}#ladderBtn,#sitBtn,#parkourDown32{bottom:160px!important}}';document.head.append(transitUI);
+function updatePublic(p){publicInside=!driving&&!flying?insidePublic(p):null;for(const b of publicBuildings)b.roof.visible=publicInside!==b;nearLadder=!driving&&!flying&&!climbState&&!jump&&!swimming&&!activeBoat&&!seatState&&!vehicleTransition?ladderNear(p):null;ladderBtn.style.display=nearLadder?'block':'none';if(nearLadder)ladderBtn.textContent=p.y>nearLadder.roofY-.4?'ירידה בסולם':'טיפוס בסולם';if(climbState)$('mode').textContent=climbState.down?'ירידה בסולם':'טיפוס בסולם'}
+const transitUI=document.createElement('style');transitUI.textContent='@media(max-height:480px){#mission{width:140px!important;top:112px!important;font-size:11px}#jobsBtn{top:190px!important;left:12px!important}#estateBtn{top:190px!important;left:110px!important}#ladderBtn,#sitBtn{bottom:160px!important}}';document.head.append(transitUI);
 const heliFind=document.createElement('button');heliFind.id='heliFind';heliFind.textContent='🚁 מסוק';heliFind.style.cssText='position:fixed;left:108px;top:244px;width:92px;height:34px;border-radius:8px;font-size:12px;z-index:6';document.body.append(heliFind);
 const heliCss=document.createElement('style');heliCss.textContent='@media(max-height:480px){#heliFind{left:205px!important;top:148px!important}}';document.head.append(heliCss);
 function findHeli(){freeNavigation=false;heliTarget=null;trackedBoat=null;const p=hero.g.position;trackedHeli=helicopters.slice().sort((a,b)=>a.g.position.distanceTo(p)-b.g.position.distanceTo(p))[0]||null;trackedAsset=null;trackedBike=null;if(trackedHeli)waypoint={x:trackedHeli.g.position.x,z:trackedHeli.g.position.z};mapPaused=false;mapPanel.style.display='none'}
@@ -2475,7 +2286,7 @@ let waypoint=null,mapPaused=false,freeNavigation=false;
 const full=$('fullMap'),fc=full.getContext('2d'),worldScale=480/1740;
 const wmTranslations={'Neon District':'מרכז העיר ניאון','Sunset City':'עיר השקיעה','Palm City':'עיר הדקלים','International Airport':'שדה התעופה הבינלאומי','Cafe & Market':'בית קפה ושוק','Hills Scenic Road':'כביש נוף הגבעות','Ocean Beach':'חוף האוקיינוס','Cargo District':'אזור המטענים','Northside':'צפון העיר','Beach Hotels':'רובע מלונות החוף','Industrial Quarter':'רובע התעשייה','Garden District':'רובע הגנים','Midtown':'מרכז העיר התיכונה','West Hills Town':'עיר הגבעות המערבית','West Hills':'גבעות המערב','Eastside':'מזרח העיר','North Logistics':'מרכז לוגיסטי צפוני','South Boulevard':'השדרה הדרומית','South Gardens':'גני הדרום','East Cargo':'אזור המטענים המזרחי','Neon Residence':'בית ניאון','Sunset Apartment':'דירת השקיעה','Palm Villa':'וילת הדקלים','Ocean House':'בית מול הים','Garden Residence':'בית ברובע הגנים','Midtown Apartment':'דירת מרכז העיר','Neon Hotel':'מלון ניאון','Sunset Offices':'משרדי השקיעה','Palm Gallery':'גלריית הדקלים','Ocean Lounge':'טרקלין החוף','Midtown Library':'הספרייה העירונית','Garden Community':'המרכז הקהילתי','Neon Hospital':'בית החולים ניאון','Neon Heliport':'מנחת מרכז העיר','Airport Heliport':'מנחת שדה התעופה','Ocean Heliport':'מנחת החוף','Ocean Marina':'מרינת החוף','South Beach':'החוף הדרומי','NEON FUEL':'תחנת דלק ניאון','NEON FASHION':'חנות בגדים ניאון','BEACH CAFE':'בית קפה בחוף'};
 function mapHebrew(name){const raw=String(name||'').replace(/^[🚌🚁]\s*/u,'').replace(/\s*👕$/u,'').trim();if(wmTranslations[raw])return wmTranslations[raw];if(/^Neon Auto \d+$/.test(raw))return 'מוסך ניאון '+raw.split(' ').pop();if(raw.includes(' • ')){const parts=raw.split(' • ').map(mapHebrew);return parts[1]==='גג'?'גג '+parts[0]:parts.reverse().join(' · ')}return raw}
-const wmCategories=[['districts','שכונות','🏙'],['homes','בתים','⌂'],['shops','חנויות ועסקים','🛍'],['garages','מוסכים','🔧'],['transport','תחבורה','🚗'],['heli','מסוקים','🚁'],['marine','ים וחופים','⚓'],['public','מבני ציבור','🏛'],['parkour','מסלולי טיפוס','↟'],['bus','תחנות אוטובוס','🚌'],['audit','ליקויי תשתית','⚠']];
+const wmCategories=[['districts','שכונות','🏙'],['homes','בתים','⌂'],['shops','חנויות ועסקים','🛍'],['garages','מוסכים','🔧'],['transport','תחבורה','🚗'],['heli','מסוקים','🚁'],['marine','ים וחופים','⚓'],['public','מבני ציבור','🏛'],['bus','תחנות אוטובוס','🚌'],['audit','ליקויי תשתית','⚠']];
 const wmColors={districts:'#b7c5d0',homes:'#84bdfa',shops:'#e8a9f4',garages:'#7de1be',transport:'#ffc76b',heli:'#70d8e9',marine:'#70d8e9',public:'#e5c78b',parkour:'#8de2a3',bus:'#c6b2ed',audit:'#ff846d'};
 let wmCategory='districts',wmZoom=1,wmX=240,wmZ=240,wmEntries=[];const cityIssueNames={'dead-end':'קצה כביש לבדיקה','entrance':'גישה למבנה לבדיקה','building-road-overlap':'חפיפת מבנה וכביש','sidewalk-gap':'פער במדרכה'};
 const wmPosition=()=>activeBoat?activeBoat.g.position:flying?flightGroup().position:driving?driving.g.position:hero.g.position;
@@ -2556,7 +2367,6 @@ function makeMapEntries(){
  const out=[];function add(cat,raw,point,action,owned=false){const label=mapHebrew(raw);out.push({cat,label,raw,point,action,owned,id:cat+'-'+out.length})}
  const staticAdd=(cat,raw,x,z,owned=false)=>add(cat,raw,()=>({x,z}),()=>selectWaypoint(x,z,mapHebrew(raw)),owned);
  for(const [i,g] of garages.entries())staticAdd('garages','מוסך ניאון '+(i+1),g.serviceX,g.serviceZ);
- for(const r of parkourRoutes32)staticAdd('parkour','מסלול טיפוס '+r.id,r.points[0].x,r.points[0].z);
  if(fashionSite)staticAdd('shops','NEON FASHION',fashionSite.x,fashionSite.z+6.7);
  add('heli','המסוק הקרוב',()=>helicopters.slice().sort((a,b)=>a.g.position.distanceTo(wmPosition())-b.g.position.distanceTo(wmPosition()))[0]?.g.position,findHeli);
  for(const q of heliPads)add('heli',q.name,()=>q,()=>{heliTarget=q;selectWaypoint(q.x,q.z,mapHebrew(q.name),true);mapPaused=false;mapPanel.style.display='none';if(activeHeli)activeHeli.notice='מנחת נבחר: '+mapHebrew(q.name)+' · לחצי על נחיתה אוטומטית'});
@@ -2617,14 +2427,14 @@ const miniBase39=document.createElement('canvas');miniBase39.width=miniBase39.he
 const mc=$('map').getContext('2d');let nextMini39=-1;function map(p){if(time<nextMini39)return;nextMini39=time+(mobile39?.10:.05);if(!miniReady39)buildMini39();const sc=.6;mc.clearRect(0,0,160,160);mc.fillStyle='#25433f';mc.fillRect(0,0,160,160);const co=Math.cos(yaw),si=Math.sin(yaw);mc.save();mc.translate(80,80);mc.transform(-co,-si,si,-co,0,0);mc.scale(sc,sc);mc.translate(-p.x,-p.z);mc.drawImage(miniBase39,-1200,-1200,2400,2400);const nav37=navigationTarget();if(nav37){mc.save();const route37=navigationRoute37(p,nav37);drawNavRoute37(mc,route37,q=>({x:q.x,y:q.z}),p,nav37.point,4.4);mc.restore()}mc.restore();
 const nav=navigationTarget();if(nav){const a=nav.point,dx=a.x-p.x,dz=a.z-p.z,sx=(-co*dx+si*dz)*sc,sy=(-si*dx-co*dz)*sc,k=Math.min(1,65/Math.max(1,Math.hypot(sx,sy)));mc.fillStyle=nav.color;mc.beginPath();mc.arc(80+sx*k,80+sy*k,5,0,Math.PI*2);mc.fill()}
 const heading=(activeBoat?activeBoat.g.rotation.y:flying?flightGroup().rotation.y:driving?driving.g.rotation.y:hero.g.rotation.y)-yaw;mc.save();mc.translate(80,80);mc.rotate(-heading);mc.fillStyle='#fff';mc.beginPath();mc.moveTo(0,-9);mc.lineTo(6,6);mc.lineTo(0,3);mc.lineTo(-6,6);mc.closePath();mc.fill();mc.restore();mc.fillStyle='#e0e9ec';mc.font='10px Arial';mc.textAlign='center';mc.fillText('מפה',80,145);}
-function saveGame(){const parkourSave=climbState?.parkour?climbState.route:!driving&&!flying&&!activeBoat&&!swimming?parkourRoutes32.find(r=>hero.g.position.y>terrainAt(hero.g.position.x,hero.g.position.z)+.5&&Math.abs(hero.g.position.x-r.b.x)<r.b.w/2+2&&Math.abs(hero.g.position.z-r.b.z)<r.b.d/2+2):null;const p=climbState?.free41?(freeSafe41||climbState.from):parkourSave?parkourSave.points[0]:!driving&&!flying&&!activeBoat&&!swimming&&hero.g.position.y>terrainAt(hero.g.position.x,hero.g.position.z)+.4&&freeSafe41?freeSafe41:seatState?seatState.stand:vehicleTransition?vehicleTransition.stand:flying?flightGroup().position:driving?driving.g.position:hero.g.position;try{localStorage.setItem('neon-v1',JSON.stringify({money,career,estate,inventory,fuel:cars.map(c=>c.fuel),condition:cars.map(c=>c.condition),paint:cars.map(c=>c.paint),pos:(activeBoat||swimming)?[coastX+3,p.z]:flying?(activeHeli?[activeHeli.pad?.building?.door.x??groundPads[0]?.x??0,activeHeli.pad?.building?.door.z??((groundPads[0]?.z??0)+8)]:[112,212]):(p.y>2.8&&publicBuildings.find(b=>Math.abs(p.x-b.x)<b.w/2+2&&Math.abs(p.z-b.z)<b.d/2+2))?[publicBuildings.find(b=>Math.abs(p.x-b.x)<b.w/2+2&&Math.abs(p.z-b.z)<b.d/2+2).door.x,publicBuildings.find(b=>Math.abs(p.x-b.x)<b.w/2+2&&Math.abs(p.z-b.z)<b.d/2+2).door.z]:[p.x,p.z],goal:[goal.x,goal.z]}))}catch{}}// Alpha 0.37: Xbox / standard browser Gamepad API.
+function saveGame(){const p=climbState?(climbState.l.bottom):seatState?seatState.stand:vehicleTransition?vehicleTransition.stand:flying?flightGroup().position:driving?driving.g.position:hero.g.position;try{localStorage.setItem('neon-v1',JSON.stringify({money,career,estate,inventory,fuel:cars.map(c=>c.fuel),condition:cars.map(c=>c.condition),paint:cars.map(c=>c.paint),pos:(activeBoat||swimming)?[coastX+3,p.z]:flying?(activeHeli?[activeHeli.pad?.building?.door.x??groundPads[0]?.x??0,activeHeli.pad?.building?.door.z??((groundPads[0]?.z??0)+8)]:[112,212]):(p.y>2.8&&publicBuildings.find(b=>Math.abs(p.x-b.x)<b.w/2+2&&Math.abs(p.z-b.z)<b.d/2+2))?[publicBuildings.find(b=>Math.abs(p.x-b.x)<b.w/2+2&&Math.abs(p.z-b.z)<b.d/2+2).door.x,publicBuildings.find(b=>Math.abs(p.x-b.x)<b.w/2+2&&Math.abs(p.z-b.z)<b.d/2+2).door.z]:[p.x,p.z],goal:[goal.x,goal.z]}))}catch{}}// Alpha 0.37: Xbox / standard browser Gamepad API.
 const pad37={index:null,connected:false,previous:[],x:0,f:0,rt:0,lt:0,drive:false,run:false,hand:false,lookX:0,lookY:0,lastInput:-Infinity,menuIndex:0,menuRoot:null,armed:false};
 function padAxis37(x,y,dead=.19){const d=Math.hypot(x,y);if(d<=dead)return [0,0];const k=Math.min(1,(d-dead)/(1-dead))/d;return [x*k,y*k]}
 function padValue37(b){return typeof b==='number'?b:Number(b?.value??(b?.pressed?1:0))||0}
 function padClear37(){Object.assign(pad37,{x:0,f:0,rt:0,lt:0,drive:false,run:false,hand:false,lookX:0,lookY:0,lastInput:-Infinity,armed:false})}
 const padStatus37=document.createElement('div');padStatus37.style.cssText='display:none;position:fixed;left:50%;top:92px;transform:translateX(-50%);max-width:70vw;background:#102637db;border:1px solid #74b8b36b;padding:5px 9px;border-radius:7px;color:#c5f4df;z-index:9;font-size:11px;pointer-events:none;text-align:center';document.body.append(padStatus37);
 const padHelp37=document.createElement('button');padHelp37.textContent='🎮 שלט Xbox';padHelp37.style.cssText='position:fixed;left:12px;top:326px;width:105px;height:33px;border-radius:8px;font-size:11px;z-index:6';document.body.append(padHelp37);
-const padPanel37=document.createElement('div');padPanel37.style.cssText='display:none;position:fixed;inset:0;background:#071421ef;z-index:36;padding:18px;overflow:auto';padPanel37.innerHTML='<div dir="rtl" style="max-width:440px;margin:auto;background:#172b39;border-radius:14px;padding:18px;line-height:1.8"><h2>שליטה בשלט Xbox</h2><p id="padConnection37"></p><p>סטיק שמאלי: תנועה והיגוי · סטיק ימני: מצלמה<br>A: קפיצה / טיפוס · B: ריצה בלחיצה ממושכת / בלם יד ברכב<br>Y: כניסה ויציאה · X: פעולה קרובה (מוסך, חנות, ישיבה, תדלוק)<br>RT: גז · LT: בלם והילוך אחורי · RB: טורבו<br>LB: ירידה מזיז / שינוי מצלמה ברכב<br>לחיצה על הסטיק הימני: איפוס או החלפת מצלמה<br>View: מפה · Menu: סגירת תפריט / פתיחת מפת העיר<br>חיצים: בחירת פריטים בתפריט; A: אישור; B: חזרה<br>הילוכים ידניים: חץ למעלה / למטה</p><p>חברי את השלט ב־Bluetooth או USB, ואז לחצי על כפתור בשלט כשהמשחק פתוח.</p><button id="padClose37" style="width:100%;height:42px;border-radius:8px">חזרה למשחק</button></div>';document.body.append(padPanel37);
+const padPanel37=document.createElement('div');padPanel37.style.cssText='display:none;position:fixed;inset:0;background:#071421ef;z-index:36;padding:18px;overflow:auto';padPanel37.innerHTML='<div dir="rtl" style="max-width:440px;margin:auto;background:#172b39;border-radius:14px;padding:18px;line-height:1.8"><h2>שליטה בשלט Xbox</h2><p id="padConnection37"></p><p>סטיק שמאלי: תנועה והיגוי · סטיק ימני: מצלמה<br>A: קפיצה / טיפוס בסולם · B: ריצה בלחיצה ממושכת / בלם יד ברכב<br>Y: כניסה ויציאה · X: פעולה קרובה (מוסך, חנות, ישיבה, תדלוק)<br>RT: גז · LT: בלם והילוך אחורי · RB: טורבו<br>LB: ירידה בסולם / שינוי מצלמה ברכב<br>לחיצה על הסטיק הימני: איפוס או החלפת מצלמה<br>View: מפה · Menu: סגירת תפריט / פתיחת מפת העיר<br>חיצים: בחירת פריטים בתפריט; A: אישור; B: חזרה<br>הילוכים ידניים: חץ למעלה / למטה</p><p>חברי את השלט ב־Bluetooth או USB, ואז לחצי על כפתור בשלט כשהמשחק פתוח.</p><button id="padClose37" style="width:100%;height:42px;border-radius:8px">חזרה למשחק</button></div>';document.body.append(padPanel37);
 let padHelpOpen37=false;
 padHelp37.onclick=()=>{padHelpOpen37=true;padPanel37.style.display='block';$('padConnection37').textContent=pad37.connected?'שלט מחובר':'לא זוהה שלט. חברי ולחצי על כפתור.';resetDriveInput()};
 $('padClose37').onclick=()=>{padHelpOpen37=false;padPanel37.style.display='none';padClear37()};
@@ -2657,9 +2467,9 @@ function pollPad37(now,dt){
  if(rx||ry){yaw-=rx*dt*2.2;pitch=clamp(pitch+ry*dt*1.65,-.72,1.12);if(driving||flying)manualLook=true}
  if(pressed(8)||pressed(9)){$('map').click();pad37.previous=buttons;pad37.drive=pad37.run=false;return}
  if(pressed(3))enter();
- if(pressed(0)&&!flying){if(!driving&&nearLadder&&!nearParkour32&&!nearFree41)beginClimb(nearLadder);else dojump()}
- if(pressed(2)){if(driving&&garageArea37(driving))garageBtn.click();else if(driving&&fuelZone(driving))fuelBtn.click();else if(!driving&&currentShop)shopBtn.click();else if(!driving&&(seatState||benchNear()))toggleBench();else if(nearFree41||nearParkour32||nearLadder)ladderBtn.click()}
- if(pressed(4)){if(driving)cameraBtn36.click();else if(nearDown41)parkourDown32.click();else if(nearParkour32&&nearParkour32.index>0)beginParkour32(nearParkour32,true);else if(flying&&flightState().airborne)landingBtn.click()}
+ if(pressed(0)&&!flying){if(!driving&&nearLadder)beginClimb(nearLadder);else dojump()}
+ if(pressed(2)){if(driving&&garageArea37(driving))garageBtn.click();else if(driving&&fuelZone(driving))fuelBtn.click();else if(!driving&&currentShop)shopBtn.click();else if(!driving&&(seatState||benchNear()))toggleBench();else if(nearLadder)ladderBtn.click()}
+ if(pressed(4)){if(driving)cameraBtn36.click();else if(nearLadder&&hero.g.position.y>nearLadder.roofY-.4)beginClimb(nearLadder);else if(flying&&flightState().airborne)landingBtn.click()}
  if(pressed(11)){if(driving)cameraBtn36.click();else camBtn.click()}
  if(driving&&driveSettings.manual){if(pressed(12))$('gearUp').click();if(pressed(13))$('gearDown').click()}
  pad37.previous=buttons;
@@ -2675,11 +2485,11 @@ if(c.fuel<=0)c.speed*=Math.max(0,1-dt*5);c.slip36=!!input.hand||Math.abs(x)>.62&
 // Simulate distant traffic in larger time slices and hide distant detailed pedestrians.
 populateTraffic(p,!trafficNodes);for(const c of traffic){if(c.ai.localDormant||c.ai.finished)continue;const close=Math.hypot(c.g.position.x-p.x,c.g.position.z-p.z)<190;c.simTime=(c.simTime||0)+dt;if(close||c.simTime>=.12){updateTraffic(c,Math.min(.15,c.simTime),time);c.simTime=0}}
 updateSignals(time);populateCity(p);updateCrowd(p);for(const n of npcs){if(n.dynamic&&!n.spawned){n.g.visible=false;continue}const d=Math.hypot(n.g.position.x-p.x,n.g.position.z-p.z);if(mobile39&&d>45&&!n.model){n.sim39=(n.sim39||0)+dt;if(n.sim39<.095)continue;const elapsed=Math.min(.13,n.sim39);n.sim39=0;updatePedestrian(n,p,elapsed)}else{n.sim39=0;updatePedestrian(n,p,dt)}}if(passenger.g.visible)animateCharacter(passenger,0,time,dt);
-if(!climbState&&!jump&&!driving&&!flying&&!activeBoat&&!swimming&&Math.abs(p.y-terrainAt(p.x,p.z))<.25)freeSafe41=p.clone();updateJob(p,dt);marker.visible=freeNavigation&&!activeJob&&!waypoint;jobMarker.visible=!!activeJob&&!waypoint;marker.position.set(goal.x,terrainAt(goal.x,goal.z)+.15,goal.z);diamond.position.y=2.2+Math.sin(time*3)*.35;diamond.rotation.y=time;
-const dist=Math.hypot(p.x-goal.x,p.z-goal.z);if(freeNavigation&&!activeJob&&!waypoint&&dist<3&&p.y-terrainAt(p.x,p.z)<3){money+=150;const destinations=[[48,30],[-620,100],[620,150],[0,-280],[0,340],[300,0],[-300,0],[180,15],[-500,300],[440,300],[-260,360],[260,360],[-500,-360],[500,-360],[690,-360],[-300,730],[320,730],[690,570]];const next=destinations[Math.floor(rnd()*destinations.length)];goal.set(next[0],terrainAt(next[0],next[1]),next[1]);$('status').textContent='משימה הושלמה! +$150';setTimeout(()=>$('status').textContent='ALPHA 0.41',2500)}
+updateJob(p,dt);marker.visible=freeNavigation&&!activeJob&&!waypoint;jobMarker.visible=!!activeJob&&!waypoint;marker.position.set(goal.x,terrainAt(goal.x,goal.z)+.15,goal.z);diamond.position.y=2.2+Math.sin(time*3)*.35;diamond.rotation.y=time;
+const dist=Math.hypot(p.x-goal.x,p.z-goal.z);if(freeNavigation&&!activeJob&&!waypoint&&dist<3&&p.y-terrainAt(p.x,p.z)<3){money+=150;const destinations=[[48,30],[-620,100],[620,150],[0,-280],[0,340],[300,0],[-300,0],[180,15],[-500,300],[440,300],[-260,360],[260,360],[-500,-360],[500,-360],[690,-360],[-300,730],[320,730],[690,570]];const next=destinations[Math.floor(rnd()*destinations.length)];goal.set(next[0],terrainAt(next[0],next[1]),next[1]);$('status').textContent='משימה הושלמה! +$150';setTimeout(()=>$('status').textContent='ALPHA 0.42',2500)}
 $('money').textContent='$'+money;const nav=navigationTarget();const routeHud37=navigationRoute37(p,nav);$('distance').textContent=nav?Math.round(routeHud37?.length??Math.hypot(p.x-nav.point.x,p.z-nav.point.z))+' מ׳':'—';if(waypoint||!activeJob&&time>=jobNoticeUntil)$('missionText').textContent=nav?nav.name:'לא נבחר יעד';updateShop(p);updateFuelHud();updateVehicleDetail(p);updateVehicleLights(dt);updateSpecialVisuals(dt);updateCarFX36(dt,p);updateBikeRider();updateDrivers(p);updateControlVisuals();updateBikeNavigation(p);updateFlightHud();updateHelis(dt,p);updateMarine(dt,p);updateEstate(p,dt);updatePublic(p);updateSitHud();const cd=vehicleTransition?5.2:seatState?4.6:activeBoat?10:swimming?4.5:flying?(activeHeli?15:16):driving?10:currentShop||insideHome(p)||publicInside?3.2:climbState?5:6.5,focus=new T.Vector3(p.x,p.y+(activeBoat?1.2:swimming?1.05:flying?1.8:driving?1.1:1.25),p.z),horizontal=cd*Math.cos(pitch),idealY=focus.y+Math.sin(pitch)*cd;const target=new T.Vector3(p.x-Math.sin(yaw)*horizontal,Math.max(terrainAt(p.x-Math.sin(yaw)*horizontal,p.z-Math.cos(yaw)*horizontal)+.6,idealY),p.z-Math.cos(yaw)*horizontal);for(let t=.12;t<=1;t+=.08){const test=focus.clone().lerp(target,t);if([...nearbyObstacles(test.x,test.z,.4)].some(b=>b.w!==undefined&&b.w>4&&verticalOverlap({y:test.y,height:.15},b)&&overlaps({x:test.x,z:test.z,r:.28},b))){target.lerpVectors(focus,target.clone(),Math.max(.09,t-.12));break}}cam.position.lerp(target,1-Math.exp(-dt*12));const aim=focus.clone();aim.y+=Math.max(0,.6-idealY);cam.lookAt(aim);driverCamera36(dt);sky.position.copy(cam.position);if(quality===2){sun.position.copy(p).addScaledVector(solarDirection,65);sun.target.position.copy(p)}else{sun.position.copy(solarDirection).multiplyScalar(65);sun.target.position.set(0,0,0)}heroShadow.g=hero.g;for(const a of [...carShadows,...npcShadows,heroShadow]){a.m.visible=a.g.visible&&!(a.g===hero.g&&swimming);const px=a.g.position.x,pz=a.g.position.z;if(!a.m.visible)continue;const baseY=supportAt(px,pz,a.g.position.y+.03,a.g);a.m.position.set(px,baseY+.022,pz);a.m.rotation.z=a.g.rotation.y;}planeShadow.m.position.set(aircraft.position.x,terrainAt(aircraft.position.x,aircraft.position.z)+.02,aircraft.position.z);planeShadow.m.rotation.z=aircraft.rotation.y;updateNightLights(p);updateAudio();cityAudio31(p);updateArchitectureLOD(p,time,quality);updateRealism32(p,time,quality);updateInterior34(p,time,quality);updateCityProps30(p,time,quality);updateAmbient38(p,time,dt,effectQuality39());if(perf39.mode!=='battery'||now-perf39.renderAt>=1000/30-2){perf39.renderAt=now;const renderStart=performance.now();renderer.render(scene,cam);perf39.renderMS=perf39.renderMS*.9+(performance.now()-renderStart)*.1;perf39.renderCount++;drawRain(dt);perf39.drawCalls=renderer.info.render.calls;perf39.triangles=renderer.info.render.triangles;perf39.geometries=renderer.info.memory.geometries;perf39.textures=renderer.info.memory.textures}map(p);perf39.simCount++;perf39.simMS=perf39.simMS*.9+(performance.now()-simStart39)*.1;if(now>=perf39.nextStats){const seconds=Math.max(.1,(now-(perf39.statsAt||now-1000))/1000);perf39.fps=Math.round(perf39.simCount/seconds);perf39.renderFPS=Math.round(perf39.renderCount/seconds);perf39.statsAt=now;perf39.nextStats=now+1000;perf39.simCount=perf39.renderCount=0;perfHUD39.textContent=perf39.renderFPS+' FPS · '+perf39.drawCalls+' calls · '+Math.round(perf39.triangles/1000)+'k tris';perfBtn39.title=perfLabel39()+' · '+perf39.renderFPS+' FPS'}
 if(time-saveTime>4){saveTime=time;saveGame()}
 }
-addEventListener('resize',()=>{renderer.setSize(innerWidth,innerHeight);cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix()});$('play').disabled=false;$('play').textContent='כניסה לעיר';$('play').onclick=()=>{$('start').style.display='none';active=true;cam.position.set(hero.g.position.x,4,hero.g.position.z-7);if(navigator.serviceWorker)navigator.serviceWorker.register('/sw.js?v=074',{updateViaCache:'none'}).catch(()=>{});setTimeout(()=>$('hint').style.display='none',6500);loadStockVehicles();loadCityAssets30()};requestAnimationFrame(loop);
+addEventListener('resize',()=>{renderer.setSize(innerWidth,innerHeight);cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix()});$('play').disabled=false;$('play').textContent='כניסה לעיר';$('play').onclick=()=>{$('start').style.display='none';active=true;cam.position.set(hero.g.position.x,4,hero.g.position.z-7);if(navigator.serviceWorker)navigator.serviceWorker.register('/sw.js?v=075',{updateViaCache:'none'}).catch(()=>{});setTimeout(()=>$('hint').style.display='none',6500);loadStockVehicles();loadCityAssets30()};requestAnimationFrame(loop);
 }catch(e){$('err').textContent='לא ניתן לטעון את המשחק. יש לבדוק חיבור לאינטרנט ותמיכה ב-WebGL. '+e.message;$('play').textContent='טעינה נכשלה'}
 </script></body></html>
