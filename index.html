@@ -2,7 +2,7 @@
 <html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="theme-color" content="#101723"><link rel="manifest" href="/manifest.webmanifest"><title>NEON DISTRICT</title>
 <style>
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#101723;color:white;font-family:Arial,sans-serif;touch-action:none;user-select:none}#world{position:fixed;inset:0;width:100%;height:100%;display:block}#hud{position:fixed;top:12px;right:12px;display:grid;gap:6px;pointer-events:none;text-shadow:0 2px 3px #000}.panel{background:#0d1729d9;border:1px solid #ffffff28;border-radius:10px;padding:9px 13px;backdrop-filter:blur(6px)}.brand{font-weight:900;letter-spacing:2px;color:#65e6ff;font-size:14px;direction:ltr}.cash{font-size:22px;font-weight:bold;color:#94f7bd}.sub{font-size:12px;color:#cedbea}#map{position:fixed;left:12px;top:12px;width:124px;height:124px;background:#111b28dd;border:2px solid #e6f3ff99;border-radius:50%;box-shadow:0 4px 20px #0007}#mission{position:fixed;top:150px;left:12px;width:170px;font-size:13px;line-height:1.5;pointer-events:none}#joy{position:fixed;left:max(22px,env(safe-area-inset-left));bottom:26px;width:120px;height:120px;border-radius:100%;border:2px solid #ffffff55;background:#07111d55;display:grid;place-items:center}#stick{width:52px;height:52px;border-radius:100%;background:#e6f3ff55;border:2px solid #fff7;pointer-events:none}#actions{position:fixed;right:22px;bottom:26px;display:grid;grid-template-columns:66px 66px;gap:10px;direction:ltr}button{font:inherit;color:white;background:#142339b8;border:1px solid #a5d7ff66;border-radius:50%;width:66px;height:66px;touch-action:none;font-weight:bold;cursor:pointer}button:active{background:#1783a9}#enter{grid-column:1/3;width:142px;height:48px;border-radius:30px;background:#087b98ce}#status{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#0a1224bb;padding:8px 12px;border-radius:30px;font-size:12px;white-space:nowrap;pointer-events:none}#start{position:fixed;inset:0;display:grid;place-items:center;background:linear-gradient(145deg,#071321ed,#163a4dd9);z-index:10;padding:24px}.intro{max-width:500px;width:100%;text-align:center}.intro h1{font-size:clamp(35px,9vw,80px);line-height:.9;letter-spacing:3px;color:#c2f5ff;margin:12px 0;text-shadow:0 0 30px #3be3ff66;direction:ltr}.intro p{color:#c7d8e2;line-height:1.6}.intro button{border-radius:12px;width:100%;height:53px;background:#b9f5fc;color:#102131;border:0;margin-top:8px}.intro small{display:block;margin:14px;color:#aeb9c8}#settings{position:fixed;top:12px;left:146px;width:40px;height:40px;border-radius:12px}#err{color:#ffb8af}#hint{position:fixed;bottom:100px;left:50%;transform:translateX(-50%);font-size:13px;background:#111b2be0;padding:7px 10px;border-radius:6px;pointer-events:none} @media(max-height:480px){#map{width:95px;height:95px}#mission{top:112px;width:140px;font-size:11px}#settings{left:115px}#joy{width:104px;height:104px;bottom:15px}#actions{bottom:15px;grid-template-columns:55px 55px}#actions button{width:55px;height:55px}#actions #enter{width:120px;height:38px}#hint{bottom:64px}}
-#joy{direction:ltr;touch-action:none;background:radial-gradient(circle,#122c4255 28%,#0b1b2caa 29%,#0b1b2c88 68%,#c3edff44 69%,#12243999 72%);box-shadow:inset 0 0 16px #0004;z-index:3}#stick{width:46px;height:46px;background:#bbdeeb99;border:2px solid #ebfaffb0;box-shadow:0 3px 10px #0005;transition:transform .09s ease-out}#joy.held #stick{transition:none;background:#a1e7ffcc}#joy:before{content:'✛';position:absolute;inset:0;display:grid;place-items:center;color:#e0f6ff45;font-size:68px;pointer-events:none}#stick{position:relative}@media(max-height:480px){#joy{width:122px;height:122px;bottom:15px}#stick{width:46px;height:46px}}#avatarList{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;direction:ltr;margin:10px 0} .intro .avatar-option{margin:0;border:1px solid #56758b;background:#14263b;color:#e9f9ff;border-radius:9px;width:100%;height:auto;min-height:76px;padding:7px 3px;display:flex;flex-direction:column;gap:3px;align-items:center;font-size:12px}.intro .avatar-option[aria-pressed=true]{border-color:#70f1e8;background:#275264;box-shadow:0 0 0 1px #70f1e8}.avatar-swatch{width:25px;height:25px;border-radius:50%;border:1px solid #fff8}.intro .avatar-option small{margin:0;font-size:9px;line-height:1.2;color:#c4dae2;direction:rtl}.intro #avatarNote{color:#b1e9e8;font-size:11px;min-height:16px}#start{overflow:auto;touch-action:pan-y}.intro{margin:auto}@media(max-height:480px){#start{padding:10px}.intro h1{font-size:34px;margin:5px}.intro p{margin:4px;font-size:12px}.intro small{margin:6px}.intro .avatar-option{min-height:54px;padding:4px}.avatar-swatch{width:18px;height:18px}.intro #play{height:39px;margin-top:4px}} </style></head><body><canvas id="world"></canvas><canvas id="map" width="160" height="160"></canvas><div id="hud"><div class="panel"><div class="brand">NEON DISTRICT</div><div class="cash" id="money">$0</div><div class="sub" id="mode">הליכה</div></div></div><div id="mission" class="panel"><span id="missionText">משימה: הגיעו לסמן הטורקיז</span><br><b id="distance">—</b></div><button id="settings" aria-label="החלפת יום ולילה">☀</button><div id="joy"><div id="stick"></div></div><div id="actions"><button id="enter">כניסה לרכב</button><button id="run">ריצה</button><button id="jump">קפיצה</button></div><div id="hint">גררו למצלמה • במטוס: למעלה לנסיקה, למטה לנחיתה, מצערת להאצה</div><div id="status">ALPHA 0.27</div><div id="start"><div class="intro"><div style="letter-spacing:4px;color:#69eaff">OPEN WORLD • ALPHA 0.27</div><h1>NEON<br>DISTRICT</h1><p>עולם מורחב: ערים, חוף, אזור מטענים, שכונות, הרים ושדה תעופה. בחרו יעד במפה.</p><div id="avatarList" aria-label="בחירת דמות"></div><div id="avatarNote" aria-live="polite"></div><button id="play" disabled>טוען מנוע משחק...</button><small>מומלץ לשחק לרוחב · ג'ויסטיק או WASD · גרירת מסך למצלמה</small><div id="err"></div></div></div>
+#joy{direction:ltr;touch-action:none;background:radial-gradient(circle,#122c4255 28%,#0b1b2caa 29%,#0b1b2c88 68%,#c3edff44 69%,#12243999 72%);box-shadow:inset 0 0 16px #0004;z-index:3}#stick{width:46px;height:46px;background:#bbdeeb99;border:2px solid #ebfaffb0;box-shadow:0 3px 10px #0005;transition:transform .09s ease-out}#joy.held #stick{transition:none;background:#a1e7ffcc}#joy:before{content:'✛';position:absolute;inset:0;display:grid;place-items:center;color:#e0f6ff45;font-size:68px;pointer-events:none}#stick{position:relative}@media(max-height:480px){#joy{width:122px;height:122px;bottom:15px}#stick{width:46px;height:46px}}#avatarList{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;direction:ltr;margin:10px 0} .intro .avatar-option{margin:0;border:1px solid #56758b;background:#14263b;color:#e9f9ff;border-radius:9px;width:100%;height:auto;min-height:76px;padding:7px 3px;display:flex;flex-direction:column;gap:3px;align-items:center;font-size:12px}.intro .avatar-option[aria-pressed=true]{border-color:#70f1e8;background:#275264;box-shadow:0 0 0 1px #70f1e8}.avatar-swatch{width:25px;height:25px;border-radius:50%;border:1px solid #fff8}.intro .avatar-option small{margin:0;font-size:9px;line-height:1.2;color:#c4dae2;direction:rtl}.intro #avatarNote{color:#b1e9e8;font-size:11px;min-height:16px}#start{overflow:auto;touch-action:pan-y}.intro{margin:auto}@media(max-height:480px){#start{padding:10px}.intro h1{font-size:34px;margin:5px}.intro p{margin:4px;font-size:12px}.intro small{margin:6px}.intro .avatar-option{min-height:54px;padding:4px}.avatar-swatch{width:18px;height:18px}.intro #play{height:39px;margin-top:4px}} </style></head><body><canvas id="world"></canvas><canvas id="map" width="160" height="160"></canvas><div id="hud"><div class="panel"><div class="brand">NEON DISTRICT</div><div class="cash" id="money">$0</div><div class="sub" id="mode">הליכה</div></div></div><div id="mission" class="panel"><span id="missionText">משימה: הגיעו לסמן הטורקיז</span><br><b id="distance">—</b></div><button id="settings" aria-label="החלפת יום ולילה">☀</button><div id="joy"><div id="stick"></div></div><div id="actions"><button id="enter">כניסה לרכב</button><button id="run">ריצה</button><button id="jump">קפיצה</button></div><div id="hint">גררו למצלמה • במטוס: למעלה לנסיקה, למטה לנחיתה, מצערת להאצה</div><div id="status">ALPHA 0.28</div><div id="start"><div class="intro"><div style="letter-spacing:4px;color:#69eaff">OPEN WORLD • ALPHA 0.28</div><h1>NEON<br>DISTRICT</h1><p>עולם מורחב: ערים, חוף, אזור מטענים, שכונות, הרים ושדה תעופה. בחרו יעד במפה.</p><div id="avatarList" aria-label="בחירת דמות"></div><div id="avatarNote" aria-live="polite"></div><button id="play" disabled>טוען מנוע משחק...</button><small>מומלץ לשחק לרוחב · ג'ויסטיק או WASD · גרירת מסך למצלמה</small><div id="err"></div></div></div>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.1/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.1/examples/jsm/"}}</script><script type="module">
 const $=id=>document.getElementById(id);
 try{
@@ -207,7 +207,7 @@ function denseClear(x,z,w,d,margin=1){
 }
 function denseBuilding(x,z,w,d,h,kind,index){
  if(!denseClear(x,z,w,d,.75))return false;
- solidBuilding(x,z,w,d,h,denseColors[index%denseColors.length]);
+ solidBuilding(x,z,w,d,h,denseColors[index%denseColors.length]);Object.assign(buildings[buildings.length-1],{h,streetKind:kind});
  const front=z+d/2,back=z-d/2,facade=kind==='industrial'?0x72818a:0xded9ce;
  if(kind==='industrial'){for(let j=-w/2+4;j<w/2-2;j+=7){B(0x52636b,x+j,2.45,front+.07,5,4.4,.13);for(let y=.8;y<4.5;y+=.65)B(0x879397,x+j,y,front+.14,4.8,.045,.05)}B(facade,x,h+.3,z,w+.6,.2,d+.6);for(let j=-w/2+1;j<w/2;j+=3)B(0x889799,x+j,h*.5,back-.04,.07,h,.08);return true}
  const isHouse=kind==='house',isHotel=kind==='hotel';
@@ -297,7 +297,7 @@ const facadeCache=new Map();
 function facadeMaterial(kind,variant,w,h){const nx=Math.max(1,Math.round(w/9)),ny=Math.max(1,Math.round(h/3)),v=variant%4,key=kind+':'+v+':'+nx+':'+ny;if(!facadeCache.has(key)){const t=facadeTex(kind,v);t.repeat.set(nx,ny);const m=new T.MeshStandardMaterial({map:t,roughness:.72});facadeCache.set(key,m)}return facadeCache.get(key)}
 function infillBuilding(x,z,w,d,h,kind,k){
  if(!exactClear(x,z,w,d,1))return false;
- solidBuilding(x,z,w,d,h,denseColors[k%denseColors.length]);
+ solidBuilding(x,z,w,d,h,denseColors[k%denseColors.length]);Object.assign(buildings[buildings.length-1],{h,streetKind:kind});
  const front=z+d/2;
  if(kind==='warehouse'){for(let q=-w/2+4;q<w/2-2;q+=8){B(0x586971,x+q,2.35,front+.07,5.7,4.2,.1);B(0x969fa1,x+q,4.65,front+.1,6.4,.18,.3)}B(0x7e888a,x,h+.42,z,w+.7,.35,d+.7);B(0x6b858b,x,h*.70,z-d/2-.08,w*.76,.8,.12)}
  else{for(const side of [-1,1]){part(signGeo,facadeMaterial(kind,k,w,h),x,h/2+.22,z+side*(d/2+.065),w,h,1,side===1?0:Math.PI);part(signGeo,facadeMaterial(kind,k,d,h),x+side*(w/2+.065),h/2+.22,z,d,h,1,side===1?Math.PI/2:-Math.PI/2)}
@@ -527,11 +527,11 @@ for(const r of streetRoads){if(detailCount>=160)break;const horizontal=r.w>r.d,l
  streetDetails.push({x,z});detailCount++
  }}
 const fashionCandidates=[];for(const r of streetRoads){if(r.w<r.d||r.w<35||Math.abs(r.z)>420)continue;for(let x=r.x-r.w/2+11;x<r.x+r.w/2-10;x+=8){const z=r.z-r.d/2-8.8;if(exactClear(x,z,15.8,12.6,.35)&&exactClear(x,z+7.4,3.4,2.6,.1,false))fashionCandidates.push({x,z,score:Math.hypot(x-190,z+28)})}}fashionCandidates.sort((a,b)=>a.score-b.score);const fashionSite=fashionCandidates[0];if(fashionSite){walkInShop(fashionSite.x,fashionSite.z,'NEON FASHION','fashion',0x9da3b0);regions.push({x:fashionSite.x,z:fashionSite.z+6.7,name:'NEON FASHION 👕'})}
-// Alpha 0.27 — deterministic city infrastructure repair, before static mesh batching.
+// Alpha 0.28 — deterministic city infrastructure repair, before static mesh batching.
 // Existing lots, asset IDs and vehicle ordering are retained.
 function rebuildCityInfrastructure(){
  const report={streetsBefore:streetRoads.length,connections:0,turnarounds:0,sidewalkSegments:0,sidewalkMeters:0,accessPaths:0,landscapedLots:0,removedMarkings:0,crosswalks:0,streetLamps:0,signals:0};
- const citySignals=[],walkways=[],newConnections=[],turnarounds=[],unresolved=[];
+ const citySignals=[],walkways=[],newConnections=[],turnarounds=[],unresolved=[],parkingBays=[],curbRamps=[];Object.assign(report,{parkingBays:0,parkingSpaces:0,parkedCars:0,curbRamps:0,facades:0,shopFronts:0,cornerPads:0});
  const eps=.04,limit=840,airside={x:72,z:340,w:114,d:312};
  const H=r=>r.w>r.d,L=r=>Math.max(r.w,r.d),W=r=>Math.min(r.w,r.d);
  const rect=(x,z,w,d)=>({x,z,w,d});
@@ -549,15 +549,15 @@ function rebuildCityInfrastructure(){
  // A connection is accepted only if its full footprint is free of buildings and obstacles.
  const original=streets.slice();
  for(const r of original){for(const side of [-1,1]){
-  if(report.connections>=64||connected(r,side))continue;
+  if(report.connections>=96||connected(r,side))continue;
   const p=endpoint(r,side),horizontal=H(r),candidates=[];
   for(const o of streets){if(o===r)continue;
    const across=horizontal?p.z:p.x,axis=horizontal?p.x:p.z,otherAcross=horizontal?o.z:o.x,otherAxis=horizontal?o.x:o.z;
    const acrossExtent=(horizontal?o.d:o.w)/2,axisExtent=(horizontal?o.w:o.d)/2;
    if(Math.abs(across-otherAcross)>acrossExtent-1.5)continue;
-   const distance=side*(otherAxis-axis)-axisExtent;if(distance<.5||distance>72)continue;
-   const width=Math.min(W(r),W(o),12),length=distance+Math.min(4,axisExtent)+2;
-   const center=axis+side*(distance+Math.min(4,axisExtent)-2)/2;
+   const distance=side*(otherAxis-axis)-axisExtent;if(distance<.5||distance>105)continue;
+   const width=Math.min(W(r),W(o),12),forward=distance+Math.min(4,axisExtent),back=Math.max(2,width+1-forward),length=forward+back;
+   const center=axis+side*(forward-back)/2;
    const q=horizontal?rect(center,across,length,width):rect(across,center,width,length);
    if(structureClear(q,.12))candidates.push({q,distance})
   }
@@ -604,13 +604,33 @@ function rebuildCityInfrastructure(){
  // Sidewalk pieces use instancing, and physical surface heights follow the visuals.
  // Keep the existing sidewalks, crossings, bus bays, plazas and building footprints intact.
  const originalPaving=surfaces.filter(q=>q.y>=.195).map(q=>rect(q.x,q.z,q.w*2,q.d*2));
+ // Parallel parking lay-bys: no moving lane is removed, and a clear walking strip is reserved behind the bay.
+ for(const r of streets){if(parkingBays.length>=28)break;if(L(r)<45||W(r)<9||W(r)>18||r.cityConnector)continue;
+  const h=H(r),w=W(r),l=L(r);
+  for(const side of [-1,1]){if(parkingBays.length>=28)break;
+   for(const along of [0,l*.22,-l*.22]){if(Math.abs(along)+11>l/2-5)continue;
+    const offset=side*(w/2+1.55),x=r.x+(h?along:offset),z=r.z+(h?offset:along);
+    const bay=h?rect(x,z,19,3.2):rect(x,z,3.2,19);
+    const bypass=h?rect(x,z+side*2.97,21,2.6):rect(x+side*2.97,z,2.6,21);
+    const total=h?rect(x,z+side*1.3,21,6.2):rect(x+side*1.3,z,6.2,21);
+    if(!structureClear(total,.35)||originalPaving.some(o=>overlap(o,total,.08))||infillParks.some(o=>overlap(o,total,.3))||mapRoads.some(o=>o!==r&&overlap(o,total,.35)))continue;
+    if(parkingBays.some(o=>Math.hypot(o.x-x,o.z-z)<34))continue;
+    ground(0xffffff,roadTex,x,.060,z,bay.w,bay.d,bay.w/4,bay.d/4);
+    bay.parkingBay=true;mapRoads.push(bay);parkingBays.push({...bay,h,side,bypass});
+    const edge=h?z+side*1.47:x+side*1.47;
+    B(0xe2e2d8,h?x:edge,.087,h?edge:z,h?18.2:.12,.018,h?.12:18.2);
+    for(const off of [-9,-3,3,9])B(0xe2e2d8,x+(h?off:0),.087,z+(h?0:off),h?.12:2.85,.018,h?2.85:.12);
+    report.parkingBays++;report.parkingSpaces+=3;break
+   }
+  }
+ }
  const heavy=buildings.concat(obstacles.filter(b=>{const q=boundBox(b);return q.w>2.3&&q.d>2.3&&(b.top??4)>1.2}).map(boundBox));
  function walkSurface(q,curbSide=null){
   if(q.w<.4||q.d<.4)return;
   B(0xcac7bc,q.x,.095,q.z,q.w,.20,q.d);
   surfaces.push({x:q.x,z:q.z,w:q.w/2,d:q.d/2,y:.195});walkways.push(q);
   const h=q.w>q.d,len=h?q.w:q.d;
-  for(let k=-len/2+3.5;k<len/2-.3;k+=3.5){const x=q.x+(h?k:0),z=q.z+(h?0:k);B(0xb1afa4,x,.197,z,h?.035:q.w,.006,h?q.d:.035)}
+  for(let k=-len/2+2.6;k<len/2-.3;k+=2.6){const x=q.x+(h?k:0),z=q.z+(h?0:k);B(0xb1afa4,x,.197,z,h?.035:q.w,.006,h?q.d:.035)}
   if(curbSide!==null){const x=q.x+(h?0:-curbSide*(q.w/2-.10)),z=q.z+(h?-curbSide*(q.d/2-.10):0);
    B(0xe0d9c9,x,.105,z,h?q.w:.20,.21,h?.20:q.d)
   }
@@ -626,8 +646,30 @@ function rebuildCityInfrastructure(){
   // Existing pavement covering the whole strip needs no new geometry.
   const covers=originalPaving.concat(walkways).filter(o=>h?Math.abs(o.z-q.z)+q.d/2<=o.d/2+.03:Math.abs(o.x-q.x)+q.w/2<=o.w/2+.03);
   const pieces=stripPieces(q,h,[...mapRoads,...heavy,...covers]);
-  for(const piece of pieces){walkSurface(piece,side);report.sidewalkSegments++;report.sidewalkMeters+=h?piece.w:piece.d}
+  for(const piece of pieces){
+   // At existing zebra crossings, use a real slope instead of a square curb where new paving permits it.
+   const rampSpans=[];if(!h)for(const c of crossings){if(!c.vertical||Math.abs(c.x-r.x)>.4||Math.abs(c.z-piece.z)+1.6>piece.d/2||curbRamps.some(v=>Math.hypot(v.x-piece.x,v.z-c.z)<3))continue;
+    const q=rect(piece.x,c.z,piece.w,3.2);if(originalPaving.some(o=>overlap(o,q,.01))||!structureClear(q,.02))continue;
+    rampSpans.push(q);curbRamps.push({...q,side,axis:'x',low:.061,high:.195});
+   }
+   let parts=[piece];for(const ramp of rampSpans)parts=parts.flatMap(p=>stripPieces(p,h,[ramp]));
+   for(const p of parts){walkSurface(p,side);report.sidewalkSegments++;report.sidewalkMeters+=h?p.w:p.d}
+  }
  }}
+ // Wedge geometry and matching collision height for the lowered curb. All ramps occupy only newly allocated sidewalk.
+ if(curbRamps.length){const wedge=new T.BufferGeometry();wedge.setAttribute('position',new T.Float32BufferAttribute([
+ -.5,0,-.5,.5,1,.5,.5,1,-.5,-.5,0,-.5,-.5,0,.5,.5,1,.5,
+ -.5,0,-.5,.5,1,-.5,.5,0,-.5,-.5,0,.5,.5,0,.5,.5,1,.5,
+ .5,0,-.5,.5,1,-.5,.5,1,.5,.5,0,-.5,.5,1,.5,.5,0,.5
+ ],3));wedge.computeVertexNormals();const rampMat=new T.MeshStandardMaterial({color:0xc9c5b9,roughness:.94,side:T.DoubleSide});
+ for(const q of curbRamps){part(wedge,rampMat,q.x,q.low,q.z,q.w,q.high-q.low,q.d,q.side===1?0:Math.PI);walkways.push(q);report.curbRamps++;report.sidewalkMeters+=q.d}
+ }
+ for(const bay of parkingBays){walkSurface(bay.bypass,bay.side);report.sidewalkSegments++;report.sidewalkMeters+=bay.h?bay.bypass.w:bay.bypass.d;
+  // Paved transitions back toward the ordinary sidewalk at both ends of the lay-by.
+  for(const sign of [-1,1]){const q=bay.h?rect(bay.x+sign*9.9,bay.z+bay.side*1.5,2,5.5):rect(bay.x+bay.side*1.5,bay.z+sign*9.9,5.5,2);
+   if(!structureClear(q,.02))continue;for(const p of stripPieces(q,!bay.h,mapRoads))walkSurface(p);
+  }
+ }
  // Public and residential entrances receive straight, obstruction-checked pedestrian links.
  const access=[...homes.map(b=>({b,door:b.door})),...publicBuildings.map(b=>({b,door:b.door})),...shops.map(b=>({b,door:{x:b.x,z:b.z+b.d/2+.5}}))];
  const pavedAt=p=>originalPaving.some(q=>inside(p,q,.06))||walkways.some(q=>inside(p,q,.06))||mapRoads.some(q=>inside(p,q,.06));
@@ -684,13 +726,49 @@ function rebuildCityInfrastructure(){
   lamp(p.x,p.z);report.streetLamps++
  }
  const blockedRoads=streets.filter(r=>buildings.some(b=>overlap(r,b,-.35)));
- for(const r of blockedRoads)unresolved.push({x:r.x,z:r.z,kind:'building-road-overlap'});
- const sidewalkGaps=[];for(const r of streets){const h=H(r);for(const side of [-1,1]){const q=h?{x:r.x,z:r.z+side*(W(r)/2+1.6)}:{x:r.x+side*(W(r)/2+1.6),z:r.z};if(!pavedAt(q)&&!mapRoads.some(o=>inside(q,o,.1)))sidewalkGaps.push({x:q.x,z:q.z,kind:'sidewalk-gap'})}}
+ for(const r of blockedRoads)for(const b of buildings.filter(b=>overlap(r,b,-.35))){const x=(Math.max(r.x-r.w/2,b.x-b.w/2)+Math.min(r.x+r.w/2,b.x+b.w/2))/2,z=(Math.max(r.z-r.d/2,b.z-b.d/2)+Math.min(r.z+r.d/2,b.z+b.d/2))/2;if(!unresolved.some(q=>q.kind==='building-road-overlap'&&Math.hypot(q.x-x,q.z-z)<2))unresolved.push({x,z,kind:'building-road-overlap'})}
+ const sidewalkGaps=[];for(const r of streets){const h=H(r),len=L(r);for(const side of [-1,1]){
+  let run=[];const flush=()=>{if(run.length){const q=run[Math.floor(run.length/2)];if(!sidewalkGaps.some(p=>Math.hypot(p.x-q.x,p.z-q.z)<5))sidewalkGaps.push({...q,kind:'sidewalk-gap',length:Math.round(run.length*7)});run=[]}};
+  for(let along=-len/2+3.5;along<len/2-2;along+=7){const q=h?{x:r.x+along,z:r.z+side*(W(r)/2+1.6)}:{x:r.x+side*(W(r)/2+1.6),z:r.z+along};
+   if(!pavedAt(q)&&!parkingBays.some(b=>inside(q,b,1))&&!mapRoads.some(o=>inside(q,o,.1)))run.push(q);else flush()
+  }flush()
+ }}
  unresolved.push(...sidewalkGaps);
  report.streetsAfter=streets.length;report.sidewalkMeters=Math.round(report.sidewalkMeters);report.unresolvedDeadEnds=unresolved.filter(q=>q.kind==='dead-end').length;report.unresolvedEntrances=unresolved.filter(q=>q.kind==='entrance').length;report.buildingRoadOverlaps=blockedRoads.length;report.sampledSidewalkGaps=sidewalkGaps.length;report.issues=unresolved;
- return {report,citySignals,walkways}
+ return {report,citySignals,walkways,parkingBays,curbRamps}
 }
 const cityInfrastructure=rebuildCityInfrastructure();
+// Add architectural depth to existing facades without relocating buildings or changing interiors.
+function detailStreetFronts(){
+ const report=cityInfrastructure.report,facadeColors=[0xc9c0af,0xb4bec0,0xc4aaa0,0xaeb7a1,0xd4c8b4];
+ const overlaps=(a,b)=>Math.abs(a.x-b.x)<(a.w+b.w)/2&&Math.abs(a.z-b.z)<(a.d+b.d)/2;
+ const frontClear=q=>!mapRoads.some(r=>overlaps(r,q))&&!buildings.some(b=>overlaps(b,q));
+ for(const [i,b] of buildings.entries()){
+  if(report.facades>=180)break;if(!b.streetKind||b.w<8||b.d<8||b.h<3)continue;
+  const front=b.z+b.d/2,trim=facadeColors[i%facadeColors.length];
+  // Stone plinth, fine cornice and entrance frame around the existing door.
+  B(trim,b.x,.38,front+.055,b.w,.28,.11);B(0x9b988f,b.x,b.h+.19,front+.12,b.w+.18,.14,.24);
+  if(b.streetKind!=='industrial'&&b.streetKind!=='warehouse'){
+   for(const side of [-1,1])B(0xd9d5c9,b.x+side*.91,1.36,front+.155,.14,2.42,.16);
+   B(0xd9d5c9,b.x,2.55,front+.15,1.98,.13,.17);
+   const q={x:b.x,z:front+.72,w:2.8,d:1.25};
+   if(frontClear(q)&&b.h>4.5&&i%3===0){B(trim,b.x,3.04,front+.65,2.8,.15,1.3);for(const side of [-1,1])B(0x57636b,b.x+side*1.2,2.88,front+.35,.08,.25,.55)}
+   if(b.streetKind==='mixed'&&b.h>8&&i%3===1&&frontClear({x:b.x,z:front+.55,w:3.4,d:1.1})){
+    B(0xd6d1c6,b.x,5.55,front+.53,3.3,.15,1.06);B(0x637d83,b.x,5.99,front+1.04,3.2,.72,.07);for(const side of [-1,1])B(0x637d83,b.x+side*1.59,5.99,front+.55,.07,.72,.95)
+   }
+  }
+  report.facades++
+ }
+ for(const [i,b] of shops.entries()){
+  const front=b.z+b.d/2,shade=[0x506c79,0x856658,0x627b64][i%3],q={x:b.x,z:front+.85,w:b.w-.4,d:1.7};
+  if(!frontClear(q))continue;
+  // Entrance remains open; canopy hangs above the storefront and walkway.
+  B(shade,b.x,3.04,front+.74,b.w-.55,.13,1.46);B(0xd7d0bc,b.x,2.91,front+1.45,b.w-.55,.19,.10);
+  for(const side of [-1,1]){B(0x8f978f,b.x+side*1.83,1.53,front+.16,.13,2.65,.15);B(0xe1d8c5,b.x+side*(b.w/2-.18),.45,front+.15,.24,.42,.25)}
+  report.shopFronts++
+ }
+}
+detailStreetFronts();
 window.neonCityAudit=()=>JSON.parse(JSON.stringify(cityInfrastructure.report));
 for(const b of batch.values()){const inst=new T.InstancedMesh(b.g,b.m,b.items.length);for(let i=0;i<b.items.length;i++)inst.setMatrixAt(i,b.items[i]);inst.instanceMatrix.needsUpdate=true;inst.computeBoundingSphere();inst.castShadow=b.g!==signGeo;inst.receiveShadow=true;scene.add(inst)}
 // Lightweight articulated fallback avatars and one licensed skinned GLB.
@@ -871,6 +949,8 @@ addSpecialTraffic('truck',0xa5a9a2,cargoRoute,0,11);addSpecialTraffic('bus',0x51
 function taxi(x,z,a){const c=car(0xe8b837,x,z,a);c.workRole='taxi';box(0xf4d275,0,1.47,-.12,.68,.22,.34,c.g);box(0x202a2c,0,1.47,.061,.48,.14,.025,c.g);for(const side of [-1,1])for(let j=0;j<6;j++)box(j%2?0xe9e5db:0x232b2e,side*.94,.7,-.75+j*.24,.022,.12,.24,c.g);return c}
 cars.push(taxi(-3,22,0),taxi(297,26,0),taxi(-617,105,0));
 const airportVan=specialVehicle('truck',0xe8e8d8,-70,390,0);airportVan.workRole='airport';box(0xe1b745,0,3.23,2.15,.55,.16,.32,airportVan.g);cars.push(airportVan);
+// Append only: saved vehicle indices remain unchanged.
+for(const [i,b] of cityInfrastructure.parkingBays.entries()){if(cityInfrastructure.report.parkedCars>=14)break;if(i%2===1)continue;const p={x:b.x,z:b.z};if(cars.some(c=>Math.hypot(c.g.position.x-p.x,c.g.position.z-p.z)<7))continue;const c=car(parkedColors[i%parkedColors.length],p.x,p.z,b.h?Math.PI/2:0);cars.push(c);cityInfrastructure.report.parkedCars++}
 const carShadows=cars.map(c=>shadow(c.g,(c.halfW||1.1)*2.8,(c.halfD||2.2)*2.4));const npcs=[];for(let n=0;n<12;n++){const p=character(profiles[1+n%(profiles.length-1)]);const r=roads[n%roads.length];p.g.position.set(r+7,0,-105+rnd()*210);p.dir=n%2?1:-1;npcs.push(p)}
 for(const cx of [-300,300])for(const [i,z] of [-37,-13,13,37].entries()){const n=character(profiles[1+i%4]);n.g.position.set(cx+6.8,0,z);n.dir=i%2?1:-1;n.walkLimit=64;npcs.push(n)}
 for(const [x,z] of [[-644,30],[-644,85],[-644,135],[7,-260],[-7,-310],[632,125],[632,180]]){const n=character(profiles[1+npcs.length%4]);n.g.position.set(x,0,z);n.dir=1;n.walkMin=z-25;n.walkMax=z+25;npcs.push(n)}
@@ -1008,7 +1088,7 @@ function overlaps(a,b){
 const carByGroup=new Map(cars.map(c=>[c.g,c]));const npcByGroup=new Map(cityPeople.map(n=>[n.g,n]));function collider(g,x=g.position.x,z=g.position.z,a=g.rotation.y){const c=carByGroup.get(g),n=npcByGroup.get(g);return c?{x,z,w:c.halfW||1.14,d:c.halfD||2.23,a,y:g.position.y,height:c.bodyHeight||1.4}:{x,z,r:g===hero.g?.32:(n?.companion||n?.stroller)?.53:.30,y:g.position.y,height:n?.sitAt?1.05:1.72}}
 const obstacleGrid=new Map();let indexedObstacles=-1;const cellSize=24;function nearbyObstacles(x,z,r){if(indexedObstacles!==obstacles.length){obstacleGrid.clear();for(const b of obstacles){const e=b.r??Math.hypot(b.w,b.d);for(let i=Math.floor((b.x-e)/cellSize);i<=Math.floor((b.x+e)/cellSize);i++)for(let j=Math.floor((b.z-e)/cellSize);j<=Math.floor((b.z+e)/cellSize);j++){const k=i+','+j;if(!obstacleGrid.has(k))obstacleGrid.set(k,[]);obstacleGrid.get(k).push(b)}}indexedObstacles=obstacles.length}const found=new Set();for(let i=Math.floor((x-r)/cellSize);i<=Math.floor((x+r)/cellSize);i++)for(let j=Math.floor((z-r)/cellSize);j<=Math.floor((z+r)/cellSize);j++)for(const b of obstacleGrid.get(i+','+j)||[])found.add(b);return found}
 const surfaceCells=new Map();let surfaceCount=-1;function nearbySurfaces(x,z){if(surfaceCount!==surfaces.length){surfaceCells.clear();for(const b of surfaces){for(let i=Math.floor((b.x-b.w)/48);i<=Math.floor((b.x+b.w)/48);i++)for(let j=Math.floor((b.z-b.d)/48);j<=Math.floor((b.z+b.d)/48);j++){const k=i+','+j;if(!surfaceCells.has(k))surfaceCells.set(k,[]);surfaceCells.get(k).push(b)}}surfaceCount=surfaces.length}return surfaceCells.get(Math.floor(x/48)+','+Math.floor(z/48))||[]}
-function terrainAt(x,z){let y=baseHeight(x,z);if(z<-430&&Math.abs(x-hillCenter(z))<7.1)y+=.065;for(const b of nearbySurfaces(x,z)){if(Math.abs(x-b.x)<=b.w&&Math.abs(z-b.z)<=b.d)y=Math.max(y,b.y)}return y}
+function terrainAt(x,z){let y=baseHeight(x,z);if(z<-430&&Math.abs(x-hillCenter(z))<7.1)y+=.065;for(const b of nearbySurfaces(x,z)){if(Math.abs(x-b.x)<=b.w&&Math.abs(z-b.z)<=b.d)y=Math.max(y,b.y)}for(const q of cityInfrastructure.curbRamps){if(Math.abs(x-q.x)<=q.w/2&&Math.abs(z-q.z)<=q.d/2){const u=clamp(.5+q.side*(x-q.x)/q.w,0,1);y=Math.max(y,q.low+(q.high-q.low)*u)}}return y}
 function verticalOverlap(a,b){const low=a.y??0,high=low+(a.height??Infinity),bottom=b.bottom??b.y??0,top=b.top??(b.height===undefined?Infinity:bottom+b.height);return low<top-.015&&high>bottom+.015}
 function supportAt(x,z,maxY,ignore){let y=terrainAt(x,z);const foot={x,z,r:.15};for(const b of nearbyObstacles(x,z,.5)){if(b.stand&&b.top<=maxY+.015&&overlaps(foot,b))y=Math.max(y,b.top)}for(const c of cars){if(c.g===ignore||c===driving)continue;const b=collider(c.g),top=b.y+b.height;if(top<=maxY+.015&&overlaps(foot,b))y=Math.max(y,top)}return y}
 function blockedShape(a,ignore=null,ignore2=null){
@@ -1230,7 +1310,7 @@ function applyEnvironment(t,dt,force=false){
  for(const m of reflectiveMats)m.envMapIntensity=m.userData.neonReflect*(.22+.78*light);for(const m of displayMats.values())m.emissiveIntensity=night?.30:.02;windowDay.emissiveIntensity=night?.75:.015;lampMat.emissiveIntensity=night?2.8:.16;glow.emissiveIntensity=night?1.7:.5;pinkGlow.emissiveIntensity=night?1.7:.5;scene.background.copy(nightColor).lerp(dayColor,light);if(raining)scene.background.lerp(rainColor,.4);scene.fog.color.copy(scene.background);scene.fog.near=raining?45:110;scene.fog.far=raining?230:460;
  const hour=dayMode===1?13:dayMode===2?0:worldHour,angle=(hour-6)/24*Math.PI*2,elevation=Math.sin(angle),warmth=clamp(1-Math.abs(elevation)*3,0,1)*(1-(1-light)*.5);
  solarDirection.set(-Math.cos(angle)*.85,Math.max(.10,elevation),.42).normalize();sky.material.uniforms.sunDir.value.copy(solarDirection);sky.material.uniforms.warmth.value=warmth;
- sun.color.copy(whiteSun).lerp(warmSun,warmth);hemi.intensity=(.56+light*.96)*(1-wetness*.22);sun.intensity=(.16+2.55*light)*(1-wetness*.60);sky.material.uniforms.night.value=1-light;
+ sun.color.copy(whiteSun).lerp(warmSun,warmth);hemi.intensity=(.56+light*.80)*(1-wetness*.22);sun.intensity=(.16+2.65*light)*(1-wetness*.60);sky.material.uniforms.night.value=1-light;
  scene.fog.color.lerp(duskFog,warmth*.18*(1-wetness));renderer.toneMappingExposure=1.03+.10*(1-light);
  $('settings').textContent=dayMode===0?'◷':dayMode===1?'☀':'☾';clockLabel.textContent=(dayMode===0?String(Math.floor(worldHour)).padStart(2,'0')+':'+String(Math.floor(worldHour%1*60)).padStart(2,'0'):dayMode===1?'יום':'לילה')+' · '+(raining?'גשם':'בהיר');
 }
@@ -1337,7 +1417,7 @@ const vehicleHud=document.createElement('div');vehicleHud.style.cssText='display
 const fuelBtn=document.createElement('button');fuelBtn.style.cssText='display:none;position:fixed;right:18px;bottom:184px;width:105px;height:40px;border-radius:9px;background:#276b60;z-index:6;font-size:12px';document.body.append(fuelBtn);
 function fuelZone(c){const p=c.g.position;return p.x>170&&p.x<198&&p.z>18&&p.z<33&&Math.abs(c.speed)<.8}
 function refuel(c){if(!c||!fuelZone(c))return 0;const amount=Math.min(100-c.fuel,Math.floor(money)*2);if(amount<.1)return 0;const cost=Math.ceil(amount/2);money-=cost;c.fuel=Math.min(100,c.fuel+amount);return amount}
-fuelBtn.onclick=()=>{if(!driving)return;const amount=refuel(driving);$('status').textContent=amount?'תדלוק הושלם':driving.fuel>=99.9?'המיכל מלא':'אין מספיק כסף';setTimeout(()=>$('status').textContent='ALPHA 0.27',2000)};
+fuelBtn.onclick=()=>{if(!driving)return;const amount=refuel(driving);$('status').textContent=amount?'תדלוק הושלם':driving.fuel>=99.9?'המיכל מלא':'אין מספיק כסף';setTimeout(()=>$('status').textContent='ALPHA 0.28',2000)};
 function updateFuelHud(){garageBtn.style.display=garageZone(driving)?'block':'none';vehicleHud.style.display=driving?'block':'none';fuelBtn.style.display=driving&&fuelZone(driving)?'block':'none';if(!driving)return;const f=driving.fuel;$('conditionLabel').textContent='מצב רכב '+Math.round(driving.condition)+'%';$('conditionBar').style.width=driving.condition+'%';$('conditionBar').style.background=driving.condition<30?'#fa6b61':'#83bde5';$('fuelLabel').textContent='דלק '+Math.ceil(f)+'%';$('fuelBar').style.width=f+'%';$('fuelBar').style.background=f<15?'#fa6b61':'#69e4ad';fuelBtn.textContent=f>=99.9?'מיכל מלא':'תדלוק $'+Math.ceil((100-f)/2)}
 regions.push({x:184,z:18,name:'NEON FUEL'});
 const shopBtn=document.createElement('button');shopBtn.textContent='קנייה';shopBtn.style.cssText='position:fixed;right:18px;bottom:184px;width:80px;height:38px;border-radius:12px;background:#27716e;z-index:6;display:none';document.body.append(shopBtn);
@@ -1417,7 +1497,7 @@ function updateJob(p,dt){
  $('busProgressText').textContent=ready?'מעלה נוסעים…':check.inside?'עצרי את האוטובוס בתוך התחנה':Math.abs(check.along)>8.5?'התקדמי לתוך השטח המסומן':'היכנסי לשטח המסומן ליד המדרכה';
  $('busProgressFill').style.width=(ready?Math.min(100,Math.round((j.hold+dt)/holdTime*100)):0)+'%';
  }else jobGem.material.color.setHex(0xffc451);
- if(ready){j.hold+=dt;if(j.hold>=holdTime){j.index++;j.hold=0;if(j.index>=j.stops.length){completeJob();return}updateWorkProps();if(busActive){busProgress.style.display='none';$('status').textContent='נוסעים עלו — התחנה הבאה';setTimeout(()=>{$('status').textContent='ALPHA 0.27'},2200)}}}else j.hold=0;
+ if(ready){j.hold+=dt;if(j.hold>=holdTime){j.index++;j.hold=0;if(j.index>=j.stops.length){completeJob();return}updateWorkProps();if(busActive){busProgress.style.display='none';$('status').textContent='נוסעים עלו — התחנה הבאה';setTimeout(()=>{$('status').textContent='ALPHA 0.28'},2200)}}}else j.hold=0;
  $('missionText').textContent=jobInstruction()+(ready?' · '+Math.min(100,Math.floor(j.hold/holdTime*100))+'%':'')+' | '+(jobTarget()?.name||q.name);
 }
 function renderJobs(){const list=$('jobList'),current=$('activeJobCard');list.replaceChildren();current.replaceChildren();$('careerStats').textContent='הכנסות מעבודות: $'+career.earned+' · עבודות שהושלמו: '+(career.taxi+career.delivery+career.bus+career.airport);
@@ -1429,7 +1509,7 @@ const businesses=shops.map((a,i)=>({id:'biz-'+i,shop:a,name:a.name,price:a.type=
 const ownedCars=()=>estate.vehicles.map(i=>cars[i]).filter(Boolean);
 const ownableCars=cars.map((c,i)=>({c,i})).filter(a=>!a.c.ai&&!a.c.workRole&&['car','bike'].includes(a.c.type));
 function vehiclePrice(c){return c.type==='bike'?260:450}
-// Alpha 0.27: actual vehicle geometry previews, cached and rendered only when visible.
+// Alpha 0.28: actual vehicle geometry previews, cached and rendered only when visible.
 const vehicleLabels={sport:'רכב ספורט',sedan:'סדאן',suv:'רכב שטח',pickup:'טנדר',muscle:'מכונית שרירים',bike:'אופנוע ספורט'};
 function vehicleName(c,i){return (c.detailSource==='stock'?(vehicleLabels[stockKind(c,i)]||'מכונית'):(c.type==='bike'?'אופנוע':'מכונית'))+' #'+(i+1)}
 const thumbnailCache=new Map();let thumbRenderer=null;
@@ -1499,7 +1579,7 @@ function summonOwnedVehicle(a){
  const q=summonSpot(c,p);if(!q)return 'לא נמצא מקום פנוי בכביש בטווח 140 מטר. נסי להתקרב לכביש';
  c.g.position.set(q.x,q.y,q.z);c.g.rotation.set(0,q.a,0);c.g.visible=true;c.speed=0;c.lastSpeed=0;c.suspensionSpeed=0;c.suspensionPitch=0;c.visualYaw=q.a;c.brakeUntil=0;
  for(const door of c.doors||[])door.pivot.rotation.y=0;for(const door of c.importedRig?.doors||[])door.pivot.rotation.y=0;
- saveGame();trackAsset(a);$('status').textContent='הרכב הוזמן — '+Math.round(q.dist)+' מטר ממך';setTimeout(()=>{$('status').textContent='ALPHA 0.27'},3500);return ''
+ saveGame();trackAsset(a);$('status').textContent='הרכב הוזמן — '+Math.round(q.dist)+' מטר ממך';setTimeout(()=>{$('status').textContent='ALPHA 0.28'},3500);return ''
 }
 function buyAsset(kind,id){
  let item,list,price;if(kind==='home'){item=homes.find(h=>h.id===id);list=estate.homes;price=item?.price}
@@ -1542,7 +1622,7 @@ estateBtn.onclick=()=>openEstate();$('estateClose').onclick=()=>{estatePaused=fa
 function insideHome(p){return homes.find(h=>Math.abs(p.x-h.x)<h.w/2-.2&&Math.abs(p.z-h.z)<h.d/2-.2&&p.y<2.5)}
 function nearHome(p){return homes.find(h=>Math.hypot(p.x-h.door.x,p.z-h.door.z)<3.5)||insideHome(p)}
 function restAtHome(h){if(!h||!estate.homes.includes(h.id)||driving||flying||insideHome(hero.g.position)!==h)return false;coffeeUntil=time+120;estate.home=h.id;saveGame();return true}
-homeAction.onclick=()=>{if(!currentHome)return;if(estate.homes.includes(currentHome.id)&&insideHome(hero.g.position)===currentHome){if(restAtHome(currentHome)){$('status').textContent='מנוחה בבית · ריצה מהירה למשך 2 דקות';setTimeout(()=>{$('status').textContent='ALPHA 0.27'},3000)}}else openEstate('homes')};
+homeAction.onclick=()=>{if(!currentHome)return;if(estate.homes.includes(currentHome.id)&&insideHome(hero.g.position)===currentHome){if(restAtHome(currentHome)){$('status').textContent='מנוחה בבית · ריצה מהירה למשך 2 דקות';setTimeout(()=>{$('status').textContent='ALPHA 0.28'},3000)}}else openEstate('homes')};
 function updateEstate(p,dt){advanceBusiness(dt);currentHome=!driving&&!flying?nearHome(p):null;for(const h of homes)h.roof.visible=insideHome(p)!==h||!!driving||flying;homeAction.style.display=currentHome?'block':'none';if(currentHome)homeAction.textContent=estate.homes.includes(currentHome.id)&&insideHome(p)===currentHome?'מנוחה בבית':'פרטי הבית';if(trackedAsset){const q=assetTarget(trackedAsset);waypoint={x:q.x,z:q.z};estateMarker.visible=true;estateMarker.position.set(q.x,terrainAt(q.x,q.z)+2.5+Math.sin(time*3)*.2,q.z);estateGem.rotation.y=time;if(driving&&trackedAsset.kind==='vehicle'&&trackedAsset.item.c===driving){trackedAsset=null;waypoint=null}}else estateMarker.visible=false}
 let climbState=null,nearLadder=null,publicInside=null;
 const ladderBtn=document.createElement('button');ladderBtn.id='ladderBtn';ladderBtn.style.cssText='display:none;position:fixed;right:18px;bottom:184px;width:114px;height:40px;border-radius:9px;background:#287d77;z-index:8;font-size:12px';document.body.append(ladderBtn);
@@ -1617,17 +1697,17 @@ marineBtn.onclick=()=>trackMarine(boats.slice().sort((a,b)=>a.g.position.distanc
 function updateMarine(dt,p){marineBtn.style.display=driving||flying||activeJob||activeBoat?'none':'block';if(trackedBoat){const q=trackedBoat.g.position;waypoint={x:q.x,z:q.z};marineBtn.textContent='⚓ '+Math.round(Math.hypot(q.x-p.x,q.z-p.z))+' מ׳'}else marineBtn.textContent='⚓ כלי שיט';
  for(const b of boats){b.g.position.y=.025+Math.sin(time*2.4+b.site.z)*.035;b.visual.rotation.x=Math.sin(time*1.7+b.site.z)*.025;for(const p of b.detailProps||[])p.pivot.rotation.z+=dt*b.speed*4;for(const m of b.wake.children)m.material.opacity=b===activeBoat?Math.min(.38,Math.abs(b.speed)*.023):0}
 }
-// Alpha 0.27: categorized Hebrew map with shared navigation and touch zoom.
+// Alpha 0.28: categorized Hebrew map with shared navigation and touch zoom.
 const mapPanel=document.createElement('div');mapPanel.id='worldMapPanel';mapPanel.dir='rtl';mapPanel.style.display='none';
-mapPanel.innerHTML='<div class="wmHeader"><div><b>מפת העולם</b><small>ניווט ובחירת יעד</small></div><button id="mapClose">סגירה ✕</button></div><div class="wmLayout"><section class="wmMap"><div class="wmCanvasWrap"><canvas id="fullMap" width="480" height="480" aria-label="מפת העיר"></canvas><div class="wmTools"><button id="wmZoomIn" aria-label="הגדלה">＋</button><button id="wmZoomOut" aria-label="הקטנה">−</button><button id="wmLocate" aria-label="חזרה למיקום שלי">◎</button><button id="wmReset" aria-label="תצוגת כל העיר">▣</button></div><span id="wmZoomLabel">100%</span></div><div class="wmLegend">● המיקום שלי &nbsp; <span style="color:#ffc76b">● היעד שלי</span> &nbsp; <span style="color:#7ae5ae">◆ נכס בבעלותי</span></div><div id="mapNavStatus" aria-live="polite"></div><div class="wmActions"><button id="clearNav">ביטול יעד</button><button id="freeNav">משימה חופשית</button></div><small class="wmTip">לחיצה לבחירת יעד · גרירה להזזת המפה · צביטה להגדלה</small><details id="cityAuditPanel" style="margin-top:12px;padding:10px;border:1px solid #385267;border-radius:8px;font-size:12px;line-height:1.7"><summary>בדיקת תשתיות העיר</summary><div id="cityAuditText"></div></details></section><section class="wmBrowse"><input id="wmSearch" type="search" placeholder="חיפוש יעד בעברית…" aria-label="חיפוש יעד" autocomplete="off"><div id="wmCategories"></div><h3 id="wmTitle"></h3><div id="mapDestinations"></div></section></div>';
-const wmStyle=document.createElement('style');wmStyle.textContent='#worldMapPanel{position:fixed;inset:0;background:#0a1726fa;z-index:21;padding:12px max(12px,env(safe-area-inset-right));overflow:auto;overscroll-behavior:contain;touch-action:pan-y;text-align:right;color:#eef6fb}#worldMapPanel *{box-sizing:border-box}#worldMapPanel button{font-family:inherit;width:auto;height:auto;min-height:38px;padding:8px 12px;border-radius:9px;touch-action:manipulation;line-height:1.3}#worldMapPanel .wmHeader{max-width:1100px;margin:0 auto 12px;display:flex;align-items:center;justify-content:space-between}#worldMapPanel .wmHeader b{font-size:21px;display:block}#worldMapPanel small{display:block;color:#a9c1d1;font-size:12px}#worldMapPanel .wmLayout{max-width:1100px;margin:auto;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:16px;align-items:start}#worldMapPanel .wmMap,#worldMapPanel .wmBrowse{min-width:0;padding:12px;border:1px solid #385267;border-radius:13px;background:#102334}#worldMapPanel .wmCanvasWrap{position:relative;max-width:480px;margin:auto}#fullMap{display:block;width:100%;height:auto;aspect-ratio:1;touch-action:none;border:1px solid #718d9b;border-radius:10px;background:#294941;cursor:grab}#worldMapPanel .wmTools{position:absolute;left:8px;top:8px;display:grid;gap:5px}#worldMapPanel .wmTools button{width:42px;height:42px;font-size:21px;padding:0;background:#142b3eef;box-shadow:0 2px 6px #0005}#wmZoomLabel{position:absolute;left:8px;bottom:8px;background:#142b3ee8;padding:5px 8px;border-radius:6px;font-size:12px;pointer-events:none}#worldMapPanel .wmLegend{font-size:11px;text-align:center;margin:9px 0;color:#eaf4ff}#mapNavStatus{padding:10px;background:#1c3948;border-radius:8px;margin:8px 0;font-size:14px;line-height:1.45}#worldMapPanel .wmActions{display:flex;gap:8px;flex-wrap:wrap}#worldMapPanel .wmActions button{flex:1}#worldMapPanel .wmTip{text-align:center;margin-top:9px}#wmSearch{display:block;direction:rtl;user-select:text;touch-action:manipulation;width:100%;height:44px;background:#091725;border:1px solid #49677d;border-radius:9px;color:white;font:16px Arial;padding:8px 12px;outline:none}#wmSearch:focus{border-color:#78d6e2}#wmCategories{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:10px 0}#wmCategories button{font-size:11px;min-height:56px;padding:5px 2px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:3px;background:#1a3448}#wmCategories button span{font-size:18px}#wmCategories button[aria-pressed=true]{background:#226e7a;border-color:#79e1de}#wmTitle{font-size:16px;margin:12px 0 8px}#mapDestinations{display:grid;gap:6px;max-height:42vh;overflow:auto;touch-action:pan-y;overscroll-behavior:contain}#mapDestinations button{display:flex;align-items:center;text-align:right;gap:8px;width:100%;background:#193248;min-height:46px}#mapDestinations button[aria-current=true]{background:#235c62;border-color:#76ddcb}#mapDestinations .wmPlaceName{flex:1;font-size:13px}#mapDestinations .wmDistance{font-size:11px;color:#bed0df;white-space:nowrap}#mapDestinations .wmOwned{color:#7ae5ae;font-size:11px}#mapDestinations .wmEmpty{font-size:13px;color:#a9c1d1;padding:12px} @media(max-width:700px) and (orientation:portrait){#worldMapPanel .wmLayout{grid-template-columns:1fr;gap:10px}#worldMapPanel .wmCanvasWrap{max-width:min(100%,38vh)}#mapDestinations{max-height:none}#worldMapPanel .wmMap,#worldMapPanel .wmBrowse{padding:9px}}@media(max-height:550px) and (orientation:landscape){#worldMapPanel .wmCanvasWrap{max-width:65vh}#mapDestinations{max-height:35vh}#worldMapPanel .wmHeader{margin-bottom:5px}#worldMapPanel .wmHeader b{font-size:17px}#worldMapPanel .wmMap,#worldMapPanel .wmBrowse{padding:8px}}';document.head.append(wmStyle);document.body.append(mapPanel);{const a=cityInfrastructure.report;$('cityAuditText').textContent='חיבורי כביש: '+a.connections+' · רחבות סיבוב: '+a.turnarounds+' · מדרכות חדשות: '+a.sidewalkMeters+' מ׳ · שבילי גישה: '+a.accessPaths+' · גינות: '+a.landscapedLots+' · קצוות לבדיקה: '+a.unresolvedDeadEnds+' · חפיפות מבנה/כביש לבדיקה: '+a.buildingRoadOverlaps+' · פערי מדרכה שנדגמו: '+a.sampledSidewalkGaps+' · כניסות לבדיקה: '+a.unresolvedEntrances;}
+mapPanel.innerHTML='<div class="wmHeader"><div><b>מפת העולם</b><small>ניווט ובחירת יעד</small></div><button id="mapClose">סגירה ✕</button></div><div class="wmLayout"><section class="wmMap"><div class="wmCanvasWrap"><canvas id="fullMap" width="480" height="480" aria-label="מפת העיר"></canvas><div class="wmTools"><button id="wmZoomIn" aria-label="הגדלה">＋</button><button id="wmZoomOut" aria-label="הקטנה">−</button><button id="wmLocate" aria-label="חזרה למיקום שלי">◎</button><button id="wmReset" aria-label="תצוגת כל העיר">▣</button></div><span id="wmZoomLabel">100%</span></div><div class="wmLegend">● המיקום שלי &nbsp; <span style="color:#ffc76b">● היעד שלי</span> &nbsp; <span style="color:#7ae5ae">◆ נכס בבעלותי</span></div><div id="mapNavStatus" aria-live="polite"></div><div class="wmActions"><button id="clearNav">ביטול יעד</button><button id="freeNav">משימה חופשית</button></div><small class="wmTip">לחיצה לבחירת יעד · גרירה להזזת המפה · צביטה להגדלה</small><details id="cityAuditPanel" style="margin-top:12px;padding:10px;border:1px solid #385267;border-radius:8px;font-size:12px;line-height:1.7"><summary>בדיקת תשתיות העיר</summary><div id="cityAuditText"></div><button id="wmAuditOpen" style="width:100%;margin-top:7px">הצגת הליקויים במפה</button></details></section><section class="wmBrowse"><input id="wmSearch" type="search" placeholder="חיפוש יעד בעברית…" aria-label="חיפוש יעד" autocomplete="off"><div id="wmCategories"></div><h3 id="wmTitle"></h3><div id="mapDestinations"></div></section></div>';
+const wmStyle=document.createElement('style');wmStyle.textContent='#worldMapPanel{position:fixed;inset:0;background:#0a1726fa;z-index:21;padding:12px max(12px,env(safe-area-inset-right));overflow:auto;overscroll-behavior:contain;touch-action:pan-y;text-align:right;color:#eef6fb}#worldMapPanel *{box-sizing:border-box}#worldMapPanel button{font-family:inherit;width:auto;height:auto;min-height:38px;padding:8px 12px;border-radius:9px;touch-action:manipulation;line-height:1.3}#worldMapPanel .wmHeader{max-width:1100px;margin:0 auto 12px;display:flex;align-items:center;justify-content:space-between}#worldMapPanel .wmHeader b{font-size:21px;display:block}#worldMapPanel small{display:block;color:#a9c1d1;font-size:12px}#worldMapPanel .wmLayout{max-width:1100px;margin:auto;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:16px;align-items:start}#worldMapPanel .wmMap,#worldMapPanel .wmBrowse{min-width:0;padding:12px;border:1px solid #385267;border-radius:13px;background:#102334}#worldMapPanel .wmCanvasWrap{position:relative;max-width:480px;margin:auto}#fullMap{display:block;width:100%;height:auto;aspect-ratio:1;touch-action:none;border:1px solid #718d9b;border-radius:10px;background:#294941;cursor:grab}#worldMapPanel .wmTools{position:absolute;left:8px;top:8px;display:grid;gap:5px}#worldMapPanel .wmTools button{width:42px;height:42px;font-size:21px;padding:0;background:#142b3eef;box-shadow:0 2px 6px #0005}#wmZoomLabel{position:absolute;left:8px;bottom:8px;background:#142b3ee8;padding:5px 8px;border-radius:6px;font-size:12px;pointer-events:none}#worldMapPanel .wmLegend{font-size:11px;text-align:center;margin:9px 0;color:#eaf4ff}#mapNavStatus{padding:10px;background:#1c3948;border-radius:8px;margin:8px 0;font-size:14px;line-height:1.45}#worldMapPanel .wmActions{display:flex;gap:8px;flex-wrap:wrap}#worldMapPanel .wmActions button{flex:1}#worldMapPanel .wmTip{text-align:center;margin-top:9px}#wmSearch{display:block;direction:rtl;user-select:text;touch-action:manipulation;width:100%;height:44px;background:#091725;border:1px solid #49677d;border-radius:9px;color:white;font:16px Arial;padding:8px 12px;outline:none}#wmSearch:focus{border-color:#78d6e2}#wmCategories{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:10px 0}#wmCategories button{font-size:11px;min-height:56px;padding:5px 2px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:3px;background:#1a3448}#wmCategories button span{font-size:18px}#wmCategories button[aria-pressed=true]{background:#226e7a;border-color:#79e1de}#wmTitle{font-size:16px;margin:12px 0 8px}#mapDestinations{display:grid;gap:6px;max-height:42vh;overflow:auto;touch-action:pan-y;overscroll-behavior:contain}#mapDestinations button{display:flex;align-items:center;text-align:right;gap:8px;width:100%;background:#193248;min-height:46px}#mapDestinations button[aria-current=true]{background:#235c62;border-color:#76ddcb}#mapDestinations .wmPlaceName{flex:1;font-size:13px}#mapDestinations .wmDistance{font-size:11px;color:#bed0df;white-space:nowrap}#mapDestinations .wmOwned{color:#7ae5ae;font-size:11px}#mapDestinations .wmEmpty{font-size:13px;color:#a9c1d1;padding:12px} @media(max-width:700px) and (orientation:portrait){#worldMapPanel .wmLayout{grid-template-columns:1fr;gap:10px}#worldMapPanel .wmCanvasWrap{max-width:min(100%,38vh)}#mapDestinations{max-height:none}#worldMapPanel .wmMap,#worldMapPanel .wmBrowse{padding:9px}}@media(max-height:550px) and (orientation:landscape){#worldMapPanel .wmCanvasWrap{max-width:65vh}#mapDestinations{max-height:35vh}#worldMapPanel .wmHeader{margin-bottom:5px}#worldMapPanel .wmHeader b{font-size:17px}#worldMapPanel .wmMap,#worldMapPanel .wmBrowse{padding:8px}}';document.head.append(wmStyle);document.body.append(mapPanel);{const a=cityInfrastructure.report;$('cityAuditText').textContent='חיבורי כביש: '+a.connections+' · רחבות סיבוב: '+a.turnarounds+' · מדרכות חדשות: '+a.sidewalkMeters+' מ׳ · שבילי גישה: '+a.accessPaths+' · גינות: '+a.landscapedLots+' · קצוות לבדיקה: '+a.unresolvedDeadEnds+' · חפיפות מבנה/כביש לבדיקה: '+a.buildingRoadOverlaps+' · פערי מדרכה שנדגמו: '+a.sampledSidewalkGaps+' · כניסות לבדיקה: '+a.unresolvedEntrances+' · מפרצי חניה: '+a.parkingBays+' · מקומות חניה: '+a.parkingSpaces+' · רכבים חונים חדשים: '+a.parkedCars+' · הנמכות מדרכה: '+a.curbRamps+' · חזיתות: '+a.facades+' · חנויות: '+a.shopFronts;}
 let waypoint=null,mapPaused=false,freeNavigation=false;
 const full=$('fullMap'),fc=full.getContext('2d'),worldScale=480/1740;
 const wmTranslations={'Neon District':'מרכז העיר ניאון','Sunset City':'עיר השקיעה','Palm City':'עיר הדקלים','International Airport':'שדה התעופה הבינלאומי','Cafe & Market':'בית קפה ושוק','Hills Scenic Road':'כביש נוף הגבעות','Ocean Beach':'חוף האוקיינוס','Cargo District':'אזור המטענים','Northside':'צפון העיר','Beach Hotels':'רובע מלונות החוף','Industrial Quarter':'רובע התעשייה','Garden District':'רובע הגנים','Midtown':'מרכז העיר התיכונה','West Hills Town':'עיר הגבעות המערבית','West Hills':'גבעות המערב','Eastside':'מזרח העיר','North Logistics':'מרכז לוגיסטי צפוני','South Boulevard':'השדרה הדרומית','South Gardens':'גני הדרום','East Cargo':'אזור המטענים המזרחי','Neon Residence':'בית ניאון','Sunset Apartment':'דירת השקיעה','Palm Villa':'וילת הדקלים','Ocean House':'בית מול הים','Garden Residence':'בית ברובע הגנים','Midtown Apartment':'דירת מרכז העיר','Neon Hotel':'מלון ניאון','Sunset Offices':'משרדי השקיעה','Palm Gallery':'גלריית הדקלים','Ocean Lounge':'טרקלין החוף','Midtown Library':'הספרייה העירונית','Garden Community':'המרכז הקהילתי','Neon Hospital':'בית החולים ניאון','Neon Heliport':'מנחת מרכז העיר','Airport Heliport':'מנחת שדה התעופה','Ocean Heliport':'מנחת החוף','Ocean Marina':'מרינת החוף','South Beach':'החוף הדרומי','NEON FUEL':'תחנת דלק ניאון','NEON FASHION':'חנות בגדים ניאון','BEACH CAFE':'בית קפה בחוף'};
 function mapHebrew(name){const raw=String(name||'').replace(/^[🚌🚁]\s*/u,'').replace(/\s*👕$/u,'').trim();if(wmTranslations[raw])return wmTranslations[raw];if(/^Neon Auto \d+$/.test(raw))return 'מוסך ניאון '+raw.split(' ').pop();if(raw.includes(' • ')){const parts=raw.split(' • ').map(mapHebrew);return parts[1]==='גג'?'גג '+parts[0]:parts.reverse().join(' · ')}return raw}
-const wmCategories=[['districts','שכונות','🏙'],['homes','בתים','⌂'],['shops','חנויות ועסקים','🛍'],['transport','תחבורה','🚗'],['heli','מסוקים','🚁'],['marine','ים וחופים','⚓'],['public','מבני ציבור','🏛'],['bus','תחנות אוטובוס','🚌']];
-const wmColors={districts:'#b7c5d0',homes:'#84bdfa',shops:'#e8a9f4',transport:'#ffc76b',heli:'#70d8e9',marine:'#70d8e9',public:'#e5c78b',bus:'#c6b2ed'};
-let wmCategory='districts',wmZoom=1,wmX=240,wmZ=240,wmEntries=[];
+const wmCategories=[['districts','שכונות','🏙'],['homes','בתים','⌂'],['shops','חנויות ועסקים','🛍'],['transport','תחבורה','🚗'],['heli','מסוקים','🚁'],['marine','ים וחופים','⚓'],['public','מבני ציבור','🏛'],['bus','תחנות אוטובוס','🚌'],['audit','ליקויי תשתית','⚠']];
+const wmColors={districts:'#b7c5d0',homes:'#84bdfa',shops:'#e8a9f4',transport:'#ffc76b',heli:'#70d8e9',marine:'#70d8e9',public:'#e5c78b',bus:'#c6b2ed',audit:'#ff846d'};
+let wmCategory='districts',wmZoom=1,wmX=240,wmZ=240,wmEntries=[];const cityIssueNames={'dead-end':'קצה כביש לבדיקה','entrance':'גישה למבנה לבדיקה','building-road-overlap':'חפיפת מבנה וכביש','sidewalk-gap':'פער במדרכה'};
 const wmPosition=()=>activeBoat?activeBoat.g.position:flying?flightGroup().position:driving?driving.g.position:hero.g.position;
 function navigationTarget(){
  if(waypoint)return {point:waypoint,color:'#ffc76b',name:trackedBike?'אופנוע':trackedBoat?mapHebrew(trackedBoat.name):trackedHeli?'מסוק':trackedAsset?mapHebrew(trackedAsset.name):heliTarget&&Math.hypot(waypoint.x-heliTarget.x,waypoint.z-heliTarget.z)<.1?mapHebrew(heliTarget.name):waypoint.name||'יעד נבחר'};
@@ -1654,6 +1734,7 @@ function makeMapEntries(){
   const cat=bus?'bus':h?'homes':pub?'public':shop?'shops':raw==='International Airport'?'transport':/Ocean Beach|Beach Hotels/.test(raw)?'marine':'districts';
   staticAdd(cat,raw,a.x,a.z===340?270:a.z,!!h&&estate.homes.includes(h.id))
  }
+ for(const [i,q] of cityInfrastructure.report.issues.entries()){const label=(cityIssueNames[q.kind]||'ליקוי תשתית')+' '+(i+1)+(q.length?' · כ-'+q.length+' מ׳':'');add('audit',label,()=>q,()=>{wmZoom=Math.max(wmZoom,3);wmX=240+q.x*worldScale;wmZ=240+q.z*worldScale;selectWaypoint(q.x,q.z,label)});out[out.length-1].issueKind=q.kind}
  return out
 }
 function mapVisibleEntries(){const query=$('wmSearch').value.trim().toLowerCase();return wmEntries.filter(e=>query?(e.label.toLowerCase().includes(query)||e.raw.toLowerCase().includes(query)):e.cat===wmCategory)}
@@ -1670,7 +1751,7 @@ function renderMapList(){
  b.onclick=()=>e.action();list.append(b)}
 }
 for(const [key,label,icon] of wmCategories){const b=document.createElement('button');b.dataset.category=key;const i=document.createElement('span');i.textContent=icon;b.append(i,document.createTextNode(label));b.onclick=()=>{wmCategory=key;$('wmSearch').value='';renderMapList();drawFull()};$('wmCategories').append(b)}
-$('wmSearch').addEventListener('input',()=>{renderMapList();drawFull()});
+$('wmSearch').addEventListener('input',()=>{renderMapList();drawFull()});$('wmAuditOpen').onclick=()=>{wmCategory='audit';$('wmSearch').value='';renderMapList();drawFull();$('wmTitle').scrollIntoView({block:'nearest'})};
 const wmBase=document.createElement('canvas');wmBase.width=wmBase.height=480;let wmBaseReady=false;
 function drawMapBase(){const ctx=wmBase.getContext('2d'),X=x=>240+x*worldScale,Z=z=>240+z*worldScale;ctx.fillStyle='#294941';ctx.fillRect(0,0,480,480);ctx.fillStyle='#32758a';ctx.fillRect(0,0,X(coastX),480);ctx.fillStyle='#cdbd96';ctx.fillRect(X(coastX),0,60*worldScale,480);ctx.strokeStyle='#7a8692';ctx.lineWidth=3;ctx.beginPath();hillRoads.forEach((a,i)=>i?ctx.lineTo(X(a.x),Z(a.z)):ctx.moveTo(X(a.x),Z(a.z)));ctx.stroke();ctx.fillStyle='#7a8692';for(const a of mapRoads)ctx.fillRect(X(a.x-a.w/2),Z(a.z-a.d/2),a.w*worldScale,a.d*worldScale);ctx.fillStyle='#68935d';for(const b of infillParks)ctx.fillRect(X(b.x-b.w/2),Z(b.z-b.d/2),b.w*worldScale,b.d*worldScale);ctx.fillStyle='#c2c3b6';for(const b of buildings)ctx.fillRect(X(b.x-b.w/2),Z(b.z-b.d/2),b.w*worldScale,b.d*worldScale);wmBaseReady=true}
 function mapScreen(p){return {x:240+(240+p.x*worldScale-wmX)*wmZoom,y:240+(240+p.z*worldScale-wmZ)*wmZoom}}
@@ -1679,7 +1760,7 @@ function clampMapView(){const half=240/wmZoom;wmX=clamp(wmX,half,480-half);wmZ=c
 function drawFull(){
  if(!wmBaseReady)drawMapBase();clampMapView();fc.setTransform(1,0,0,1,0,0);fc.fillStyle='#294941';fc.fillRect(0,0,480,480);fc.drawImage(wmBase,240-wmX*wmZoom,240-wmZ*wmZoom,480*wmZoom,480*wmZoom);
  const p=wmPosition(),nav=navigationTarget();
- for(const e of mapVisibleEntries()){const q=e.point();if(!q)continue;const a=mapScreen(q);if(a.x<0||a.y<0||a.x>480||a.y>480)continue;fc.fillStyle=e.owned?'#7ae5ae':wmColors[e.cat];fc.strokeStyle='#132737';fc.lineWidth=1.5;fc.beginPath();if(e.owned){fc.moveTo(a.x,a.y-6);fc.lineTo(a.x+6,a.y);fc.lineTo(a.x,a.y+6);fc.lineTo(a.x-6,a.y);fc.closePath()}else fc.arc(a.x,a.y,4,0,Math.PI*2);fc.fill();fc.stroke()}
+ for(const e of mapVisibleEntries()){const q=e.point();if(!q)continue;const a=mapScreen(q);if(a.x<0||a.y<0||a.x>480||a.y>480)continue;fc.fillStyle=e.owned?'#7ae5ae':wmColors[e.cat];fc.strokeStyle='#132737';fc.lineWidth=1.5;fc.beginPath();if(e.owned){fc.moveTo(a.x,a.y-6);fc.lineTo(a.x+6,a.y);fc.lineTo(a.x,a.y+6);fc.lineTo(a.x-6,a.y);fc.closePath()}else if(e.cat==='audit'){fc.moveTo(a.x,a.y-6);fc.lineTo(a.x+6,a.y+5);fc.lineTo(a.x-6,a.y+5);fc.closePath()}else fc.arc(a.x,a.y,4,0,Math.PI*2);fc.fill();fc.stroke()}
  if(nav){const q=mapScreen(nav.point);fc.fillStyle=nav.color;fc.beginPath();fc.arc(q.x,q.y,7,0,Math.PI*2);fc.fill();fc.strokeStyle='#243741';fc.lineWidth=2;fc.stroke()}
  const a=mapScreen(p);fc.fillStyle='#fff';fc.strokeStyle='#1d9cc8';fc.lineWidth=2;fc.beginPath();fc.arc(a.x,a.y,5,0,Math.PI*2);fc.fill();fc.stroke();
  $('mapNavStatus').textContent=nav?'יעד נוכחי: '+nav.name+' · '+Math.round(Math.hypot(nav.point.x-p.x,nav.point.z-p.z))+' מטר':'לא נבחר יעד';$('wmZoomLabel').textContent=Math.round(wmZoom*100)+'%';$('wmZoomIn').disabled=wmZoom>=5;$('wmZoomOut').disabled=wmZoom<=1
@@ -1708,7 +1789,7 @@ if(c.fuel<=0)c.speed*=Math.max(0,1-dt*5);if(input.hand){c.brakeUntil=time+.15;c.
 populateTraffic(p,!trafficNodes);for(const c of traffic){if(c.ai.localDormant||c.ai.finished)continue;const close=Math.hypot(c.g.position.x-p.x,c.g.position.z-p.z)<190;c.simTime=(c.simTime||0)+dt;if(close||c.simTime>=.12){updateTraffic(c,Math.min(.15,c.simTime),time);c.simTime=0}}
 updateSignals(time);populateCity(p);updateCrowd(p);for(const n of npcs)updatePedestrian(n,p,dt);if(passenger.g.visible)animateCharacter(passenger,0,time,dt);
 updateJob(p,dt);marker.visible=freeNavigation&&!activeJob&&!waypoint;jobMarker.visible=!!activeJob&&!waypoint;marker.position.set(goal.x,terrainAt(goal.x,goal.z)+.15,goal.z);diamond.position.y=2.2+Math.sin(time*3)*.35;diamond.rotation.y=time;
-const dist=Math.hypot(p.x-goal.x,p.z-goal.z);if(freeNavigation&&!activeJob&&!waypoint&&dist<3&&p.y-terrainAt(p.x,p.z)<3){money+=150;const destinations=[[48,30],[-620,100],[620,150],[0,-280],[0,340],[300,0],[-300,0],[180,15],[-500,300],[440,300],[-260,360],[260,360],[-500,-360],[500,-360],[690,-360],[-300,730],[320,730],[690,570]];const next=destinations[Math.floor(rnd()*destinations.length)];goal.set(next[0],terrainAt(next[0],next[1]),next[1]);$('status').textContent='משימה הושלמה! +$150';setTimeout(()=>$('status').textContent='ALPHA 0.27',2500)}
+const dist=Math.hypot(p.x-goal.x,p.z-goal.z);if(freeNavigation&&!activeJob&&!waypoint&&dist<3&&p.y-terrainAt(p.x,p.z)<3){money+=150;const destinations=[[48,30],[-620,100],[620,150],[0,-280],[0,340],[300,0],[-300,0],[180,15],[-500,300],[440,300],[-260,360],[260,360],[-500,-360],[500,-360],[690,-360],[-300,730],[320,730],[690,570]];const next=destinations[Math.floor(rnd()*destinations.length)];goal.set(next[0],terrainAt(next[0],next[1]),next[1]);$('status').textContent='משימה הושלמה! +$150';setTimeout(()=>$('status').textContent='ALPHA 0.28',2500)}
 $('money').textContent='$'+money;const nav=navigationTarget();$('distance').textContent=nav?Math.round(Math.hypot(p.x-nav.point.x,p.z-nav.point.z))+' מ׳':'—';if(waypoint||!activeJob&&time>=jobNoticeUntil)$('missionText').textContent=nav?nav.name:'לא נבחר יעד';updateShop(p);updateFuelHud();updateVehicleDetail(p);updateVehicleLights(dt);updateSpecialVisuals(dt);updateBikeRider();updateDrivers(p);updateControlVisuals();updateBikeNavigation(p);updateFlightHud();updateHelis(dt,p);updateMarine(dt,p);updateEstate(p,dt);updatePublic(p);updateSitHud();const cd=vehicleTransition?5.2:seatState?4.6:activeBoat?10:swimming?4.5:flying?(activeHeli?15:16):driving?10:currentShop||insideHome(p)||publicInside?3.2:climbState?5:6.5,focus=new T.Vector3(p.x,p.y+(activeBoat?1.2:swimming?1.05:flying?1.8:driving?1.1:1.25),p.z),horizontal=cd*Math.cos(pitch),idealY=focus.y+Math.sin(pitch)*cd;const target=new T.Vector3(p.x-Math.sin(yaw)*horizontal,Math.max(terrainAt(p.x-Math.sin(yaw)*horizontal,p.z-Math.cos(yaw)*horizontal)+.6,idealY),p.z-Math.cos(yaw)*horizontal);for(let t=.12;t<=1;t+=.08){const test=focus.clone().lerp(target,t);if([...nearbyObstacles(test.x,test.z,.4)].some(b=>b.w!==undefined&&b.w>4&&verticalOverlap({y:test.y,height:.15},b)&&overlaps({x:test.x,z:test.z,r:.28},b))){target.lerpVectors(focus,target.clone(),Math.max(.09,t-.12));break}}cam.position.lerp(target,1-Math.exp(-dt*12));const aim=focus.clone();aim.y+=Math.max(0,.6-idealY);cam.lookAt(aim);sky.position.copy(cam.position);if(quality===2){sun.position.copy(p).addScaledVector(solarDirection,65);sun.target.position.copy(p)}else{sun.position.copy(solarDirection).multiplyScalar(65);sun.target.position.set(0,0,0)}heroShadow.g=hero.g;for(const a of [...carShadows,...npcShadows,heroShadow]){a.m.visible=a.g.visible&&!(a.g===hero.g&&swimming);const px=a.g.position.x,pz=a.g.position.z;if(!a.m.visible)continue;const baseY=supportAt(px,pz,a.g.position.y+.03,a.g);a.m.position.set(px,baseY+.022,pz);a.m.rotation.z=a.g.rotation.y;}planeShadow.m.position.set(aircraft.position.x,terrainAt(aircraft.position.x,aircraft.position.z)+.02,aircraft.position.z);planeShadow.m.rotation.z=aircraft.rotation.y;updateNightLights(p);updateAudio();renderer.render(scene,cam);drawRain(dt);map(p);
 if(time-saveTime>4){saveTime=time;saveGame()}
 }
