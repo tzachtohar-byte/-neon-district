@@ -62,3 +62,7 @@ Additional CC0 assets from tevy: supercar (v2), SUV, muscle car, aircraft fuel t
 ## Alpha 0.24 Avatar Studio models
 
 Additional rigged Microsoft Rocketbox avatars and fitted garments are supplied by Rohit Biradar's MIT-licensed Avatar Studio: https://github.com/memoriesrohit/avatar-studio . Source characters and motion capture: Microsoft Rocketbox (MIT), copyright Microsoft Corporation; see the MIT notice above. Avatar Studio conversion code and garment fitting: Rohit Biradar (MIT). Models and thumbnails are loaded from https://memoriesrohit.github.io/avatar-studio/ . Source notices: https://github.com/memoriesrohit/avatar-studio/blob/main/THIRD_PARTY_NOTICES.md .
+
+## Dealership previews
+
+The bundled WebP thumbnails are resized renders of the same tevy CC0 models used by the game. Each comes from the model's versioned `preview.webp` alongside its LOD1 file: family-sedan, suv, pickup-truck, muscle-car and sport-motorcycle v1, and supercar v2. Previews show the stock finish.
