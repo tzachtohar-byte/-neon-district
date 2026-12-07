@@ -58,3 +58,7 @@ The six optional automatically loaded vehicle GLBs (city bus, delivery van, fami
 ## Alpha 0.21 expanded automatic fleet
 
 Additional CC0 assets from tevy: supercar (v2), SUV, muscle car, aircraft fuel truck, light helicopter, light aircraft, speedboat, personal watercraft and narrowbody airliner (v1). All use the pinned LOD1 GLB URLs. Local ZIP imports were retired. See https://tevy.dev/models and https://tevy.dev/docs .
+
+## Alpha 0.24 Avatar Studio models
+
+Additional rigged Microsoft Rocketbox avatars and fitted garments are supplied by Rohit Biradar's MIT-licensed Avatar Studio: https://github.com/memoriesrohit/avatar-studio . Source characters and motion capture: Microsoft Rocketbox (MIT), copyright Microsoft Corporation; see the MIT notice above. Avatar Studio conversion code and garment fitting: Rohit Biradar (MIT). Models and thumbnails are loaded from https://memoriesrohit.github.io/avatar-studio/ . Source notices: https://github.com/memoriesrohit/avatar-studio/blob/main/THIRD_PARTY_NOTICES.md .
