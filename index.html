@@ -494,6 +494,7 @@ for(const [i,t] of [{x:0,z:25,k:'house'},{x:300,z:0,k:'apartment'},{x:-300,z:30,
 }
 // Validated public transit. A stop is a single shared record for bay, shelter and mission.
 const busStops=[],busStopPairs=new Map(),transitLines=[],transitBuses=[],busViews=[],crossings=[],publicBuildings=[],ladders=[];
+const transitCollisionGrid=new Map();
 const streetRoads=mapRoads.filter(r=>Math.max(r.w,r.d)>=25&&Math.max(r.w,r.d)>=Math.min(r.w,r.d)*2.5&&Math.min(r.w,r.d)>=8&&Math.min(r.w,r.d)<=24);
 function transitSite(r,along,side,compact=false){
  const horizontal=r.w>r.d,wide=horizontal?r.d:r.w,length=horizontal?r.w:r.d,mid=horizontal?r.x:r.z;
@@ -1791,18 +1792,14 @@ const surfaceCells=new Map();let surfaceCount=-1;function nearbySurfaces(x,z){if
 let rampCells46=null,rampCount46=-1;function nearbyRamps46(x,z){const ramps=cityInfrastructure.curbRamps;if(rampCount46!==ramps.length){rampCells46=rectIndex46(ramps,48,r=>r.w/2,r=>r.d/2);rampCount46=ramps.length}return rampCells46.get(Math.floor(x/48)+','+Math.floor(z/48))||[]}
 function terrainAt(x,z){let y=baseHeight(x,z);if(z<-430&&Math.abs(x-hillCenter(z))<7.1)y+=.065;for(const b of nearbySurfaces(x,z)){if(Math.abs(x-b.x)<=b.w&&Math.abs(z-b.z)<=b.d)y=Math.max(y,b.y)}for(const q of nearbyRamps46(x,z)){if(Math.abs(x-q.x)<=q.w/2&&Math.abs(z-q.z)<=q.d/2){const u=clamp(.5+q.side*(x-q.x)/q.w,0,1);y=Math.max(y,q.low+(q.high-q.low)*u)}}return y}
 function verticalOverlap(a,b){const low=a.y??0,high=low+(a.height??Infinity),bottom=b.bottom??b.y??0,top=b.top??(b.height===undefined?Infinity:bottom+b.height);return low<top-.015&&high>bottom+.015}
-function supportAt(x,z,maxY,ignore){let y=terrainAt(x,z);const foot={x,z,r:.15};for(const b of nearbyObstacles(x,z,.5)){if(b.stand&&b.top<=maxY+.015&&overlaps(b.bench&&ignore===hero.g?{x,z,r:.32}:foot,b))y=Math.max(y,b.top)}for(const c of cars){if(c.g===ignore||c===driving||c.ai?.localDormant)continue;const b=collider(c.g),top=b.y+b.height;if(top<=maxY+.015&&overlaps(foot,b))y=Math.max(y,top)}return y}
+function supportAt(x,z,maxY,ignore){let y=terrainAt(x,z);const foot={x,z,r:.15};for(const b of nearbyObstacles(x,z,.5)){if(b.stand&&b.top<=maxY+.015&&overlaps(b.bench&&ignore===hero.g?{x,z,r:.32}:foot,b))y=Math.max(y,b.top)}for(const c of cars){if(c.g===ignore||c===driving||c.ai?.localDormant)continue;const b=collider(c.g),top=b.y+b.height;if(top<=maxY+.015&&overlaps(foot,b))y=Math.max(y,top)}for(const b of transitNearby(transitCollisionGrid,foot)){if(b.bus.g&&b.bus.g===ignore)continue;const top=b.y+b.height;if(top<=maxY+.015&&overlaps(foot,b))y=Math.max(y,top)}return y}
 function blockedShape(a,ignore=null,ignore2=null){
  const ex=a.r??(Math.abs(Math.cos(a.a||0))*a.w+Math.abs(Math.sin(a.a||0))*a.d),ez=a.r??(Math.abs(Math.sin(a.a||0))*a.w+Math.abs(Math.cos(a.a||0))*a.d);
  if(Math.abs(a.x)+ex>bound||Math.abs(a.z)+ez>bound)return true;if(a.x-ex<coastX&&(a.y??0)<3&&ignore!==hero.g)return true;
  for(const b of nearbyObstacles(a.x,a.z,Math.max(ex,ez)+1))if(verticalOverlap(a,b)&&overlaps(a,b))return true;
  for(const c of cars)if(!c.ai?.localDormant&&c.g!==ignore&&c.g!==ignore2){const p=c.g.position,r=Math.hypot(c.halfW||1.14,c.halfD||2.23);if(Math.abs(p.x-a.x)>ex+r||Math.abs(p.z-a.z)>ez+r)continue;const b=collider(c.g);if(verticalOverlap(a,b)&&overlaps(a,b))return true}
  for(const n of npcs)if((!n.dynamic||n.spawned)&&n.g!==ignore&&n.g!==ignore2&&Math.abs(n.g.position.x-a.x)<ex+1&&Math.abs(n.g.position.z-a.z)<ez+1){const b=collider(n.g);if(verticalOverlap(a,b)&&overlaps(a,b))return true}
- for(const view of busViews){
-  const bus=view.owner;if(!bus?.g?.visible)continue;const p=bus.g.position;if(bus.g===ignore||bus.g===ignore2||Math.abs(p.x-a.x)>ex+4.5||Math.abs(p.z-a.z)>ez+4.5)continue;
-  const b={x:p.x,z:p.z,y:p.y,w:1.25,d:4.14,a:bus.g.rotation.y,height:2.98};
-  if(verticalOverlap(a,b)&&overlaps(a,b))return true;
- }
+ if(transitGridHit(transitCollisionGrid,a,b=>!(b.bus.g&&(b.bus.g===ignore||b.bus.g===ignore2))))return true;
  if(aircraft!==ignore&&aircraft!==ignore2){const b=planeCollider();if(verticalOverlap(a,b)&&overlaps(a,b))return true}for(const h of helicopters)if(h.g!==ignore&&h.g!==ignore2){const b=heliBody(h);if(verticalOverlap(a,b)&&overlaps(a,b))return true}
  if(!hero.g.visible||hero.g===ignore||hero.g===ignore2)return false;const b=collider(hero.g);return verticalOverlap(a,b)&&overlaps(a,b);
 }
@@ -3116,13 +3113,13 @@ addEventListener('blur',padClear37);document.addEventListener('visibilitychange'
 window.neonGamepad=()=>({supported:typeof navigator.getGamepads==='function',connected:pad37.connected,mapping:'standard',index:pad37.index,drive:pad37.drive});
 // Passenger services share the street graph and the environmental clock.
 const transitDefinitions=[
- {line:7,color:0x69d6a8,headway:[115,125],stops:['West Hills','טיילת החוף','Palm City','מרכז העיר','Sunset City','אזור המטענים']},
- {line:12,color:0xe2a65e,headway:[100,110],stops:['Northside','מרכז העיר','Garden District','שדה התעופה','South Boulevard']},
- {line:18,color:0xa396df,headway:[105,115],stops:['Eastside','Sunset City','Midtown','שדה התעופה','South Gardens']},
- {line:24,color:0xe084a2,headway:[85,95],stops:['West Hills','Northside','מרכז העיר']},
- {line:32,color:0xe5c657,headway:[95,100],stops:['South Boulevard','Garden District','Midtown','South Gardens']},
- {line:56,color:0x8abca6,headway:[90,100],stops:['Eastside','Sunset City','אזור המטענים']},
- {line:83,color:0x61b8e9,headway:[95,105],stops:['טיילת החוף','Palm City','Garden District','שדה התעופה']},
+ {line:7,color:0x69d6a8,headway:[145,155],stops:['West Hills','טיילת החוף','Palm City','מרכז העיר','Sunset City','אזור המטענים']},
+ {line:12,color:0xe2a65e,headway:[125,140],stops:['Northside','מרכז העיר','Garden District','שדה התעופה','South Boulevard']},
+ {line:18,color:0xa396df,headway:[130,145],stops:['Eastside','Sunset City','Midtown','שדה התעופה','South Gardens']},
+ {line:24,color:0xe084a2,headway:[110,120],stops:['West Hills','Northside','מרכז העיר']},
+ {line:32,color:0xe5c657,headway:[120,125],stops:['South Boulevard','Garden District','Midtown','South Gardens']},
+ {line:56,color:0x8abca6,headway:[115,130],stops:['Eastside','Sunset City','אזור המטענים']},
+ {line:83,color:0x61b8e9,headway:[120,135],stops:['טיילת החוף','Palm City','Garden District','שדה התעופה']},
 ];
 const transitDwell=9,transitSpeed=10.5;
 let transitBuild=null,transitStarted=false, transitRide=null,transitExitRequested=false,transitHudAt=0,transitHudKey='';
@@ -3428,7 +3425,7 @@ function* buildTransit(){
   for(const service of directions){
    const count=Math.ceil((service.duration+service.lead+service.egress+maxTransitDelay+5)/service.interval);
    service.vehicles=Array.from({length:count},(_,slot)=>({service,slot,line:service.line,color:service.color,
-    visits:service.stops,legs:service.legs,run:null,delay:0,pos:null,view:null,g:null}));
+    visits:service.stops,legs:service.legs,run:null,delay:0,pos:null,view:null,g:null,type:'bus',halfW:1.25,halfD:4.14,bodyHeight:3.12}));
    transitBuses.push(...service.vehicles);
   }
   transitLines.push({...def,directions});
@@ -3466,9 +3463,12 @@ function transitPosition(bus,seconds){
 }
 function serviceArrivals(service,index,seconds,limit=2){
  const results=[],base=service.phase+service.arrivals[index],n=service.vehicles.length;
- const first=Math.floor((seconds-base-transitDwell-maxTransitDelay)/service.interval);
- for(let run=first;run<=first+limit+5;run++){
+ const first=Math.floor((seconds-base-transitDwell)/service.interval);
+ const runs=new Set(service.vehicles.filter(bus=>bus.run!==null&&bus.pos).map(bus=>bus.run));
+ for(let run=first;run<=first+limit+n+3;run++)runs.add(run);
+ for(const run of runs){
   const bus=service.vehicles[((run%n)+n)%n],delay=bus.run===run?bus.delay:0;
+  if(bus.pos&&bus.run!==null&&run>bus.run&&service.phase+run*service.interval-service.lead<service.phase+bus.run*service.interval+bus.delay+service.duration+service.egress)continue;
   const at=base+run*service.interval+delay;
   if(at+transitDwell<=seconds)continue;
   if(at<=seconds&&bus.run===run&&bus.pos?.stop!==service.stops[index])continue;
@@ -3505,44 +3505,82 @@ function attachBusView(bus){
  view.display.key=view.headSign.key='';
  for(const part of view.paintParts)part.material=mat(bus.color);
 }
-function updateTransit(seconds,dt,p){
- const bays=new Map(),renderable=[];
- for(const bus of transitBuses){
-  const run=scheduleRun(bus,seconds);
-  if(run!==bus.run){bus.run=run;bus.delay=0;bus.passengerVisit=undefined}
-  bus.pos=transitPosition(bus,seconds);
-  const stop=bus.pos?.stop;
-  if(!stop)continue;
-  const old=bays.get(stop);
-  if(!old||bus.pos.visitTime<old.pos.visitTime)bays.set(stop,bus);
+// Logical collision bodies are independent of the pooled render meshes.
+const transitCell=16;
+function transitCellKey(x,z){return Math.floor(x/transitCell)+','+Math.floor(z/transitCell)}
+function transitGridAdd(grid,body){
+ const key=transitCellKey(body.x,body.z);let cell=grid.get(key);
+ if(!cell)grid.set(key,cell=new Set());cell.add(body);
+}
+function transitGridRemove(grid,body){
+ if(!body)return;const key=transitCellKey(body.x,body.z),cell=grid.get(key);
+ if(cell){cell.delete(body);if(!cell.size)grid.delete(key)}
+}
+function* transitNearby(grid,a){
+ const r=(a.r??Math.hypot(a.w,a.d))+8;
+ for(let i=Math.floor((a.x-r)/transitCell);i<=Math.floor((a.x+r)/transitCell);i++)
+ for(let j=Math.floor((a.z-r)/transitCell);j<=Math.floor((a.z+r)/transitCell);j++){
+  const cell=grid.get(i+','+j);if(cell)yield* cell;
  }
+}
+function transitGridHit(grid,a,accept=()=>true){
+ for(const b of transitNearby(grid,a)){
+  if(!accept(b)||!verticalOverlap(a,b))continue;
+  const range=(a.r??Math.hypot(a.w,a.d))+(b.r??Math.hypot(b.w,b.d));
+  if(Math.abs(a.x-b.x)>range||Math.abs(a.z-b.z)>range)continue;
+  if(overlaps(a,b))return true;
+ }
+ return false;
+}
+function transitBody(bus,pos){
+ return {bus,x:pos.x,z:pos.z,y:terrainAt(pos.x,pos.z)+.045,a:pos.yaw,w:1.25,d:4.14,height:3.12};
+}
+function updateTransit(seconds,dt,p){
+ const renderable=[],blockers=new Map();
+ // Reserve the last physical positions first so two buses cannot claim the same lane or bay.
+ transitCollisionGrid.clear();
  for(const bus of transitBuses){
-  let pos=bus.pos;
-  if(!pos)continue;
-  const conflict=pos.stop&&bays.get(pos.stop)!==bus;
-  const next=!pos.stop&&bus.visits[pos.i+1];
-  const approaching=next&&pos.arrival-seconds<4&&bays.has(next);
-  if((conflict||approaching)&&bus.delay<maxTransitDelay){
-   const wait=conflict?Math.max(dt,seconds-pos.visitTime+.35):dt;
-   bus.delay=Math.min(maxTransitDelay,bus.delay+wait);pos=bus.pos=transitPosition(bus,seconds);
+  bus.body=bus.pos?transitBody(bus,bus.pos):null;
+  if(bus.body)transitGridAdd(transitCollisionGrid,bus.body);
+ }
+ for(const c of cars)if(!c.ai?.localDormant)transitGridAdd(blockers,collider(c.g));
+ if(hero.g.visible&&!driving&&!flying&&!activeBoat)transitGridAdd(blockers,{...collider(hero.g),hero:true});
+ // Established vehicles have priority over newly spawned vehicles.
+ for(const bus of transitBuses){
+  const old=bus.pos,previousRun=bus.run;
+  const run=scheduleRun(bus,seconds),d=bus.service;
+  const busy=bus.run!==null&&seconds<d.phase+bus.run*d.interval+bus.delay+d.duration+d.egress;
+  if(run!==bus.run&&!busy){bus.run=run;bus.delay=0;bus.passengerVisit=undefined}
+  let pos=transitPosition(bus,seconds);
+  transitGridRemove(transitCollisionGrid,bus.body);
+  if(pos){
+   if(old&&previousRun===bus.run&&!pos.stop){
+    pos.yaw=old.yaw+clamp(angleDelta(pos.yaw,old.yaw),-dt*2.5,dt*2.5);
+   }
+   const clear=body=>!transitGridHit(transitCollisionGrid,body)&&!transitGridHit(blockers,body,b=>!b.hero||transitRide?.bus!==bus);
+   const body=transitBody(bus,pos);
+   // Test the swept midpoint as well as the destination, including turning corners.
+   const mid=old&&previousRun===bus.run?transitBody(bus,{x:(old.x+pos.x)/2,z:(old.z+pos.z)/2,yaw:old.yaw+angleDelta(pos.yaw,old.yaw)*.5}):null;
+   if(!clear(body)||(mid&&!clear(mid))){
+    bus.delay+=dt;
+    pos=previousRun===bus.run?old:null;
+   }
   }
-  if(pos?.stop&&bays.has(pos.stop)&&bays.get(pos.stop)!==bus){
-   // Keep an incoming bus outside the occupied bay, even during an unusually long hold.
-   pos=bus.pos=transitPosition(bus,pos.visitTime-.35);
-  }
+  bus.pos=pos;
+  bus.body=pos?transitBody(bus,pos):null;
   if(!pos)continue;
+  transitGridAdd(transitCollisionGrid,bus.body);
   const rider=transitRide?.bus===bus,distance=Math.hypot(pos.x-p.x,pos.z-p.z);
   if(rider||distance<175)renderable.push({bus,distance,priority:rider?-1:distance-(bus.view?8:0)});
  }
  renderable.sort((a,b)=>a.priority-b.priority);
- const visible=renderable.slice(0,mobile39?7:11),selected=new Set(visible.map(item=>item.bus));
+ const visible=renderable.filter((item,i)=>i<(mobile39?7:11)||item.distance<22),selected=new Set(visible.map(item=>item.bus));
  for(const view of busViews)if(view.owner&&!selected.has(view.owner))releaseBusView(view.owner);
  for(const {bus,distance} of visible){
   attachBusView(bus);
   const pos=bus.pos,previousHeading=bus.g.rotation.y;
   bus.g.position.set(pos.x,terrainAt(pos.x,pos.z)+.045,pos.z);
-  bus.g.rotation.y=bus.g.visible?previousHeading+angleDelta(pos.yaw,previousHeading)*(1-Math.exp(-dt*13)):pos.yaw;
-  if(pos.stop)bus.g.rotation.y=pos.yaw;
+  bus.g.rotation.y=pos.yaw;
   if(transitRide?.bus===bus&&transitRide.phase==='seated')yaw+=angleDelta(bus.g.rotation.y,previousHeading);
   const open=pos.stop?clamp(Math.min(seconds-pos.visitTime,pos.remaining)*3.6,0,1):0;
   for(const {pivot,side} of bus.doors)pivot.position.set(-1.203,1.55,2.51+side*(.27+.49*open));
@@ -3576,8 +3614,8 @@ function transitApproach(){
  return nearest;
 }
 function transitDoorGround(bus){
- const stand=doorStand(bus,-1);
- return stand;
+ const stand=carPoint(bus,-1.97,0,2.51);
+ stand.y=terrainAt(stand.x,stand.z);return stand;
 }
 function boardableBus(stop){
  if(!stop)return null;
