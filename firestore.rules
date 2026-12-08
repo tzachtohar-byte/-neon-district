@@ -1,0 +1,14 @@
+rules_version = '2';
+service cloud.firestore {
+ match /databases/{database}/documents {
+  match /neonSaves/{uid} {
+   allow get: if request.auth != null && request.auth.uid == uid;
+   allow create, update: if request.auth != null && request.auth.uid == uid
+    && request.resource.data.keys().hasOnly(['data','revision','updatedAt'])
+    && request.resource.data.data is map
+    && request.resource.data.data.keys().hasOnly(['neon-v1','neon-wardrobe','neon-avatar'])
+    && request.resource.data.revision is int
+    && request.resource.data.revision > 0;
+  }
+ }
+}
