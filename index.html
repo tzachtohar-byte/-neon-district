@@ -494,7 +494,7 @@ for(const [i,t] of [{x:0,z:25,k:'house'},{x:300,z:0,k:'apartment'},{x:-300,z:30,
 }
 // Validated public transit. A stop is a single shared record for bay, shelter and mission.
 const busStops=[],busStopPairs=new Map(),transitLines=[],transitBuses=[],busViews=[],crossings=[],publicBuildings=[],ladders=[];
-const transitCollisionGrid=new Map();
+const transitCollisionGrid=new Map(),transitCell=16;
 const streetRoads=mapRoads.filter(r=>Math.max(r.w,r.d)>=25&&Math.max(r.w,r.d)>=Math.min(r.w,r.d)*2.5&&Math.min(r.w,r.d)>=8&&Math.min(r.w,r.d)<=24);
 function transitSite(r,along,side,compact=false){
  const horizontal=r.w>r.d,wide=horizontal?r.d:r.w,length=horizontal?r.w:r.d,mid=horizontal?r.x:r.z;
@@ -3506,7 +3506,6 @@ function attachBusView(bus){
  for(const part of view.paintParts)part.material=mat(bus.color);
 }
 // Logical collision bodies are independent of the pooled render meshes.
-const transitCell=16;
 function transitCellKey(x,z){return Math.floor(x/transitCell)+','+Math.floor(z/transitCell)}
 function transitGridAdd(grid,body){
  const key=transitCellKey(body.x,body.z);let cell=grid.get(key);
