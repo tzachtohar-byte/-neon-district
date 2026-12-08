@@ -704,7 +704,7 @@ function rebuildCityInfrastructure(){
    const end=H(r)?q.x+side*size/2:q.z+side*size/2;
    const near=H(r)?rect(end-side*.25,q.z,.12,size-1):rect(q.x,end-side*.25,size-1,.12);
    B(0xe5e5dc,near.x,.09,near.z,near.w,.02,near.d)
-  }else{const inward=H(r)?{x:p.x-side*1.5,z:p.z}:{x:p.x,z:p.z-side*1.5};const width=W(r);const cap=H(r)?rect(inward.x,inward.z,.16,width-.8):rect(inward.x,inward.z,width-.8,.16);B(0xe5e5dc,cap.x,.095,cap.z,cap.w,.024,cap.d);report.terminalCaps++;unresolved.push({x:p.x,z:p.z,kind:'dead-end'})}
+  }else{const inward=H(r)?{x:p.x-side*1.5,z:p.z}:{x:p.x,z:p.z-side*1.5};const width=W(r);const cap=H(r)?rect(inward.x,inward.z,.16,width-.8):rect(inward.x,inward.z,width-.8,.16);B(0xe5e5dc,cap.x,.095,cap.z,cap.w,.024,cap.d);const sign=H(r)?{x:inward.x-side*2,z:r.z+width/2+1.2}:{x:r.x+width/2+1.2,z:inward.z-side*2};if(structureClear(rect(sign.x,sign.z,.45,.45),.2)&&!mapRoads.some(o=>inside(sign,o,.15)))signpost(sign.x,sign.z,'NO THROUGH ROAD',H(r)?Math.PI/2:0);report.terminalCaps++;unresolved.push({x:p.x,z:p.z,kind:'dead-end'})}
  }
  const after=componentSizes(streets);report.componentsAfter=after.length;report.largestComponentAfter=after[0]||0;
  // Clip long and short legacy lane markings wherever a perpendicular street crosses.
@@ -800,7 +800,7 @@ function rebuildCityInfrastructure(){
  const footClear=q=>flat(q)&&!mapRoads.some(o=>overlap(q,o,-.035))&&!heavy.some(o=>overlap(q,o,.06))&&!obstacles.some(o=>(o.bottom??0)<1.8&&(o.top??4)>.2&&overlap(q,boundBox(o),.08));
  const isPaved=p=>originalPaving.some(q=>inside(p,q,.04))||walkways.some(q=>inside(p,q,.04));
  function footLink(a,b,width=1.65){const h=Math.abs(a.x-b.x)>Math.abs(a.z-b.z),len=Math.hypot(a.x-b.x,a.z-b.z);if(len<.3)return true;if(Math.abs(a.x-b.x)>.01&&Math.abs(a.z-b.z)>.01)return false;const q=h?rect((a.x+b.x)/2,a.z,len+.08,width):rect(a.x,(a.z+b.z)/2,width,len+.08);if(!footClear(q))return false;walkSurface(q);report.sidewalkRepairs++;report.sidewalkMeters+=len;return true}
- for(const r of streets){const h=H(r),len=L(r);for(const side of [-1,1]){let start=null;for(let along=-len/2+2;along<=len/2-2;along+=2){const p=h?{x:r.x+along,z:r.z+side*(W(r)/2+1.6)}:{x:r.x+side*(W(r)/2+1.6),z:r.z+along};if(isPaved(p)||mapRoads.some(o=>inside(p,o,.1))){if(start){const end=h?{x:p.x-2,z:p.z}:{x:p.x,z:p.z-2};if(Math.hypot(start.x-end.x,start.z-end.z)>0.1)footLink(start,end);start=null}}else if(!start)start=p}if(start){const end=h?{x:r.x+len/2-2,z:start.z}:{x:start.x,z:r.z+len/2-2};footLink(start,end)}}}
+ for(const r of streets){const h=H(r),len=L(r);for(const side of [-1,1]){const point=along=>h?{x:r.x+along,z:r.z+side*(W(r)/2+1.6)}:{x:r.x+side*(W(r)/2+1.6),z:r.z+along};let start=null;const flush=end=>{if(start===null)return;const a=point(start),b=point(end);if(end-start>.35&&!footLink(a,b)){for(let x=start;x<end-.35;x+=2)footLink(point(x),point(Math.min(end,x+2)))}start=null};for(let along=-len/2+1;along<=len/2-1;along+=1){const p=point(along),q=h?rect(p.x,p.z,1.1,1.65):rect(p.x,p.z,1.65,1.1),clear=footClear(q);if(!clear){flush(along-.55);continue}if(isPaved(p)){flush(along);continue}if(start===null)start=Math.max(-len/2+.5,along-.5)}flush(len/2-.5)}}
  for(const stop of busStops){const h=H(stop.road),side=stop.side,bay=stop.bay,along=h?bay.x:bay.z,mid=h?bay.z:bay.x,half=(h?bay.w:bay.d)/2;for(const sign of [-1,1]){const a=h?{x:along+sign*(half+.9),z:mid+side*2.7}:{x:mid+side*2.7,z:along+sign*(half+.9)},b=h?{x:a.x,z:mid-side*.5}:{x:mid-side*.5,z:a.z};if(footLink(a,b,1.5))report.platformLinks++}}
  // Public and residential entrances receive straight, obstruction-checked pedestrian links.
  const access=[...homes.map(b=>({b,door:b.door})),...publicBuildings.map(b=>({b,door:b.door})),...shops.map(b=>({b,door:{x:b.x,z:b.z+b.d/2+.5}}))];
@@ -811,7 +811,7 @@ function rebuildCityInfrastructure(){
    const edge=(h?r.z:r.x)+side*(W(r)/2+.12),dist=Math.abs((h?door.z:door.x)-edge);
    if(dist>44||dist<.2||!allowSide&&h&&edge<door.z-.1)continue;
    const q=h?rect(door.x,(door.z+edge)/2,2.2,dist+.15):rect((door.x+edge)/2,door.z,dist+.15,2.2);
-   if(!flat(q)||heavy.some(o=>o!==b&&!(o.x===b.x&&o.z===b.z&&o.w===b.w&&o.d===b.d)&&overlap(q,o,-.12)))continue;
+   if(!flat(q)||heavy.some(o=>overlap(q,o,-.12))||obstacles.some(o=>(o.bottom??0)<1.8&&(o.top??4)>.2&&overlap(q,boundBox(o),-.05)))continue;
    const samples=Math.max(2,Math.ceil(dist/1.5)),already=Array.from({length:samples+1},(_,i)=>{const f=i/samples;return h?{x:door.x,z:door.z+(edge-door.z)*f}:{x:door.x+(edge-door.x)*f,z:door.z}}).every(pavedAt);
    options.push({q,h:!h,dist,already})
   }
