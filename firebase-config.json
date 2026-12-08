@@ -1,6 +1,8 @@
 {
-  "apiKey": "",
-  "authDomain": "",
-  "projectId": "",
-  "appId": ""
+  "apiKey": "AIzaSyBCV1DmQ4bQML1EutT4uV419u0W2bNCdYU",
+  "authDomain": "neon-district-d591d.firebaseapp.com",
+  "projectId": "neon-district-d591d",
+  "storageBucket": "neon-district-d591d.firebasestorage.app",
+  "messagingSenderId": "93322500884",
+  "appId": "1:93322500884:web:5ef4c829967d10f9830001"
 }
