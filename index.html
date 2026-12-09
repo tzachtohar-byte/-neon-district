@@ -3216,13 +3216,13 @@ addEventListener('blur',padClear37);document.addEventListener('visibilitychange'
 window.neonGamepad=()=>({supported:typeof navigator.getGamepads==='function',connected:pad37.connected,mapping:'standard',index:pad37.index,drive:pad37.drive});
 // Passenger services share the street graph and the environmental clock.
 const transitDefinitions=[
- {line:7,color:0x69d6a8,headway:[170,180],stops:['West Hills','טיילת החוף','Palm City','מרכז העיר','Sunset City','אזור המטענים']},
- {line:12,color:0xe2a65e,headway:[145,160],stops:['Northside','מרכז העיר','Garden District','שדה התעופה','South Boulevard']},
- {line:18,color:0xa396df,headway:[150,165],stops:['Eastside','Sunset City','Midtown','שדה התעופה','South Gardens']},
- {line:24,color:0xe084a2,headway:[130,140],stops:['West Hills','Northside','מרכז העיר']},
- {line:32,color:0xe5c657,headway:[140,145],stops:['South Boulevard','Garden District','Midtown','South Gardens']},
- {line:56,color:0x8abca6,headway:[135,150],stops:['Eastside','Sunset City','אזור המטענים']},
- {line:83,color:0x61b8e9,headway:[140,155],stops:['טיילת החוף','Palm City','Garden District','שדה התעופה']},
+ {line:7,color:0x69d6a8,stops:['West Hills','טיילת החוף','Palm City','מרכז העיר','Sunset City','אזור המטענים']},
+ {line:12,color:0xe2a65e,stops:['Northside','מרכז העיר','Garden District','שדה התעופה','South Boulevard']},
+ {line:18,color:0xa396df,stops:['Eastside','Sunset City','Midtown','שדה התעופה','South Gardens']},
+ {line:24,color:0xe084a2,stops:['West Hills','Northside','מרכז העיר']},
+ {line:32,color:0xe5c657,stops:['South Boulevard','Garden District','Midtown','South Gardens']},
+ {line:56,color:0x8abca6,stops:['Eastside','Sunset City','אזור המטענים']},
+ {line:83,color:0x61b8e9,stops:['טיילת החוף','Palm City','Garden District','שדה התעופה']},
 ];
 const transitDwell=9,transitSpeed=10.5,transitBayRadius=20,transitBayGap=5;
 const transitBayLocks=new Map();
@@ -3493,8 +3493,33 @@ function transitVehicle(def){
 }
 const maxTransitDelay=64;
 const gameMinute=22/60;
+const transitHeadway=300; // In-game minutes between departures in each direction.
+const transitInterval=transitHeadway*gameMinute;
+
+function staggerTransitService(service,scheduledArrivals){
+ const sharedStops=service.stops.flatMap((stop,index)=>{
+  const times=scheduledArrivals.get(stop.id);
+  return times?[{arrival:service.arrivals[index],times}]:[];
+ });
+ let phase=service.phase,bestGap=-1;
+ // Try each minute of the cycle and maximize the closest scheduled arrival gap.
+ for(let minute=0;sharedStops.length&&minute<transitHeadway;minute++){
+  const candidate=(service.phase+minute*gameMinute)%transitInterval;
+  let gap=transitInterval;
+  for(const {arrival,times} of sharedStops)for(const time of times){
+   const difference=Math.abs((candidate+arrival)%transitInterval-time);
+   gap=Math.min(gap,difference,transitInterval-difference);
+  }
+  if(gap>bestGap+1e-6){bestGap=gap;phase=candidate}
+ }
+ service.phase=phase;
+ service.stops.forEach((stop,index)=>{
+  if(!scheduledArrivals.has(stop.id))scheduledArrivals.set(stop.id,[]);
+  scheduledArrivals.get(stop.id).push((phase+service.arrivals[index])%transitInterval);
+ });
+}
 function* buildTransit(){
- const legsByPlatform=new Map();
+ const legsByPlatform=new Map(),scheduledArrivals=new Map();
  for(const def of transitDefinitions){
   const pairs=def.stops.map(name=>busStopPairs.get(name));
   if(pairs.some(pair=>!pair||pair.length!==2)){console.warn('Missing paired stops for line',def.line);continue}
@@ -3517,16 +3542,17 @@ function* buildTransit(){
     yield;
    }
    if(legs.length!==stops.length-1)break;
-   const headway=def.headway[dir],interval=headway*gameMinute,duration=arrivals.at(-1)+transitDwell;
+   const interval=transitInterval,duration=arrivals.at(-1)+transitDwell;
    const transfer=transitLeg(stops.at(-1),stops[0]);
    const approachMeters=transfer?Math.min(36,transfer.length*.45):0;
    const lead=approachMeters/8,egress=approachMeters/8;
-   const phase=((def.line*7+dir*29)%headway)*gameMinute;
-   directions.push({line:def.line,color:def.color,dir,stops,legs,arrivals,headway,interval,duration,phase,transfer,approachMeters,lead,egress,
+   const phase=((def.line*7+dir*29)%transitHeadway)*gameMinute;
+   directions.push({line:def.line,color:def.color,dir,stops,legs,arrivals,interval,duration,phase,transfer,approachMeters,lead,egress,
     origin:stops[0],destination:stops.at(-1),points:legs.flatMap(leg=>leg.points),vehicles:[]});
   }
   if(directions.length!==2){console.warn('Line lacks a connected route',def.line);continue}
   for(const service of directions){
+   staggerTransitService(service,scheduledArrivals);
    const count=Math.ceil((service.duration+service.lead+service.egress+maxTransitDelay+5)/service.interval);
    service.vehicles=Array.from({length:count},(_,slot)=>({service,slot,line:service.line,color:service.color,
     visits:service.stops,legs:service.legs,run:null,delay:0,pos:null,view:null,g:null,type:'bus',halfW:1.25,halfD:4.14,bodyHeight:3.12}));
