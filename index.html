@@ -3628,6 +3628,13 @@ function transitCrossingBlocker(bus,body){
  }
  return null;
 }
+function canRetireBlockedBus(pos,p){
+ if(!pos)return true;
+ if(pos.stop||Math.hypot(pos.x-p.x,pos.z-p.z)<22)return false;
+ if(Math.hypot(pos.x-p.x,pos.z-p.z)>180)return true;
+ const point=new T.Vector3(pos.x,terrainAt(pos.x,pos.z)+1.5,pos.z).project(cam);
+ return point.z< -1||point.z>1||Math.abs(point.x)>1.25||Math.abs(point.y)>1.25;
+}
 function updateTransit(seconds,dt,p){
  const renderable=[],blockers=new Map();
  if(!transitBuses.length)return;
@@ -3704,7 +3711,7 @@ function updateTransit(seconds,dt,p){
       pos=prior?{...prior,visitTime:prior.visitTime===undefined?undefined:prior.visitTime+dt,arrival:prior.arrival===undefined?undefined:prior.arrival+dt}:null;
      }
     }
-    if(bus.blockedFor>25&&!rider&&(!pos||Math.hypot(pos.x-p.x,pos.z-p.z)>180)){bus.cancelledRun=bus.run;pos=null;for(const lock of transitBayLocks.values())if(lock.bus===bus){lock.bus=null;lock.until=seconds+transitBayGap}}
+    if(bus.blockedFor>25&&!rider&&canRetireBlockedBus(pos,p)){bus.cancelledRun=bus.run;pos=null;for(const lock of transitBayLocks.values())if(lock.bus===bus){lock.bus=null;lock.until=seconds+transitBayGap}}
    }
   }
   bus.pos=pos;
