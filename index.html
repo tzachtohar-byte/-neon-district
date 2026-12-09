@@ -3224,7 +3224,8 @@ const transitDefinitions=[
  {line:56,color:0x8abca6,stops:['Eastside','Sunset City','אזור המטענים']},
  {line:83,color:0x61b8e9,stops:['טיילת החוף','Palm City','Garden District','שדה התעופה']},
 ];
-const transitDwell=9,transitSpeed=10.5,transitBayRadius=20,transitBayGap=5;
+const transitDwell=9,transitSpeed=10.5,transitBayRadius=12,transitBayGap=5;
+const transitSpawnWait=6,transitOffscreenWait=16,transitGridlockWait=32;
 const transitBayLocks=new Map();
 let transitBuild=null,transitStarted=false, transitRide=null,transitExitRequested=false,transitHudAt=0,transitHudKey='';
 const transitPanel=document.createElement('aside');
@@ -3697,6 +3698,15 @@ function canRetireBlockedBus(pos,p){
  const point=new T.Vector3(pos.x,terrainAt(pos.x,pos.z)+1.5,pos.z).project(cam);
  return point.z< -1||point.z>1||Math.abs(point.x)>1.25||Math.abs(point.y)>1.25;
 }
+function shouldCancelBlockedBus(bus,pos,p,rider){
+ // Never cancel an active player ride. Give stopped buses time to unload.
+ if(rider||(pos?.stop&&bus.blockedFor<transitGridlockWait))return false;
+ if(!pos)return bus.blockedFor>=transitSpawnWait;
+ // Keep the collision body under a player who is alongside or on top of the bus.
+ const distance=Math.hypot(pos.x-p.x,pos.z-p.z);
+ return distance>10&&(bus.blockedFor>=transitGridlockWait||
+  (bus.blockedFor>=transitOffscreenWait&&canRetireBlockedBus(pos,p)));
+}
 function updateTransit(seconds,dt,p){
  const renderable=[],blockers=new Map();
  if(!transitBuses.length)return;
@@ -3735,7 +3745,7 @@ function updateTransit(seconds,dt,p){
    const jobStop=activeJob?.kind==='bus'&&driving===activeJob.vehicle?activeJob.stops[activeJob.index]:null;
    const jobPriority=nearBay&&jobStop?.id===stop.id&&Math.hypot(driving.g.position.x-stop.x,driving.g.position.z-stop.z)<32&&transitBayLocks.get(stop)?.bus!==bus;
    const bayBlocked=nearBay&&(!transitBayAvailable(transitBayLocks,bus,stop,seconds)||jobPriority);
-   const forward={...body,x:body.x+Math.sin(body.a)*2,z:body.z+Math.cos(body.a)*2};
+   const forward={...body,x:body.x+Math.sin(body.a)*4,z:body.z+Math.cos(body.a)*4};
    const tooClose=!pos.stop&&transitGridHit(transitCollisionGrid,forward,b=>Math.abs(angleDelta(b.a,body.a))<.55&&(b.x-body.x)*Math.sin(body.a)+(b.z-body.z)*Math.cos(body.a)>0);
    const prior=previousRun===bus.run?old:null;
    const yielding=!!prior&&!prior.stop&&seconds<(bus.yieldUntil||0);
@@ -3773,7 +3783,13 @@ function updateTransit(seconds,dt,p){
       pos=prior?{...prior,visitTime:prior.visitTime===undefined?undefined:prior.visitTime+dt,arrival:prior.arrival===undefined?undefined:prior.arrival+dt}:null;
      }
     }
-    if(bus.blockedFor>25&&!rider&&canRetireBlockedBus(pos,p)){bus.cancelledRun=bus.run;pos=null;for(const lock of transitBayLocks.values())if(lock.bus===bus){lock.bus=null;lock.until=seconds+transitBayGap}}
+    if(shouldCancelBlockedBus(bus,pos,p,rider)){
+     bus.cancelledRun=bus.run;
+     pos=null;
+     for(const lock of transitBayLocks.values())if(lock.bus===bus){
+      lock.bus=null;lock.until=seconds+transitBayGap;
+     }
+    }
    }
   }
   bus.pos=pos;
@@ -3831,7 +3847,7 @@ function boardableBus(stop){
  if(!stop)return null;
  const p=hero.g.position;
  return transitBuses.find(bus=>{
-  if(!bus.g?.visible||!validTransitBoarding(bus,stop,citySeconds(time)))return false;
+  if(!bus.g?.visible||bus.blockedFor>=transitOffscreenWait||!validTransitBoarding(bus,stop,citySeconds(time)))return false;
   const door=stationPoint(stop,1.94,-2.665);
   return Math.hypot(p.x-door.x,p.z-door.z)<8;
  })||null;
