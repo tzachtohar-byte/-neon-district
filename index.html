@@ -1816,7 +1816,7 @@ const surfaceCells=new Map();let surfaceCount=-1;function nearbySurfaces(x,z){if
 let rampCells46=null,rampCount46=-1;function nearbyRamps46(x,z){const ramps=cityInfrastructure.curbRamps;if(rampCount46!==ramps.length){rampCells46=rectIndex46(ramps,48,r=>r.w/2,r=>r.d/2);rampCount46=ramps.length}return rampCells46.get(Math.floor(x/48)+','+Math.floor(z/48))||[]}
 function terrainAt(x,z){let y=baseHeight(x,z);if(z<-430&&Math.abs(x-hillCenter(z))<7.1)y+=.065;for(const b of nearbySurfaces(x,z)){if(Math.abs(x-b.x)<=b.w&&Math.abs(z-b.z)<=b.d)y=Math.max(y,b.y)}for(const q of nearbyRamps46(x,z)){if(Math.abs(x-q.x)<=q.w/2&&Math.abs(z-q.z)<=q.d/2){const u=clamp(.5+q.side*(x-q.x)/q.w,0,1);y=Math.max(y,q.low+(q.high-q.low)*u)}}return y}
 function verticalOverlap(a,b){const low=a.y??0,high=low+(a.height??Infinity),bottom=b.bottom??b.y??0,top=b.top??(b.height===undefined?Infinity:bottom+b.height);return low<top-.015&&high>bottom+.015}
-function supportAt(x,z,maxY,ignore){let y=terrainAt(x,z);const foot={x,z,r:.15};for(const b of nearbyObstacles(x,z,.5)){if(b.stand&&b.top<=maxY+.015&&overlaps(b.bench&&ignore===hero.g?{x,z,r:.32}:foot,b))y=Math.max(y,b.top)}for(const c of cars){if(c.g===ignore||c===driving||c.ai?.localDormant)continue;const p=c.g.position,extent=(c.halfW||1.14)+(c.halfD||2.23)+.15;if(Math.abs(p.x-x)>extent||Math.abs(p.z-z)>extent)continue;const b=collider(c.g),top=b.y+b.height;if(top<=maxY+.015&&overlaps(foot,b))y=Math.max(y,top)}for(const b of transitNearby(transitCollisionGrid,foot)){if(b.bus.g&&b.bus.g===ignore)continue;const top=b.y+b.height;if(top<=maxY+.015&&overlaps(foot,b))y=Math.max(y,top)}return y}
+function supportAt(x,z,maxY,ignore){let y=terrainAt(x,z);const foot={x,z,r:.15};for(const b of nearbyObstacles(x,z,.5)){if(b.stand&&b.top<=maxY+.015&&overlaps(b.bench&&ignore===hero.g?{x,z,r:.32}:foot,b))y=Math.max(y,b.top)}for(const c of cars){if(c.g===ignore||c===driving||c.ai?.localDormant)continue;const p=c.g.position,extent=(c.halfW||1.14)+(c.halfD||2.23)+.15;if(Math.abs(p.x-x)>extent||Math.abs(p.z-z)>extent)continue;const b=collider(c.g),top=b.y+b.height;if(top<=maxY+.015&&overlaps(foot,b))y=Math.max(y,top)}const busFoot=ignore===hero.g?{x,z,r:.32}:foot;for(const b of transitNearby(transitCollisionGrid,busFoot)){if(b.bus.g&&b.bus.g===ignore)continue;const top=b.y+b.height;if(top<=maxY+.015&&overlaps(busFoot,b))y=Math.max(y,top)}return y}
 function blockedShape(a,ignore=null,ignore2=null){
  const ex=a.r??(Math.abs(Math.cos(a.a||0))*a.w+Math.abs(Math.sin(a.a||0))*a.d),ez=a.r??(Math.abs(Math.sin(a.a||0))*a.w+Math.abs(Math.cos(a.a||0))*a.d);
  if(Math.abs(a.x)+ex>bound||Math.abs(a.z)+ez>bound)return true;if(a.x-ex<coastX&&(a.y??0)<3&&ignore!==hero.g)return true;
@@ -1954,8 +1954,23 @@ function clearBenchOverlap(g,dx,dz){
   }
  }
 }
+function clearBusOverlap(g){
+ const body=collider(g);
+ for(const bus of transitNearby(transitCollisionGrid,body)){
+  if(!verticalOverlap(body,bus)||!overlaps(body,bus))continue;
+  const {x,z,a,w,d}=bus,c=Math.cos(a),s=Math.sin(a);
+  const u=(body.x-x)*c-(body.z-z)*s,v=(body.x-x)*s+(body.z-z)*c;
+  const pad=body.r+.05;
+  const exits=[[-w-pad,v],[w+pad,v],[u,-d-pad],[u,d+pad]];
+  exits.sort((a,b)=>Math.hypot(a[0]-u,a[1]-v)-Math.hypot(b[0]-u,b[1]-v));
+  for(const [side,along] of exits){
+   const px=x+side*c+along*s,pz=z-side*s+along*c,py=Math.max(body.y,terrainAt(px,pz));
+   if(!blockedShape({...body,x:px,z:pz,y:py},g)){g.position.set(px,py,pz);return}
+  }
+ }
+}
 function advanceHero(dx,dz,dt){
- const g=hero.g;clearBenchOverlap(g,dx,dz);const up=jump&&vy>0;if(g.position.x+dx<coastX-.05&&g.position.y<.7){swimming=true;jump=0;vy=0;intentionalJump43=false;g.position.y=-.75;updateSwim(dx,dz,dt);return}
+ const g=hero.g;clearBusOverlap(g);clearBenchOverlap(g,dx,dz);const up=jump&&vy>0;if(g.position.x+dx<coastX-.05&&g.position.y<.7){swimming=true;jump=0;vy=0;intentionalJump43=false;g.position.y=-.75;updateSwim(dx,dz,dt);return}
  if(jump&&intentionalJump43&&time<gripLeapUntil44&&gripLeapDir44&&Math.hypot(dx,dz)<.012){dx=gripLeapDir44.x*dt*1.25;dz=gripLeapDir44.z*dt*1.25}
  if(up){const next=g.position.y+vy*dt;const slices=Math.max(1,Math.ceil((next-g.position.y)/.075)),start=g.position.y;for(let i=1;i<=slices;i++){const y=start+(next-start)*i/slices;if(blockedShape({...collider(g),y},g)){vy=0;break}g.position.y=y}if(vy>0)vy-=15*dt}
  move(g,dx,dz);
@@ -3591,6 +3606,28 @@ function transitBody(bus,pos){
 }
 function transitTargetBay(bus,pos){return pos.stop||(!pos.terminalExit?bus.visits[pos.i+1]:null)}
 function transitBayAvailable(locks,bus,stop,seconds){const lock=locks.get(stop);return !lock||lock.bus===bus||(!lock.bus&&seconds>=lock.until)}
+function transitMotionClear(bus,old,next,clear){
+ if(!clear(transitBody(bus,next)))return false;
+ if(!old)return true;
+ const yawDelta=angleDelta(next.yaw,old.yaw);
+ const steps=Math.max(2,Math.ceil(Math.hypot(next.x-old.x,next.z-old.z)/.4),Math.ceil(Math.abs(yawDelta)/.13));
+ for(let i=1;i<steps;i++){
+  const t=i/steps,point={x:old.x+(next.x-old.x)*t,z:old.z+(next.z-old.z)*t,yaw:old.yaw+yawDelta*t};
+  if(!clear(transitBody(bus,point)))return false;
+ }
+ return true;
+}
+function onTransitPavement(pos){
+ const sin=Math.sin(pos.yaw),cos=Math.cos(pos.yaw);
+ return [-3.2,0,3.2].every(z=>[-.89,.89].every(x=>onStreet(pos.x+x*cos+z*sin,pos.z-x*sin+z*cos)));
+}
+function transitCrossingBlocker(bus,body){
+ for(const other of transitNearby(transitCollisionGrid,body)){
+  if(other.bus===bus||Math.abs(angleDelta(other.a,body.a))<.7)continue;
+  if(verticalOverlap(body,other)&&overlaps(body,other))return other.bus;
+ }
+ return null;
+}
 function updateTransit(seconds,dt,p){
  const renderable=[],blockers=new Map();
  if(!transitBuses.length)return;
@@ -3610,7 +3647,7 @@ function updateTransit(seconds,dt,p){
   const old=bus.pos,previousRun=bus.run;
   const run=scheduleRun(bus,seconds),d=bus.service;
   const busy=bus.run!==null&&bus.cancelledRun!==bus.run&&seconds<d.phase+bus.run*d.interval+bus.delay+d.duration+d.egress;
-  if(run!==bus.run&&!busy){bus.run=run;bus.delay=0;bus.blockedFor=0;bus.passengerVisit=undefined}
+  if(run!==bus.run&&!busy){bus.run=run;bus.delay=0;bus.blockedFor=0;bus.yieldUntil=0;bus.laneShift=0;bus.passengerVisit=undefined}
   let pos=bus.cancelledRun===bus.run?null:transitPosition(bus,seconds);
   const rider=transitRide?.bus===bus;
   transitGridRemove(transitCollisionGrid,bus.body);
@@ -3619,20 +3656,56 @@ function updateTransit(seconds,dt,p){
     pos.yaw=old.yaw+clamp(angleDelta(pos.yaw,old.yaw),-dt*2.5,dt*2.5);
    }
    const clear=body=>{if(transitGridHit(transitCollisionGrid,body)||transitGridHit(blockers,body,b=>!b.hero||!rider))return false;for(const o of nearbyObstacles(body.x,body.z,5))if((o.top??((o.bottom??o.y??0)+(o.height??Infinity)))>body.y+.38&&verticalOverlap(body,o)&&overlaps(body,o))return false;return true};
+   const planned={...pos};
+   const shift=pos.stop?0:(bus.laneShift||0)*Math.max(0,1-dt*.45);
+   if(shift){
+    pos.x+=Math.cos(pos.yaw)*shift;pos.z-=Math.sin(pos.yaw)*shift;
+   }
    const body=transitBody(bus,pos);
-   // Test the swept midpoint as well as the destination, including turning corners.
-   const mid=old&&previousRun===bus.run?transitBody(bus,{x:(old.x+pos.x)/2,z:(old.z+pos.z)/2,yaw:old.yaw+angleDelta(pos.yaw,old.yaw)*.5}):null;
    const stop=transitTargetBay(bus,pos),nearBay=stop&&Math.hypot(pos.x-stop.x,pos.z-stop.z)<=transitBayRadius;
    const jobStop=activeJob?.kind==='bus'&&driving===activeJob.vehicle?activeJob.stops[activeJob.index]:null;
    const jobPriority=nearBay&&jobStop?.id===stop.id&&Math.hypot(driving.g.position.x-stop.x,driving.g.position.z-stop.z)<32&&transitBayLocks.get(stop)?.bus!==bus;
    const bayBlocked=nearBay&&(!transitBayAvailable(transitBayLocks,bus,stop,seconds)||jobPriority);
    const forward={...body,x:body.x+Math.sin(body.a)*2,z:body.z+Math.cos(body.a)*2};
    const tooClose=!pos.stop&&transitGridHit(transitCollisionGrid,forward,b=>Math.abs(angleDelta(b.a,body.a))<.55&&(b.x-body.x)*Math.sin(body.a)+(b.z-body.z)*Math.cos(body.a)>0);
-   if(bayBlocked||tooClose||!clear(body)||(mid&&!clear(mid))){
-    bus.delay+=dt;bus.blockedFor=(bus.blockedFor||0)+dt;
-    pos=previousRun===bus.run&&old?{...old,visitTime:old.visitTime===undefined?undefined:old.visitTime+dt,arrival:old.arrival===undefined?undefined:old.arrival+dt}:null;
+   const prior=previousRun===bus.run?old:null;
+   const yielding=!!prior&&!prior.stop&&seconds<(bus.yieldUntil||0);
+   const canMove=!yielding&&!bayBlocked&&!tooClose&&transitMotionClear(bus,prior,pos,clear);
+   if(canMove){
+    bus.blockedFor=0;bus.laneShift=shift;
+    if(nearBay)transitBayLocks.set(stop,{bus,until:Infinity});
+   }else{
+    bus.blockedFor=(bus.blockedFor||0)+dt;
+    const crossing=bus.blockedFor>2.5&&prior&&!prior.stop&&!bayBlocked?transitCrossingBlocker(bus,body):null;
+    if(crossing&&!yielding&&transitBuses.indexOf(bus)>transitBuses.indexOf(crossing))bus.yieldUntil=seconds+2.5;
+    let retreat=null;
+    if(prior&&seconds<(bus.yieldUntil||0)){
+     const back=transitPosition(bus,seconds-dt*1.32);
+     if(back&&!back.stop&&back.i===prior.i){
+      back.yaw=prior.yaw+clamp(angleDelta(back.yaw,prior.yaw),-dt,dt);
+      if(onTransitPavement(back)&&transitMotionClear(bus,prior,back,clear))retreat=back;
+     }
+    }
+    if(retreat){
+     bus.delay+=dt*1.32;bus.laneShift=0;
+     pos={...retreat,visitTime:retreat.visitTime===undefined?undefined:retreat.visitTime+dt*1.32,arrival:retreat.arrival===undefined?undefined:retreat.arrival+dt*1.32};
+    }else{
+     let detour=null;
+     if(prior&&!prior.stop&&!pos.stop&&!bayBlocked&&!tooClose&&!yielding&&bus.blockedFor>1.5){
+      for(const lateral of [-1,1]){
+       const offset=clamp((bus.laneShift||0)+lateral*dt*2,-1.35,1.35);
+       const candidate={...planned,x:planned.x+Math.cos(planned.yaw)*offset,z:planned.z-Math.sin(planned.yaw)*offset};
+       if(onTransitPavement(candidate)&&transitMotionClear(bus,prior,candidate,clear)){detour=candidate;bus.laneShift=offset;break}
+      }
+     }
+     if(detour){pos=detour;bus.blockedFor=0}
+     else{
+      bus.delay+=dt;
+      pos=prior?{...prior,visitTime:prior.visitTime===undefined?undefined:prior.visitTime+dt,arrival:prior.arrival===undefined?undefined:prior.arrival+dt}:null;
+     }
+    }
     if(bus.blockedFor>25&&!rider&&(!pos||Math.hypot(pos.x-p.x,pos.z-p.z)>180)){bus.cancelledRun=bus.run;pos=null;for(const lock of transitBayLocks.values())if(lock.bus===bus){lock.bus=null;lock.until=seconds+transitBayGap}}
-   }else{bus.blockedFor=0;if(nearBay)transitBayLocks.set(stop,{bus,until:Infinity})}
+   }
   }
   bus.pos=pos;
   bus.body=pos?transitBody(bus,pos):null;
