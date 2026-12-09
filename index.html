@@ -1816,7 +1816,7 @@ const surfaceCells=new Map();let surfaceCount=-1;function nearbySurfaces(x,z){if
 let rampCells46=null,rampCount46=-1;function nearbyRamps46(x,z){const ramps=cityInfrastructure.curbRamps;if(rampCount46!==ramps.length){rampCells46=rectIndex46(ramps,48,r=>r.w/2,r=>r.d/2);rampCount46=ramps.length}return rampCells46.get(Math.floor(x/48)+','+Math.floor(z/48))||[]}
 function terrainAt(x,z){let y=baseHeight(x,z);if(z<-430&&Math.abs(x-hillCenter(z))<7.1)y+=.065;for(const b of nearbySurfaces(x,z)){if(Math.abs(x-b.x)<=b.w&&Math.abs(z-b.z)<=b.d)y=Math.max(y,b.y)}for(const q of nearbyRamps46(x,z)){if(Math.abs(x-q.x)<=q.w/2&&Math.abs(z-q.z)<=q.d/2){const u=clamp(.5+q.side*(x-q.x)/q.w,0,1);y=Math.max(y,q.low+(q.high-q.low)*u)}}return y}
 function verticalOverlap(a,b){const low=a.y??0,high=low+(a.height??Infinity),bottom=b.bottom??b.y??0,top=b.top??(b.height===undefined?Infinity:bottom+b.height);return low<top-.015&&high>bottom+.015}
-function supportAt(x,z,maxY,ignore){let y=terrainAt(x,z);const foot={x,z,r:.15};for(const b of nearbyObstacles(x,z,.5)){if(b.stand&&b.top<=maxY+.015&&overlaps(b.bench&&ignore===hero.g?{x,z,r:.32}:foot,b))y=Math.max(y,b.top)}for(const c of cars){if(c.g===ignore||c===driving||c.ai?.localDormant)continue;const b=collider(c.g),top=b.y+b.height;if(top<=maxY+.015&&overlaps(foot,b))y=Math.max(y,top)}for(const b of transitNearby(transitCollisionGrid,foot)){if(b.bus.g&&b.bus.g===ignore)continue;const top=b.y+b.height;if(top<=maxY+.015&&overlaps(foot,b))y=Math.max(y,top)}return y}
+function supportAt(x,z,maxY,ignore){let y=terrainAt(x,z);const foot={x,z,r:.15};for(const b of nearbyObstacles(x,z,.5)){if(b.stand&&b.top<=maxY+.015&&overlaps(b.bench&&ignore===hero.g?{x,z,r:.32}:foot,b))y=Math.max(y,b.top)}for(const c of cars){if(c.g===ignore||c===driving||c.ai?.localDormant)continue;const p=c.g.position,extent=(c.halfW||1.14)+(c.halfD||2.23)+.15;if(Math.abs(p.x-x)>extent||Math.abs(p.z-z)>extent)continue;const b=collider(c.g),top=b.y+b.height;if(top<=maxY+.015&&overlaps(foot,b))y=Math.max(y,top)}for(const b of transitNearby(transitCollisionGrid,foot)){if(b.bus.g&&b.bus.g===ignore)continue;const top=b.y+b.height;if(top<=maxY+.015&&overlaps(foot,b))y=Math.max(y,top)}return y}
 function blockedShape(a,ignore=null,ignore2=null){
  const ex=a.r??(Math.abs(Math.cos(a.a||0))*a.w+Math.abs(Math.sin(a.a||0))*a.d),ez=a.r??(Math.abs(Math.sin(a.a||0))*a.w+Math.abs(Math.cos(a.a||0))*a.d);
  if(Math.abs(a.x)+ex>bound||Math.abs(a.z)+ez>bound)return true;if(a.x-ex<coastX&&(a.y??0)<3&&ignore!==hero.g)return true;
@@ -3521,7 +3521,7 @@ function serviceArrivals(service,index,seconds,limit=2){
  for(let run=first;run<=first+limit+n+3;run++)runs.add(run);
  for(const run of runs){
   const bus=service.vehicles[((run%n)+n)%n],delay=bus.run===run?bus.delay:0;
-  if(bus.pos&&bus.run!==null&&run>bus.run&&service.phase+run*service.interval-service.lead<service.phase+bus.run*service.interval+bus.delay+service.duration+service.egress)continue;
+  if(bus.run!==null&&bus.cancelledRun!==bus.run&&run>bus.run&&seconds<service.phase+bus.run*service.interval+bus.delay+service.duration+service.egress&&service.phase+run*service.interval-service.lead<service.phase+bus.run*service.interval+bus.delay+service.duration+service.egress)continue;
   if(bus.cancelledRun===run)continue;
   const at=base+run*service.interval+delay;
   if(at+transitDwell<=seconds)continue;
