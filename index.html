@@ -1751,7 +1751,7 @@ function updateStreetClothing(n,distance){
 }
 
 let restoredJob54=null;
-try{const s=JSON.parse(gameStorage.getItem('neon-v1')||'null');if(s&&Number.isFinite(s.money)){restoreWorldClock(s.world);money=s.money;if(s.estate&&typeof s.estate==='object'){for(const k of ['homes','vehicles','businesses'])if(Array.isArray(s.estate[k]))estate[k]=[...new Set(s.estate[k])];estate.home=typeof s.estate.home==='string'&&estate.homes.includes(s.estate.home)?s.estate.home:null;estate.parking=s.estate.parking&&typeof s.estate.parking==='object'&&!Array.isArray(s.estate.parking)?s.estate.parking:{};for(const k of ['income','pending','progress'])estate[k]=Math.max(0,Number(s.estate[k])||0)}if(s.career&&typeof s.career==='object')for(const k of Object.keys(career))career[k]=Math.max(0,Math.floor(Number(s.career[k])||0));restoreOwnership57(s);const stable57=readVehicleState57(s,cars,vehicleIdMap57);if(!stable57&&Array.isArray(s.condition))cars.forEach((c,i)=>{if(Number.isFinite(s.condition[i]))c.condition=Math.max(0,Math.min(100,s.condition[i]))});if(!stable57&&Array.isArray(s.paint))cars.forEach((c,i)=>{if(Number.isInteger(s.paint[i])&&s.paint[i]>=0&&s.paint[i]<=0xffffff){c.paint=s.paint[i];for(const m of c.paintMats||[])m.color.setHex(c.paint)}});if(!stable57&&Array.isArray(s.fuel))cars.forEach((c,i)=>{if(Number.isFinite(s.fuel[i]))c.fuel=Math.max(0,Math.min(100,s.fuel[i]))});if(s.inventory&&typeof s.inventory==='object')for(const k of Object.keys(inventory))inventory[k]=Math.max(0,Math.floor(Number(s.inventory[k])||0));if(!stable57&&Array.isArray(s.carPositions))for(const row of s.carPositions){if(!Array.isArray(row)||row.length!==6)continue;const [i,kind,x,z,a,model]=row,c=cars[i];if(!c||c.ai||c.type!==kind||(c.fleetModel||'')!==model||![x,z,a].every(Number.isFinite)||Math.abs(x)>bound-5||Math.abs(z)>bound-5||x<coastX+1)continue;c.g.position.set(x,0,z);c.g.rotation.y=a}restoredJob54=s.job||null;if(Array.isArray(s.pos)&&s.pos.length===2&&s.pos.every(Number.isFinite))hero.g.position.set(s.pos[0],0,s.pos[1]);if(Array.isArray(s.goal)&&s.goal.length===2&&s.goal.every(Number.isFinite))goal.set(s.goal[0],0,s.goal[1])}}catch{}
+try{const raw57=gameStorage.getItem('neon-v1');const s=JSON.parse(raw57||'null');if(s&&Number.isFinite(s.money)){if(!s.vehicleState57&&raw57){try{account55.backupLegacy?.(raw57)}catch(e){console.warn('Legacy backup unavailable',e)}}restoreWorldClock(s.world);money=s.money;if(s.estate&&typeof s.estate==='object'){for(const k of ['homes','vehicles','businesses'])if(Array.isArray(s.estate[k]))estate[k]=[...new Set(s.estate[k])];estate.home=typeof s.estate.home==='string'&&estate.homes.includes(s.estate.home)?s.estate.home:null;estate.parking=s.estate.parking&&typeof s.estate.parking==='object'&&!Array.isArray(s.estate.parking)?s.estate.parking:{};for(const k of ['income','pending','progress'])estate[k]=Math.max(0,Number(s.estate[k])||0)}if(s.career&&typeof s.career==='object')for(const k of Object.keys(career))career[k]=Math.max(0,Math.floor(Number(s.career[k])||0));restoreOwnership57(s);const stable57=readVehicleState57(s,cars,vehicleIdMap57);if(!stable57&&Array.isArray(s.condition))cars.forEach((c,i)=>{if(Number.isFinite(s.condition[i]))c.condition=Math.max(0,Math.min(100,s.condition[i]))});if(!stable57&&Array.isArray(s.paint))cars.forEach((c,i)=>{if(Number.isInteger(s.paint[i])&&s.paint[i]>=0&&s.paint[i]<=0xffffff){c.paint=s.paint[i];for(const m of c.paintMats||[])m.color.setHex(c.paint)}});if(!stable57&&Array.isArray(s.fuel))cars.forEach((c,i)=>{if(Number.isFinite(s.fuel[i]))c.fuel=Math.max(0,Math.min(100,s.fuel[i]))});if(s.inventory&&typeof s.inventory==='object')for(const k of Object.keys(inventory))inventory[k]=Math.max(0,Math.floor(Number(s.inventory[k])||0));if(!stable57&&Array.isArray(s.carPositions))for(const row of s.carPositions){if(!Array.isArray(row)||row.length!==6)continue;const [i,kind,x,z,a,model]=row,c=cars[i];if(!c||c.ai||c.type!==kind||(c.fleetModel||'')!==model||![x,z,a].every(Number.isFinite)||Math.abs(x)>bound-5||Math.abs(z)>bound-5||x<coastX+1)continue;c.g.position.set(x,0,z);c.g.rotation.y=a}restoredJob54=s.job||null;if(Array.isArray(s.pos)&&s.pos.length===2&&s.pos.every(Number.isFinite))hero.g.position.set(s.pos[0],0,s.pos[1]);if(Array.isArray(s.goal)&&s.goal.length===2&&s.goal.every(Number.isFinite))goal.set(s.goal[0],0,s.goal[1])}}catch{}
 const marker=new T.Group();scene.add(marker);const ring=new T.Mesh(new T.TorusGeometry(2,.12,8,32),new T.MeshBasicMaterial({color:0x42f9e0}));ring.rotation.x=Math.PI/2;marker.add(ring);const diamond=new T.Mesh(new T.OctahedronGeometry(.65),new T.MeshBasicMaterial({color:0x42f9e0}));marker.add(diamond);
 const keys={},joy={x:0,y:0};let pid=null,boost=false;const base=$('joy'),stick=$('stick');function setjoy(e){const r=base.getBoundingClientRect(),dx=e.clientX-r.left-r.width/2,dy=e.clientY-r.top-r.height/2,max=Math.max(12,(r.width-stick.offsetWidth)/2-3),d=Math.hypot(dx,dy),ratio=Math.min(1,d/max),power=ratio<=.12?0:Math.pow((ratio-.12)/.88,1.15),ux=d?dx/d:0,uy=d?dy/d:0;joy.x=ux*power;joy.y=-uy*power;stick.style.transform='translate('+ux*ratio*max+'px,'+uy*ratio*max+'px)'}
 function clearJoy(){pid=null;joy.x=joy.y=0;stick.style.transform='';base.classList.remove('held')}base.onpointerdown=e=>{if(pid!==null)return;e.preventDefault();pid=e.pointerId;base.setPointerCapture(pid);base.classList.add('held');setjoy(e)};base.onpointermove=e=>{if(pid===e.pointerId)setjoy(e)};function resetjoy(e){if(pid===e.pointerId)clearJoy()}base.onpointerup=base.onpointercancel=base.onlostpointercapture=resetjoy;
@@ -1977,7 +1977,7 @@ function settleCar(c,dt){
  c.g.rotation.x+=(-clamp(grade,-.24,.24)+c.suspensionPitch-c.g.rotation.x)*(1-Math.exp(-dt*8));
 }
 function updateTraffic(c,dt,t){if(c===driving)return;
- const a=c.ai,p=c.g.position;if(a.localDormant)return;let target=a.route[a.next],dist=Math.hypot(target.x-p.x,target.z-p.z);
+ const a=c.ai,p=c.g.position;if(a.localDormant)return;if(!a.route?.length||!a.route[a.next]){c.speed=0;if(a.local)a.finished=true;return}let target=a.route[a.next],dist=Math.hypot(target.x-p.x,target.z-p.z);
  if(dist<1.65){if(a.local&&a.next===a.route.length-1){if(!extendLocalTraffic(c)){a.finished=true;c.speed=0;return}}else a.next=(a.next+1)%a.route.length;target=a.route[a.next];dist=Math.hypot(target.x-p.x,target.z-p.z)}
  const angle=c.g.rotation.y,heading=Math.atan2(target.x-p.x,target.z-p.z),delta=Math.atan2(Math.sin(heading-angle),Math.cos(heading-angle)),axis=Math.abs(Math.cos(heading))>=Math.abs(Math.sin(heading))?0:1;
  const phase=signalPhase(t,axis),stop=target.stop&&signalized31(target.x,target.z)&&phase!==2&&dist>1.65&&dist<30&&(phase===0||dist>c.speed*c.speed/12+2.5);
@@ -2010,7 +2010,7 @@ function extendLocalTraffic(c){
  for(const a of trafficNodes||[]){const dist=Math.hypot(a.x-p.x,a.z-p.z);if(dist>15)continue;
   for(const b of a.links){const angle=Math.atan2(b.x-a.x,b.z-a.z),turn=Math.abs(angleDelta(angle,h));if(turn>2.05)continue;
    const q=rightLanePoint(a,b,Math.min(.18,5/Math.hypot(b.x-a.x,b.z-a.z)));const dx=q.x-p.x,dz=q.z-p.z;
-   if(dx*Math.sin(h)+dz*Math.cos(h)<-1)continue;const score=Math.hypot(dx,dz)+turn*3;if(!best||score<best.score)best={a,b,score};}}
+   if(dx*Math.sin(h)+dz*Math.cos(h)<-1)continue;const shape={...collider(c.g,q.x,q.z,angle),y:terrainAt(q.x,q.z)};if(blockedShape(shape,c.g))continue;const score=Math.hypot(dx,dz)+turn*3;if(!best||score<best.score)best={a,b,score};}}
  if(!best)return false;const route=localRoute(best.a,best.b,c);if(route.length<2)return false;
  c.ai.route=route;c.ai.next=0;c.ai.finished=false;c.ai.stall=0;return true;
 }
@@ -3576,7 +3576,8 @@ function* transitNearby(grid,a){
   const cell=grid.get(i+','+j);if(cell)yield* cell;
  }
 }
-function transitGridHit(grid,a,accept=()=>true){
+const allTransitBodies57=()=>true;
+function transitGridHit(grid,a,accept=allTransitBodies57){
  for(const b of transitNearby(grid,a)){
   if(!accept(b)||!verticalOverlap(a,b))continue;
   const range=(a.r??Math.hypot(a.w,a.d))+(b.r??Math.hypot(b.w,b.d));
@@ -3617,7 +3618,7 @@ function updateTransit(seconds,dt,p){
    if(old&&previousRun===bus.run&&!pos.stop){
     pos.yaw=old.yaw+clamp(angleDelta(pos.yaw,old.yaw),-dt*2.5,dt*2.5);
    }
-   const clear=body=>!transitGridHit(transitCollisionGrid,body)&&!transitGridHit(blockers,body,b=>!b.hero||!rider)&&![...nearbyObstacles(body.x,body.z,5)].some(o=>(o.top??((o.bottom??o.y??0)+(o.height??Infinity)))>body.y+.38&&verticalOverlap(body,o)&&overlaps(body,o));
+   const clear=body=>{if(transitGridHit(transitCollisionGrid,body)||transitGridHit(blockers,body,b=>!b.hero||!rider))return false;for(const o of nearbyObstacles(body.x,body.z,5))if((o.top??((o.bottom??o.y??0)+(o.height??Infinity)))>body.y+.38&&verticalOverlap(body,o)&&overlaps(body,o))return false;return true};
    const body=transitBody(bus,pos);
    // Test the swept midpoint as well as the destination, including turning corners.
    const mid=old&&previousRun===bus.run?transitBody(bus,{x:(old.x+pos.x)/2,z:(old.z+pos.z)/2,yaw:old.yaw+angleDelta(pos.yaw,old.yaw)*.5}):null;
