@@ -11,7 +11,7 @@ export async function openAccount(){
  let auth,api,db,fs,finished=false,resolve;
  const selection=new Promise(r=>resolve=r);
  const select=account=>{if(finished)return;finished=true;panel.remove();resolve(account)};
- const local=()=>({storage:localStorage,label:'אורחת · שמירה במכשיר',sync:async()=>{},logout:null});
+ const local=()=>({storage:localStorage,label:'אורחת · שמירה במכשיר',sync:async()=>true,backupLegacy:raw=>{if(!read('neon-v1-before-57'))write('neon-v1-before-57',raw)},logout:null});
  guest.onclick=()=>select(local());
  async function accountFor(user){
   guest.disabled=google.disabled=true;status.textContent='טוען שמירה אישית…';
@@ -37,7 +37,7 @@ export async function openAccount(){
   const storage={getItem:k=>read(keys.includes(k)?prefix+k:k),setItem(k,v){const key=keys.includes(k)?prefix+k:k;try{if(read(key)===String(v))return;write(key,String(v));if(keys.includes(k)){dirty=true;write(prefix+'dirty','1');if(!blocked)show('ממתין לסנכרון בענן')}}catch(e){localError=true;show('שגיאת אחסון במכשיר · השמירה לא הושלמה');throw e}}};
   async function sync(force=false){
    if(blocked||localError)return false;
-   if(inFlight){if(!force)return false;await inFlight;if(blocked||localError)return false}
+   while(inFlight){if(!force)return false;await inFlight;if(blocked||localError)return false}
    if(!dirty)return true;
    if(!force&&Date.now()-last<45000)return false;
    const data=cache();if(!data['neon-v1'])return false;
@@ -50,10 +50,10 @@ export async function openAccount(){
    })();
    inFlight=task;try{return await task}finally{if(inFlight===task)inFlight=null}
   }
-  if(blocked)show('שמירה מקומית בלבד');
+  if(blocked)show('שמירה מקומית בלבד · הענן לא מסונכרן');
   else if(dirty)show('ממתין לסנכרון בענן');else if(remote)show('שמירת הענן נטענה ✓');
 
-  select({storage,label:user.displayName||'חשבון Google',sync,get cloudState(){return cloudState},logout:async()=>{await sync(true);if((dirty||localError)&&!confirm('יש שינויים שלא סונכרנו. לצאת בכל זאת? הם יישארו במכשיר.'))return;await api.signOut(auth);location.reload()}});
+  select({storage,label:user.displayName||'חשבון Google',sync,backupLegacy:raw=>{if(!read(prefix+'before-57'))write(prefix+'before-57',raw)},get cloudState(){return cloudState},logout:async()=>{await sync(true);if((dirty||localError)&&!confirm('יש שינויים שלא סונכרנו. לצאת בכל זאת? הם יישארו במכשיר.'))return;await api.signOut(auth);location.reload()}});
  }
  google.onclick=async()=>{google.disabled=guest.disabled=true;try{const result=await api.signInWithPopup(auth,new api.GoogleAuthProvider());await accountFor(result.user)}catch(e){status.textContent='לא ניתן להתחבר כרגע: '+(e.code||'שגיאת חיבור');google.disabled=guest.disabled=false}};
  (async()=>{try{
