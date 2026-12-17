@@ -1,0 +1,1 @@
+Koi fish: https://mint.gg/free-3d-models/koi-fish — CC0 1.0 Universal. Optimized for tablet.
